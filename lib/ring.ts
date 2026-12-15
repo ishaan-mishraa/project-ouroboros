@@ -13,8 +13,9 @@ const NECK = Math.PI * 2 - 0.2;
 const GAP = 0.014;
 const MAX_ACTORS = 14;
 
-export type Segment = { slug: string; name: string; claims: number; from: number; to: number; path: string; label: { x: number; y: number; anchor: "start" | "middle" | "end" } };
-export type Link = { id: number; type: ConflictType; path: string; actors: [string, string] };
+export type Segment = { slug: string; name: string; claims: number; from: number; to: number; path: string; scales: string; label: { x: number; y: number; anchor: "start" | "middle" | "end" } };
+export type Point = { x: number; y: number };
+export type Link = { id: number; type: ConflictType; path: string; ends: [Point, Point]; actors: [string, string] };
 
 const f = (n: number) => n.toFixed(1);
 const at = (angle: number, radius: number) => ({ x: CX + radius * Math.sin(angle), y: CY - radius * Math.cos(angle) });
@@ -32,6 +33,21 @@ function band(from: number, to: number) {
   const angles = Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps);
   const edge = (side: 1 | -1) => angles.map((a) => at(a, R + side * girth(a))).map((p) => `${f(p.x)} ${f(p.y)}`);
   return `M${edge(1).join("L")}L${edge(-1).reverse().join("L")}Z`;
+}
+
+/** A row of diamond scales down the middle of one stretch, growing and shrinking with the body. */
+function scales(from: number, to: number) {
+  const out: string[] = [];
+  const n = Math.floor((to - from) / 0.052);
+  const step = (to - from) / Math.max(1, n);
+  for (let i = 0; i < n; i++) {
+    const a = from + step * (i + 0.5);
+    const w = girth(a) * 0.52;
+    if (w < 3) continue;
+    const l = step * 0.4;
+    out.push(`M${[at(a - l, R), at(a, R + w), at(a + l, R), at(a, R - w)].map((p) => `${f(p.x)} ${f(p.y)}`).join("L")}Z`);
+  }
+  return out.join("");
 }
 
 export function buildRing(claims: Claim[], conflicts: Conflict[]): { segments: Segment[]; links: Link[]; head: string } {
@@ -68,24 +84,25 @@ export function buildRing(claims: Claim[], conflicts: Conflict[]): { segments: S
     const mid = (from + to) / 2;
     const side = Math.sin(mid);
     const p = at(mid, R + (Math.abs(side) > 0.22 ? 40 : 54));
-    return { slug, name: a.name, claims: a.claims, from, to, path: band(from, to), label: { x: p.x, y: p.y - Math.cos(mid) * 6, anchor: side > 0.22 ? "start" : side < -0.22 ? "end" : "middle" } };
+    return { slug, name: a.name, claims: a.claims, from, to, path: band(from, to), scales: scales(from, to), label: { x: p.x, y: p.y - Math.cos(mid) * 6, anchor: side > 0.22 ? "start" : side < -0.22 ? "end" : "middle" } };
   });
 
   // Each conflict gets its own landing point on each actor, ordered to reduce crossings.
   const place = new Map(segments.map((s) => [s.slug, s]));
   const drawn = conflicts.filter((c) => place.has(c.a.actor) && place.has(c.b.actor));
-  const ends = new Map<string, { id: number; end: 0 | 1; toward: number }[]>();
+  const ends = new Map<string, { id: number; end: 0 | 1; toward: number; tie: number }[]>();
   for (const c of drawn) {
     const [a, b] = [place.get(c.a.actor)!, place.get(c.b.actor)!];
     const mid = (s: Segment) => (s.from + s.to) / 2;
     const toward = (me: Segment, other: Segment) => (me === other ? Math.PI : (mid(other) - mid(me) + Math.PI * 2) % (Math.PI * 2));
-    ends.set(a.slug, [...(ends.get(a.slug) ?? []), { id: c.id, end: 0, toward: toward(a, b) }]);
-    ends.set(b.slug, [...(ends.get(b.slug) ?? []), { id: c.id, end: 1, toward: toward(b, a) }]);
+    const tie = a.slug < b.slug ? c.id : -c.id; // opposite order at each end, so lines between one pair run side by side
+    ends.set(a.slug, [...(ends.get(a.slug) ?? []), { id: c.id, end: 0, toward: toward(a, b), tie }]);
+    ends.set(b.slug, [...(ends.get(b.slug) ?? []), { id: c.id, end: 1, toward: toward(b, a), tie: -tie }]);
   }
   const landing = new Map<string, number>();
   for (const [slug, list] of ends) {
     const s = place.get(slug)!;
-    list.sort((x, y) => y.toward - x.toward || x.id - y.id || x.end - y.end);
+    list.sort((x, y) => y.toward - x.toward || x.tie - y.tie);
     list.forEach((e, i) => landing.set(`${e.id}:${e.end}`, s.from + ((s.to - s.from) * (i + 0.5)) / list.length));
   }
 
@@ -98,7 +115,7 @@ export function buildRing(claims: Claim[], conflicts: Conflict[]): { segments: S
       const dir = p < q ? -1 : 1;
       [m, n] = [at(p + dir * 0.28, R * 0.42), at(q - dir * 0.28, R * 0.42)];
     }
-    return { id: c.id, type: c.type, actors: [c.a.actor, c.b.actor], path: `M${f(a.x)} ${f(a.y)}C${f(m.x)} ${f(m.y)} ${f(n.x)} ${f(n.y)} ${f(b.x)} ${f(b.y)}` };
+    return { id: c.id, type: c.type, ends: [a, b], actors: [c.a.actor, c.b.actor], path: `M${f(a.x)} ${f(a.y)}C${f(m.x)} ${f(m.y)} ${f(n.x)} ${f(n.y)} ${f(b.x)} ${f(b.y)}` };
   });
 
   const h = at(NECK + 0.005, R);

@@ -22,3 +22,12 @@ it("draws valid numbers with no data, one actor, or far too many", () => {
   expect(ring.segments.length).toBeLessThanOrEqual(14);
   expect(ring.links).toHaveLength(conflicts.length);
 });
+
+it("keeps lines between the same two actors from crossing", () => {
+  const { links } = buildRing(claims, conflicts);
+  const same = links.filter((l) => [...l.actors].sort().join() === "russia,united-kingdom").map((l) => (l.actors[0] === "russia" ? l.ends : [l.ends[1], l.ends[0]]));
+  expect(same.length).toBeGreaterThan(1);
+  const side = (a: { x: number; y: number }, b: { x: number; y: number }, p: { x: number; y: number }) => Math.sign((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x));
+  const [first, ...rest] = same;
+  for (const l of rest) expect(side(first![0]!, first![1]!, l[0]!)).toBe(side(first![0]!, first![1]!, l[1]!));
+});
