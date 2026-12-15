@@ -57,7 +57,7 @@ export async function getOverview(): Promise<Overview> {
   const [claims, conflicts, run] = await Promise.all([
     db.from("claims").select(CLAIM_COLUMNS).gte("published_at", since).order("published_at", { ascending: false }).limit(1000),
     db.from("comparisons").select(CONFLICT_COLUMNS).neq("verdict", "none").gte("created_at", since).order("created_at", { ascending: false }).limit(60),
-    db.from("runs").select("finished_at, articles, claims, compared, conflicts").not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(1).maybeSingle(),
+    db.from("runs").select("finished_at, articles, claims, compared, conflicts").gte("finished_at", since).order("finished_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
   const error = claims.error ?? conflicts.error ?? run.error;
   if (error) throw new Error(`Could not read the record: ${error.message}`);
