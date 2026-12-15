@@ -16,7 +16,7 @@ export const FEEDS: { source: string; url: string }[] = [
   { source: "TASS", url: "https://tass.com/rss/v2.xml" },
   { source: "Kyiv Independent", url: "https://www.kyivindependent.com/news-archive/rss/" },
   { source: "Mehr News", url: "https://en.mehrnews.com/rss" },
-  { source: "Times of Israel", url: "https://www.timesofisrael.com/feed/" },
+  { source: "The Jerusalem Post", url: "https://www.jpost.com/rss/rssfeedsfrontpage.aspx" },
   { source: "Yonhap", url: "https://en.yna.co.kr/RSS/news.xml" },
   { source: "Dawn", url: "https://www.dawn.com/feeds/world" },
   { source: "UK Foreign Office", url: "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom" },

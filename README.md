@@ -29,6 +29,7 @@ Safeguards:
 
 - A quote is kept only if those exact words appear in quotation marks in the source.
 - The conflict type is set by code from who spoke and whether it was a statement or an action. The model only answers whether the two collide.
+- A conflict is published only when two separate readings agree. The second one is told to look for a way both claims can be true.
 - Verdicts below 0.7 confidence are stored as "no conflict" and not shown.
 - Every judged pair is stored, so no pair is paid for twice.
 - `npm run eval` scores the judge on 20 hand-labelled pairs, most of the negatives chosen to be confusing.
@@ -38,7 +39,7 @@ Safeguards:
 | Limit | What the app does |
 | --- | --- |
 | Vercel Hobby runs a cron job once a day | One run reads up to 80 new articles, taking turns between feeds |
-| Gemini free quota is small | Work is batched: about 8 generation calls per run |
+| Gemini free quota is small | Work is batched: about 8 to 12 generation calls per run |
 | Supabase free plan has 500 MB | `halfvec` embeddings (about 3 KB per claim), no vector index, and year-old claims without a conflict are deleted |
 | Supabase pauses idle projects | The daily run keeps the project active |
 | Anyone can use the check form | 5 checks a day per visitor and 100 in total, counted in Postgres |

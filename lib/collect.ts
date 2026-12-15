@@ -1,18 +1,18 @@
 import "server-only";
+import { confirmConflicts, isConflict } from "./confirm";
 import { fetchFeeds, interleave } from "./feeds";
 import { embed, extractClaims, judgePairs, type ExtractedClaim } from "./gemini";
 import { CLAIM_COLUMNS, toClaim, writer, type ClaimRow } from "./store";
 import { conflictType } from "./types";
 
 // One run a day on free plans. With these caps a run makes about 4 extraction calls,
-// 2 embedding calls and 4 judging calls.
+// 1 embedding call, 4 judging calls and up to 4 second readings.
 const MAX_ARTICLES = 80;
 const EXTRACT_BATCH = 20;
 const MAX_PAIRS = 40;
 const JUDGE_BATCH = 10;
 const PER_CLAIM = 4;
 const MIN_SIMILARITY = 0.72;
-const MIN_CONFIDENCE = 0.7; // below this a conflict is recorded as "none" and never shown
 
 const chunk = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
 
@@ -96,12 +96,12 @@ export async function collect() {
       for (const batch of chunk(pairs, JUDGE_BATCH)) {
         try {
           const sides = batch.map((p) => ({ a: byId.get(p.claim_a)!, b: byId.get(p.claim_b)! }));
-          const judged = await judgePairs(sides);
+          const judged = await confirmConflicts(sides, judgePairs);
           const verdicts = batch.flatMap((p, i) => {
             const j = judged[i];
             const s = sides[i];
             if (!j || !s) return [];
-            const verdict = j.conflict && j.confidence >= MIN_CONFIDENCE ? conflictType(s.a, s.b) : "none";
+            const verdict = isConflict(j) ? conflictType(s.a, s.b) : "none";
             return [{ claim_a: p.claim_a, claim_b: p.claim_b, similarity: p.similarity, verdict, confidence: j.confidence, explanation: j.explanation }];
           });
           must(await db.from("comparisons").upsert(verdicts, { onConflict: "claim_a,claim_b", ignoreDuplicates: true }).select("id"));
