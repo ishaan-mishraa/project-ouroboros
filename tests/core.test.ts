@@ -40,6 +40,11 @@ it("interleaves sources so one busy feed cannot take every slot", () => {
 describe("groundedQuote", () => {
   const article = { title: "No 10 says ‘only one aggressor in this situation’", summary: "", url: "", source: "", publishedAt: "" };
   it("keeps words that are in the source", () => expect(groundedQuote('"only one aggressor in this situation"', article)).toBe("only one aggressor in this situation"));
+  it("drops the reporter's own words", () => {
+    const report = { ...article, title: "Trump made it clear that Ukraine is partly to blame" };
+    expect(groundedQuote("Ukraine is partly to blame", report)).toBeNull();
+    expect(groundedQuote("No 10 says ‘only one aggressor in this situation", article)).toBeNull();
+  });
   it("drops invented or trivial quotes", () => {
     expect(groundedQuote("Russia is the only aggressor", article)).toBeNull();
     expect(groundedQuote("aggressor", article)).toBeNull();

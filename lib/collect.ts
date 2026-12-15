@@ -83,8 +83,10 @@ export async function collect() {
       stats.claims = inserted.length;
       await markRead();
 
+      // Recent claims, not only new ones, so pairs missed while the model was busy get another try.
+      const recentClaims = must(await db.from("claims").select("id").gte("created_at", cutoff).order("id", { ascending: false }).limit(500)) as { id: number }[];
       const pairs = must(
-        await db.rpc("candidate_pairs", { new_ids: inserted.map((r) => r.id), min_similarity: MIN_SIMILARITY, per_claim: PER_CLAIM, max_pairs: MAX_PAIRS }),
+        await db.rpc("candidate_pairs", { new_ids: recentClaims.map((r) => r.id), min_similarity: MIN_SIMILARITY, per_claim: PER_CLAIM, max_pairs: MAX_PAIRS }),
       ) as { claim_a: number; claim_b: number; similarity: number }[];
 
       const ids = [...new Set(pairs.flatMap((p) => [p.claim_a, p.claim_b]))];

@@ -66,8 +66,8 @@ export function buildRing(claims: Claim[], conflicts: Conflict[]): { segments: S
     const to = from + (room * weight(a.claims)) / total;
     cursor = to + GAP;
     const mid = (from + to) / 2;
-    const p = at(mid, R + 40);
     const side = Math.sin(mid);
+    const p = at(mid, R + (Math.abs(side) > 0.22 ? 40 : 54));
     return { slug, name: a.name, claims: a.claims, from, to, path: band(from, to), label: { x: p.x, y: p.y - Math.cos(mid) * 6, anchor: side > 0.22 ? "start" : side < -0.22 ? "end" : "middle" } };
   });
 

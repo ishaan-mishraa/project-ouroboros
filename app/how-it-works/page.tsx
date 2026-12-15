@@ -12,7 +12,7 @@ export default function HowItWorks() {
       <h2>Once a day</h2>
       <ol>
         <li><strong>Read.</strong> New headlines and summaries are read from {FEEDS.length} public feeds: {FEEDS.map((f) => f.source).join(", ")}. State outlets are included because they carry a government’s position in its own words.</li>
-        <li><strong>Extract.</strong> Gemini turns each article into at most two claims: who, on what topic, and whether it was something said or something done. A quote is kept only if those exact words are in the source.</li>
+        <li><strong>Extract.</strong> Gemini turns each article into at most two claims: who, on what topic, and whether it was something said or something done. A quote is kept only if those exact words appear in quotation marks in the source.</li>
         <li><strong>Match.</strong> Each claim becomes a list of 768 numbers that captures its meaning. The database finds the closest earlier claims on the same topic.</li>
         <li><strong>Judge.</strong> Gemini reads each close pair and decides whether both can hold. A difference in tone does not count. Only confident verdicts are shown.</li>
       </ol>
