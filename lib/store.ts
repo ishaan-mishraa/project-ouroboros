@@ -1,0 +1,92 @@
+import "server-only";
+import { createClient } from "@supabase/supabase-js";
+import sample from "@/data/sample.json";
+import type { Claim, ClaimKind, Conflict, ConflictType, Overview, Run, Topic } from "./types";
+
+const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const PUBLISHABLE = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const options = { auth: { persistSession: false, autoRefreshToken: false } };
+
+/** Read-only client: row level security applies. Null means no database is connected. */
+const reader = () => (URL && PUBLISHABLE ? createClient(URL, PUBLISHABLE, options) : null);
+
+/** Full access. Used only by the collector and the statement checker. */
+export function writer() {
+  const secret = process.env.SUPABASE_SECRET_KEY;
+  if (!URL || !secret) throw new Error("SUPABASE_SECRET_KEY is not set");
+  return createClient(URL, secret, options);
+}
+
+export const CLAIM_COLUMNS = "id, actor, actor_name, speaker, topic, kind, claim, quote, headline, url, source, published_at";
+
+export type ClaimRow = {
+  id: number; actor: string; actor_name: string; speaker: string | null; topic: string; kind: string; claim: string;
+  quote: string | null; headline: string; url: string; source: string; published_at: string;
+};
+
+export const toClaim = (r: ClaimRow): Claim => ({
+  id: r.id, actor: r.actor, actorName: r.actor_name, speaker: r.speaker, topic: r.topic as Topic, kind: r.kind as ClaimKind,
+  claim: r.claim, quote: r.quote, headline: r.headline, url: r.url, source: r.source, publishedAt: r.published_at,
+});
+
+type ConflictRow = { id: number; verdict: string; confidence: number; explanation: string; a: ClaimRow; b: ClaimRow };
+
+const CONFLICT_COLUMNS = `id, verdict, confidence, explanation,
+  a:claims!comparisons_claim_a_fkey(${CLAIM_COLUMNS}),
+  b:claims!comparisons_claim_b_fkey(${CLAIM_COLUMNS})`;
+
+/** Shows the earlier claim first. */
+function toConflict(r: ConflictRow): Conflict {
+  const [a, b] = [toClaim(r.a), toClaim(r.b)].sort((x, y) => x.publishedAt.localeCompare(y.publishedAt)) as [Claim, Claim];
+  return { id: r.id, type: r.verdict as ConflictType, confidence: r.confidence, explanation: r.explanation, a, b };
+}
+
+function sampleOverview(): Overview {
+  const claims = sample.claims as Claim[];
+  const byId = new Map(claims.map((c) => [c.id, c]));
+  const conflicts = sample.conflicts.map((c) => ({ ...c, a: byId.get(c.a)!, b: byId.get(c.b)! })) as Conflict[];
+  return { claims, conflicts, lastRun: null, sample: true };
+}
+
+export const WINDOW_DAYS = 60;
+
+export async function getOverview(): Promise<Overview> {
+  const db = reader();
+  if (!db) return sampleOverview();
+  const since = new Date(Date.now() - WINDOW_DAYS * 86_400_000).toISOString();
+  const [claims, conflicts, run] = await Promise.all([
+    db.from("claims").select(CLAIM_COLUMNS).gte("published_at", since).order("published_at", { ascending: false }).limit(1000),
+    db.from("comparisons").select(CONFLICT_COLUMNS).neq("verdict", "none").gte("created_at", since).order("created_at", { ascending: false }).limit(60),
+    db.from("runs").select("finished_at, articles, claims, compared, conflicts").not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(1).maybeSingle(),
+  ]);
+  const error = claims.error ?? conflicts.error ?? run.error;
+  if (error) throw new Error(`Could not read the record: ${error.message}`);
+  const r = run.data;
+  const lastRun: Run | null = r ? { finishedAt: r.finished_at, articles: r.articles, claims: r.claims, compared: r.compared, conflicts: r.conflicts } : null;
+  return {
+    claims: (claims.data as ClaimRow[]).map(toClaim),
+    conflicts: (conflicts.data as unknown as ConflictRow[]).map(toConflict),
+    lastRun,
+    sample: false,
+  };
+}
+
+export async function getActor(slug: string): Promise<{ name: string; claims: Claim[]; conflicts: Conflict[] } | null> {
+  const db = reader();
+  if (!db) {
+    const o = sampleOverview();
+    const claims = o.claims.filter((c) => c.actor === slug).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    return claims[0] ? { name: claims[0].actorName, claims, conflicts: o.conflicts.filter((c) => c.a.actor === slug || c.b.actor === slug) } : null;
+  }
+  const { data, error } = await db.from("claims").select(CLAIM_COLUMNS).eq("actor", slug).order("published_at", { ascending: false }).limit(200);
+  if (error) throw new Error(`Could not read the record: ${error.message}`);
+  const claims = (data as ClaimRow[]).map(toClaim);
+  if (!claims[0]) return null;
+  const ids = claims.map((c) => c.id).join(",");
+  const found = await db.from("comparisons").select(CONFLICT_COLUMNS).neq("verdict", "none").or(`claim_a.in.(${ids}),claim_b.in.(${ids})`).order("created_at", { ascending: false }).limit(60);
+  if (found.error) throw new Error(`Could not read the record: ${found.error.message}`);
+  return { name: claims[0].actorName, claims, conflicts: (found.data as unknown as ConflictRow[]).map(toConflict) };
+}
+
+/** True when the database and both server keys are present, so statements can be checked. */
+export const canCheck = () => Boolean(URL && process.env.SUPABASE_SECRET_KEY && process.env.GEMINI_API_KEY);

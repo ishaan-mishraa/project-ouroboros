@@ -1,0 +1,77 @@
+import { readFileSync } from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import { vector } from "@electric-sql/pglite-pgvector";
+import { beforeAll, describe, expect, it } from "vitest";
+
+// Runs the real migration in an in-memory Postgres with pgvector.
+let db: PGlite;
+const vec = (x: number, y: number) => JSON.stringify([x, y, ...Array(766).fill(0)]);
+const add = async (actor: string, topic: string, x: number, y: number, url = `${actor}-${Math.random()}`, published = "now()") =>
+  (await db.query<{ id: number }>(
+    `insert into claims (actor, actor_name, topic, kind, claim, headline, url, source, published_at, embedding)
+     values ($1, $1, $2, 'statement', 'c', 'h', $3, 's', ${published}, $4) returning id`, [actor, topic, url, vec(x, y)])).rows[0]!.id;
+const pairs = async (ids: number[], max = 40) =>
+  (await db.query<{ claim_a: number; claim_b: number }>("select * from candidate_pairs($1, 0.7, 4, $2)", [ids, max])).rows.map((r) => [r.claim_a, r.claim_b]);
+
+beforeAll(async () => {
+  db = new PGlite({ extensions: { vector } });
+  await db.exec("create schema extensions; create role anon; create role authenticated; create role service_role bypassrls; grant usage on schema public to anon, service_role; grant usage on schema extensions to anon, service_role;");
+  await db.exec("set search_path = public, extensions");
+  await db.exec(readFileSync("supabase/migrations/0001_init.sql", "utf8"));
+});
+
+describe("candidate_pairs", () => {
+  it("pairs close claims on one topic, own contradictions first, and never repeats a judged pair", async () => {
+    const a = await add("russia", "t1", 1, 0);
+    const b = await add("russia", "t1", 1, 0.5);
+    const c = await add("uk", "t1", 1, 0.05);
+    await add("uk", "t1", 0, 1); // far in meaning
+    await add("uk", "t2", 1, 0); // other topic
+    expect(await pairs([a])).toEqual([[a, b], [a, c]]);
+    expect(await pairs([a, b, c])).toHaveLength(3); // no duplicates when both sides are new
+    expect(await pairs([a], 1)).toEqual([[a, b]]);
+    await db.query("insert into comparisons (claim_a, claim_b, similarity, verdict, confidence, explanation) values ($1, $2, 0.9, 'none', 0.9, '')", [a, b]);
+    expect(await pairs([a])).toEqual([[a, c]]);
+  });
+  it("does not compare an actor with itself inside one article", async () => {
+    const a = await add("iran", "t3", 1, 0, "same");
+    await db.query("update claims set claim = 'first' where id = $1", [a]);
+    await add("iran", "t3", 1, 0, "same");
+    expect(await pairs([a])).toEqual([]);
+  });
+});
+
+it("take_check_slot stops at the visitor limit and at the site limit", async () => {
+  const take = async (who: string) => (await db.query<{ ok: boolean }>("select take_check_slot($1, 2, 3) as ok", [who])).rows[0]!.ok;
+  expect([await take("v1"), await take("v1"), await take("v1")]).toEqual([true, true, false]);
+  expect([await take("v2"), await take("v2")]).toEqual([true, false]);
+});
+
+it("prune_old_rows keeps old claims that are part of a conflict", async () => {
+  const old = "now() - interval '2 years'";
+  const [a, b, c] = [await add("x", "t4", 1, 0, "o1", old), await add("y", "t4", 1, 0, "o2", old), await add("z", "t4", 1, 0, "o3", old)];
+  await db.query("insert into comparisons (claim_a, claim_b, similarity, verdict, confidence, explanation) values ($1, $2, 0.9, 'dispute', 0.9, '')", [a, b]);
+  await db.query("select prune_old_rows()");
+  const left = (await db.query<{ id: number }>("select id from claims where id = any($1) order by id", [[a, b, c]])).rows.map((r) => r.id);
+  expect(left).toEqual([a, b]);
+});
+
+describe("public key", () => {
+  const as = async (role: string, sql: string) => {
+    await db.exec(`set role ${role}`);
+    try { return await db.query(sql); } finally { await db.exec("reset role"); }
+  };
+  it("reads claims and conflicts only", async () => {
+    expect((await as("anon", "select id, claim from claims")).rows.length).toBeGreaterThan(0);
+    expect((await as("anon", "select verdict from comparisons where verdict = 'none'")).rows).toEqual([]);
+  });
+  it.each([
+    "select embedding from claims", "select error from runs", "select * from check_usage", "select * from seen_articles",
+    "delete from claims", "insert into runs default values", "select take_check_slot('a', 1, 1)", "select prune_old_rows()",
+    "select * from candidate_pairs('{1}', 0, 1, 1)",
+  ])("cannot run: %s", async (sql) => { await expect(as("anon", sql)).rejects.toThrow(/permission denied/); });
+  it("lets the server role write", async () => {
+    await expect(as("service_role", "insert into runs default values")).resolves.toBeDefined();
+    await expect(as("service_role", "select * from candidate_pairs('{1}', 0, 1, 1)")).resolves.toBeDefined();
+  });
+});
