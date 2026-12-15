@@ -24,7 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header className="top">
-          <Link href="/" className="wordmark">Ouroboros</Link>
+          <Link href="/" className="wordmark">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 4.6A11.8 11.8 0 1 1 11.6 5" /><path d="M17 .8 26 6.4 18.4 9.4Z" /></svg>
+            Ouroboros
+          </Link>
           <nav aria-label="Main">
             <Link href="/check">Check a statement</Link>
             <Link href="/how-it-works">How it works</Link>
@@ -32,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         <main id="main">{children}</main>
         <footer className="foot">
-          <p>Claims are read from news reports by a language model and can be wrong. Open the source before you rely on one.</p>
+          <p>An AI reads the news to build this record, and it can get things wrong. Open the source before you rely on a claim.</p>
           <p>Built by <a href="https://ishaanm.dev">Ishaan Mishra</a>. <a href="https://github.com/ishaan-mishraa/project-ouroboros">Source code</a></p>
         </footer>
       </body>

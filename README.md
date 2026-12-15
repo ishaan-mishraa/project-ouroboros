@@ -27,7 +27,7 @@ Vector search alone finds claims about the same thing, not claims that disagree.
 
 Safeguards:
 
-- A quote is kept only if those exact words appear in the source.
+- A quote is kept only if those exact words appear in quotation marks in the source.
 - The conflict type is set by code from who spoke and whether it was a statement or an action. The model only answers whether the two collide.
 - Verdicts below 0.7 confidence are stored as "no conflict" and not shown.
 - Every judged pair is stored, so no pair is paid for twice.

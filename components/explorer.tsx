@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { conflictTitle, TYPE_LABEL } from "@/lib/format";
 import { TOPICS, type Claim, type Conflict, type ConflictType, type Topic } from "@/lib/types";
 import { ClaimBlock } from "./claim";
+import { LineMark } from "./line-mark";
 import { Ring } from "./ring";
 
 const TYPES: ConflictType[] = ["reversal", "gap", "dispute"];
@@ -18,6 +19,11 @@ export function Explorer({ claims, conflicts, children }: { claims: Claim[]; con
   const visible = useMemo(() => new Set(shown.map((c) => c.id)), [shown]);
   const current = shown.find((c) => c.id === picked) ?? shown[0];
   const topics = useMemo(() => [...new Set(conflicts.map((c) => c.a.topic))], [conflicts]);
+
+  const step = (by: number) => {
+    const next = shown[(shown.findIndex((c) => c.id === current?.id) + by + shown.length) % shown.length];
+    if (next) setPicked(next.id);
+  };
 
   const pickFromList = (id: number) => {
     setPicked(id);
@@ -35,12 +41,22 @@ export function Explorer({ claims, conflicts, children }: { claims: Claim[]; con
         <section className="reading" aria-live="polite" aria-label="Selected conflict" ref={stage}>
           {current ? (
             <>
+              <div className="reading-body" key={current.id}>
+              <p className="reading-topic">{TOPICS[current.a.topic]}</p>
               <h2>{conflictTitle(current)}</h2>
               <p className="reading-why">{current.explanation}</p>
               <div className={`pair is-${current.type}`}>
                 <ClaimBlock claim={current.a} />
                 <ClaimBlock claim={current.b} />
               </div>
+              </div>
+              {shown.length > 1 && (
+                <div className="pager">
+                  <button type="button" onClick={() => step(-1)}>Previous</button>
+                  <span>{shown.indexOf(current) + 1} of {shown.length}</span>
+                  <button type="button" onClick={() => step(1)}>Next</button>
+                </div>
+              )}
             </>
           ) : (
             <>
@@ -59,7 +75,7 @@ export function Explorer({ claims, conflicts, children }: { claims: Claim[]; con
               <div className="types" role="group" aria-label="Type of conflict">
                 {TYPES.map((t) => (
                   <button key={t} type="button" className={`is-${t}`} aria-pressed={type === t} onClick={() => setType(type === t ? null : t)}>
-                    <svg viewBox="0 0 28 12" aria-hidden="true"><path d={t === "dispute" ? "M1 6H27" : "M3 11C3 -2 25 -2 25 11"} /></svg>
+                    <LineMark type={t} />
                     {TYPE_LABEL[t]} <span>{conflicts.filter((c) => c.type === t).length}</span>
                   </button>
                 ))}
@@ -77,7 +93,7 @@ export function Explorer({ claims, conflicts, children }: { claims: Claim[]; con
             {shown.map((c) => (
               <li key={c.id}>
                 <button type="button" className={`row is-${c.type}`} aria-pressed={c.id === current?.id} onClick={() => pickFromList(c.id)}>
-                  <span className="row-title">{conflictTitle(c)}</span>
+                  <span className="row-title"><LineMark type={c.type} />{conflictTitle(c)}</span>
                   <span className="row-why">{c.explanation}</span>
                   <span className="row-topic">{TOPICS[c.a.topic]}</span>
                 </button>

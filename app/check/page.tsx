@@ -11,7 +11,7 @@ export default async function CheckPage() {
   return (
     <div className="page">
       <h1>Check a statement</h1>
-      <p className="lede">Paste something an official said. It is compared with the claims on record that are closest in meaning. Your text is not saved.</p>
+      <p className="lede">Paste something an official said. You will see whether it clashes with anything on record. Your text is not saved.</p>
       <CheckForm actors={actors} enabled={canCheck()} />
     </div>
   );
