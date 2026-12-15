@@ -6,10 +6,10 @@ import { beforeAll, describe, expect, it } from "vitest";
 // Runs the real migration in an in-memory Postgres with pgvector.
 let db: PGlite;
 const vec = (x: number, y: number) => JSON.stringify([x, y, ...Array(766).fill(0)]);
-const add = async (actor: string, topic: string, x: number, y: number, url = `${actor}-${Math.random()}`, published = "now()") =>
+const add = async (actor: string, topic: string, x: number, y: number, url = `${actor}-${Math.random()}`, published = "now()", kind = "statement") =>
   (await db.query<{ id: number }>(
     `insert into claims (actor, actor_name, topic, kind, claim, headline, url, source, published_at, embedding)
-     values ($1, $1, $2, 'statement', 'c', 'h', $3, 's', ${published}, $4) returning id`, [actor, topic, url, vec(x, y)])).rows[0]!.id;
+     values ($1, $1, $2, '${kind}', 'c', 'h', $3, 's', ${published}, $4) returning id`, [actor, topic, url, vec(x, y)])).rows[0]!.id;
 const pairs = async (ids: number[], max = 40) =>
   (await db.query<{ claim_a: number; claim_b: number }>("select * from candidate_pairs($1, 0.7, 4, $2)", [ids, max])).rows.map((r) => [r.claim_a, r.claim_b]);
 
@@ -21,9 +21,9 @@ beforeAll(async () => {
 });
 
 describe("candidate_pairs", () => {
-  it("pairs close claims on one topic, own contradictions first, and never repeats a judged pair", async () => {
+  it("pairs close claims on one topic and never repeats a judged pair", async () => {
     const a = await add("russia", "t1", 1, 0);
-    const b = await add("russia", "t1", 1, 0.5);
+    const b = await add("russia", "t1", 1, 0.1);
     const c = await add("uk", "t1", 1, 0.05);
     await add("uk", "t1", 0, 1); // far in meaning
     await add("uk", "t2", 1, 0); // other topic
@@ -32,6 +32,19 @@ describe("candidate_pairs", () => {
     expect(await pairs([a], 1)).toEqual([[a, b]]);
     await db.query("insert into comparisons (claim_a, claim_b, similarity, verdict, confidence, explanation) values ($1, $2, 0.9, 'none', 0.9, '')", [a, b]);
     expect(await pairs([a])).toEqual([[a, c]]);
+  });
+  it("puts a close dispute ahead of a looser self-comparison", async () => {
+    const a = await add("us", "t5", 1, 0);
+    const own = await add("us", "t5", 1, 0.5);
+    const dispute = await add("uk", "t5", 1, 0.05);
+    expect(await pairs([a])).toEqual([[a, dispute], [a, own]]);
+  });
+  it("needs a statement on at least one side", async () => {
+    const strike = await add("x", "t6", 1, 0, "u1", "now()", "action");
+    const swap = await add("y", "t6", 1, 0, "u2", "now()", "action");
+    expect(await pairs([strike, swap])).toEqual([]);
+    const denial = await add("x", "t6", 1, 0, "u3");
+    expect(await pairs([denial])).toEqual([[strike, denial], [swap, denial]]);
   });
   it("does not compare an actor with itself inside one article", async () => {
     const a = await add("iran", "t3", 1, 0, "same");

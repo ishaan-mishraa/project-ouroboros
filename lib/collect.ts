@@ -1,20 +1,19 @@
 import "server-only";
+import { chunk, inParallel } from "./batch";
 import { confirmConflicts, isConflict } from "./confirm";
 import { fetchFeeds, interleave } from "./feeds";
 import { embed, extractClaims, judgePairs, type ExtractedClaim } from "./gemini";
 import { CLAIM_COLUMNS, toClaim, writer, type ClaimRow } from "./store";
 import { conflictType } from "./types";
 
-// One run a day on free plans. With these caps a run makes about 4 extraction calls,
+// One run a day on free plans. With these caps a usual run makes about 4 extraction calls,
 // 1 embedding call, 4 judging calls and up to 4 second readings.
 const MAX_ARTICLES = 80;
 const EXTRACT_BATCH = 20;
-const MAX_PAIRS = 40;
+const MAX_PAIRS = 100; // a usual day needs 30 to 50
 const JUDGE_BATCH = 10;
 const PER_CLAIM = 4;
-const MIN_SIMILARITY = 0.72;
-
-const chunk = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
+const MIN_SIMILARITY = 0.76; // below this, claims share a topic but not a subject
 
 const must = <T,>({ data, error }: { data: T; error: { message: string } | null }) => {
   if (error) throw new Error(error.message);
@@ -48,14 +47,14 @@ export async function collect() {
     // A failed batch costs its own articles, not the whole run.
     const extracted: ExtractedClaim[] = [];
     const read: string[] = [];
-    for (const batch of chunk(articles, EXTRACT_BATCH)) {
+    await inParallel(chunk(articles, EXTRACT_BATCH), 2, async (batch) => {
       try {
         extracted.push(...(await extractClaims(batch)));
         read.push(...batch.map((a) => a.url));
       } catch (e) {
         notes.push(`Extraction failed: ${reason(e)}`);
       }
-    }
+    });
 
     // If nothing could be read the run failed, and must not count as an update.
     if (articles.length && !read.length) throw new Error("No article could be read.");
@@ -93,7 +92,7 @@ export async function collect() {
       const rows = ids.length ? (must(await db.from("claims").select(CLAIM_COLUMNS).in("id", ids)) as ClaimRow[]) : [];
       const byId = new Map(rows.map((r) => [r.id, toClaim(r)]));
 
-      for (const batch of chunk(pairs, JUDGE_BATCH)) {
+      await inParallel(chunk(pairs, JUDGE_BATCH), 3, async (batch) => {
         try {
           const sides = batch.map((p) => ({ a: byId.get(p.claim_a)!, b: byId.get(p.claim_b)! }));
           const judged = await confirmConflicts(sides, judgePairs);
@@ -110,7 +109,7 @@ export async function collect() {
         } catch (e) {
           notes.push(`Judging failed: ${reason(e)}`);
         }
-      }
+      });
     }
     const pruned = await db.rpc("prune_old_rows");
     if (pruned.error) throw new Error(pruned.error.message);

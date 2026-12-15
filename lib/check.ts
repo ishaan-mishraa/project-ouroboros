@@ -29,7 +29,7 @@ export async function checkStatement(statement: string, actorName: string, ip: s
   const byId = new Map((rows.data as ClaimRow[]).map((r) => [r.id, toClaim(r)]));
   const claims = ids.flatMap((id) => byId.get(id) ?? []);
 
-  const side = { actorName: actorName || "unnamed speaker", speaker: null, kind: "statement" as const, claim: statement, publishedAt: new Date().toISOString() };
+  const side = { actorName: actorName || "unnamed speaker", speaker: null, kind: "statement" as const, claim: statement, source: "visitor", publishedAt: new Date().toISOString() };
   const judged = await judgePairs(claims.map((b) => ({ a: side, b })));
   const result: CheckResult = { conflicts: [], consistent: [] };
   claims.forEach((claim, i) => {
