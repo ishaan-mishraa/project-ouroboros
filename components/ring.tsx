@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
+import { shortName } from "@/lib/format";
 import { buildRing, CX, CY, R, VIEW } from "@/lib/ring";
 import type { Claim, Conflict } from "@/lib/types";
 
@@ -56,7 +57,7 @@ export function Ring({ claims, conflicts, visible, selected, onSelect }: Props) 
 
       {segments.map((s) => (
         <Link key={s.slug} href={`/actor/${s.slug}`} className="ring-label" data-active={active.has(s.slug) || undefined} {...hover(s.slug)}>
-          <text x={s.label.x} y={s.label.y} textAnchor={s.label.anchor} dominantBaseline="middle">{s.name}</text>
+          <text x={s.label.x} y={s.label.y} textAnchor={s.label.anchor} dominantBaseline="middle">{shortName(s.name)}<title>{s.name}</title></text>
         </Link>
       ))}
     </svg>

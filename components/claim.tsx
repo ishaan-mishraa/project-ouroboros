@@ -12,7 +12,7 @@ export function ClaimBlock({ claim, linkActor = true }: { claim: Claim; linkActo
         {claim.kind === "action" ? <span className="claim-kind">Action</span> : null}
       </p>
       <p className="claim-text">{claim.claim}</p>
-      {claim.quote ? <p className="claim-quote">“{claim.quote}”</p> : null}
+      {claim.quote && !claim.claim.includes(claim.quote) ? <p className="claim-quote">“{claim.quote}”</p> : null}
       <p className="claim-source">
         <a href={claim.url} target="_blank" rel="noreferrer">{claim.source}</a>, {formatDay(claim.publishedAt)}
       </p>

@@ -9,8 +9,8 @@ export const count = (n: number, one: string, many = `${one}s`) => `${n.toLocale
 
 export const TYPE_LABEL: Record<ConflictType, string> = { reversal: "Reversals", gap: "Say–do gaps", dispute: "Disputes" };
 
-const THE = new Set(["United States", "United Kingdom", "European Union", "United Nations", "United Arab Emirates", "International Criminal Court"]);
-const name = (s: string, start = false) => (THE.has(s) ? `${start ? "The" : "the"} ${s}` : s);
+const THE = /^(United|European|International|World|African|Arab) /;
+const name = (s: string, start = false) => (THE.test(s) ? `${start ? "The" : "the"} ${s}` : s);
 
 export function conflictTitle(c: Conflict) {
   const a = name(c.a.actorName, true);
@@ -18,3 +18,11 @@ export function conflictTitle(c: Conflict) {
   if (c.type === "gap") return `${a} says one thing and does another`;
   return `${a} and ${name(c.b.actorName)} disagree`;
 }
+
+const SHORT: Record<string, string> = {
+  "International Criminal Court": "ICC", "International Court of Justice": "ICJ", "International Atomic Energy Agency": "IAEA",
+  "World Health Organization": "WHO", "World Trade Organization": "WTO", "International Monetary Fund": "IMF", "United Arab Emirates": "UAE",
+};
+
+/** Names beside the ring have little room. */
+export const shortName = (s: string) => SHORT[s] ?? (s.length > 20 ? `${s.slice(0, 18).trimEnd()}…` : s);

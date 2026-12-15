@@ -1,6 +1,7 @@
 // Measures the judge against pairs labelled by hand: npm run eval (needs GEMINI_API_KEY in .env.local)
 // Positives are the sample conflicts. Negatives are deliberately close: same topic, often same actor.
 import sample from "../data/sample.json";
+import { confirmConflicts, isConflict } from "../lib/confirm";
 import { judgePairs } from "../lib/gemini";
 import type { Claim } from "../lib/types";
 
@@ -32,11 +33,11 @@ const cases = [
 ];
 
 const results: Awaited<ReturnType<typeof judgePairs>> = [];
-for (let i = 0; i < cases.length; i += 10) results.push(...(await judgePairs(cases.slice(i, i + 10))));
+for (let i = 0; i < cases.length; i += 10) results.push(...(await confirmConflicts(cases.slice(i, i + 10), judgePairs)));
 
 let [hit, missed, falseAlarm, quiet] = [0, 0, 0, 0];
 cases.forEach((c, i) => {
-  const said = Boolean(results[i]?.conflict && results[i]!.confidence >= 0.7);
+  const said = isConflict(results[i]);
   if (c.conflict) { if (said) hit++; else missed++; } else if (said) falseAlarm++; else quiet++;
   if (said !== c.conflict) console.log(`${c.conflict ? "MISSED" : "FALSE ALARM"}\n  ${c.a.claim}\n  ${c.b.claim}\n  ${results[i]?.explanation}`);
 });
