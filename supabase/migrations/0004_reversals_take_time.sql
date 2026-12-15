@@ -1,6 +1,6 @@
--- An actor is compared with itself only across at least two days. Claims closer together are nearly
--- always two outlets covering one event in different words, which looked like an actor
--- contradicting itself. Disputes between two actors are not affected.
+-- Compares an actor with itself only across at least two days. Claims closer together are nearly
+-- always two outlets covering one event in different words. Disputes between two actors can be
+-- from the same day.
 
 create or replace function public.candidate_pairs(new_ids bigint[], min_similarity real, per_claim int, max_pairs int)
 returns table (claim_a bigint, claim_b bigint, similarity real)

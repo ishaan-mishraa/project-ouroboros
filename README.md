@@ -16,7 +16,12 @@ Each conflict is a line inside a snake eating its own tail. A country is a stret
 | Reversal | An actor contradicts its own earlier position |
 | Say–do gap | An actor's actions contradict its words |
 
-You can also paste in a statement and see what it clashes with.
+## What you can do
+
+- **Explore the ring.** Choose a line to read both sides, with a link to each source.
+- **Filter conflicts** by type or topic, or step through them one by one.
+- **Open a country** to see everything on record for it, grouped by topic.
+- **Check a statement.** Paste something an official said and see what it clashes with.
 
 ## How it works
 
@@ -32,23 +37,15 @@ flowchart LR
 
 Vector search finds claims about the same thing, not claims that disagree. "We will attack" and "we will not attack" sit almost on top of each other. So search only proposes pairs, and a language model decides.
 
-The model is kept on a short lead:
+Each step keeps the model in check:
 
-- **Two readings.** A conflict is published only if a second reading, told to look for a way both claims can be true, still finds one.
-- **Checked quotes.** A quote is kept only if those exact words appear in quotation marks in the source.
-- **Rules in code, not in the prompt.** Who spoke, and whether it was a statement or an action, decides the type of conflict. The model only answers whether two claims collide.
-- **Nothing judged twice.** Every verdict is stored, including "no conflict".
-
-## What the first real runs got wrong
-
-Every conflict from the first day was checked against the headlines it came from. The mistakes shaped the design more than the plan did.
-
-| What it published | Why it was wrong | What changed |
-| --- | --- | --- |
-| Russia swapped 500 prisoners, but Trump said 1,702 | 500 was the first part of the larger swap | Claims keep limiting details, and every conflict gets a second reading |
-| Putin defended the "invasion" and denied invading | "Invasion" was the newspaper's word, not his | Claims no longer put an outlet's words in a speaker's mouth |
-| The US "signed" a deal it was still preparing | Two outlets described one event differently | An actor is compared with itself only across two days or more |
-| Nothing at all, with real disputes in the data | Self-comparisons always went first and filled the queue | The closest pairs are judged first, whoever made them |
+- **Claims keep their limits.** Details such as "plans to" or "in the first part of the swap" stay in, and an outlet's loaded words are not put in a speaker's mouth.
+- **Quotes are verified.** A quote is kept only if those exact words appear in quotation marks in the source.
+- **The closest pairs are judged first**, and at least one side must be something an actor said.
+- **An actor is compared with itself only across two days or more**, so two outlets covering one event are not mistaken for a change of position.
+- **Every conflict gets a second reading**, told to look for a way both claims can be true. It is published only if both readings agree.
+- **Code decides the type of conflict**, from who spoke and whether it was a statement or an action. The model only answers whether two claims collide.
+- **Nothing is judged twice.** Every verdict is stored, including "no conflict".
 
 ## Built for free plans
 
