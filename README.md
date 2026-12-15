@@ -23,7 +23,7 @@ flowchart LR
     D --> G[Next.js on Vercel]
 ```
 
-Vector search alone finds claims about the same thing, not claims that disagree. "We will attack" and "we will not attack" sit close together. So search only proposes pairs, and a second model call decides. A pair needs at least one statement: two actions are two events, not a contradiction.
+Vector search alone finds claims about the same thing, not claims that disagree. "We will attack" and "we will not attack" sit close together. So search only proposes pairs, and a second model call decides. A pair needs at least one statement: two actions are two events, not a contradiction. An actor is compared with itself only across two days or more, because closer claims are usually two outlets covering one event.
 
 Safeguards:
 
