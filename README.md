@@ -23,7 +23,7 @@ flowchart LR
     D --> G[Next.js on Vercel]
 ```
 
-Vector search alone finds claims about the same thing, not claims that disagree. "We will attack" and "we will not attack" sit close together. So search only proposes pairs, and a second model call decides.
+Vector search alone finds claims about the same thing, not claims that disagree. "We will attack" and "we will not attack" sit close together. So search only proposes pairs, and a second model call decides. A pair needs at least one statement: two actions are two events, not a contradiction.
 
 Safeguards:
 
@@ -42,7 +42,7 @@ Safeguards:
 | Gemini free quota is small | Work is batched: about 8 to 12 generation calls per run |
 | Supabase free plan has 500 MB | `halfvec` embeddings (about 3 KB per claim), no vector index, and year-old claims without a conflict are deleted |
 | Supabase pauses idle projects | The daily run keeps the project active |
-| Anyone can use the check form | 5 checks a day per visitor and 100 in total, counted in Postgres |
+| Anyone can use the check form | 5 checks a day per visitor and 100 in total, counted in Postgres. Nothing typed is stored, and the counter table cannot pass 101 rows a day |
 
 There is no vector index on purpose. At a few thousand claims an exact scan inside one topic is fast and never misses a neighbour.
 
@@ -55,7 +55,7 @@ npm run dev
 
 Without keys the app shows `data/sample.json`: real headlines from 14–15 December 2026, labelled by hand.
 
-For live data, create a Supabase project, run `supabase/migrations/0001_init.sql`, copy `.env.example` to `.env.local`, fill it in, then start a run:
+For live data, create a Supabase project, run the files in `supabase/migrations` in order, copy `.env.example` to `.env.local`, fill it in, then start a run:
 
 ```bash
 curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/collect
