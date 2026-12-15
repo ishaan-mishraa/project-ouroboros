@@ -23,7 +23,7 @@ beforeAll(async () => {
 describe("candidate_pairs", () => {
   it("pairs close claims on one topic and never repeats a judged pair", async () => {
     const a = await add("russia", "t1", 1, 0);
-    const b = await add("russia", "t1", 1, 0.1);
+    const b = await add("russia", "t1", 1, 0.1, "earlier", "now() - interval '5 days'");
     const c = await add("uk", "t1", 1, 0.05);
     await add("uk", "t1", 0, 1); // far in meaning
     await add("uk", "t2", 1, 0); // other topic
@@ -35,7 +35,7 @@ describe("candidate_pairs", () => {
   });
   it("puts a close dispute ahead of a looser self-comparison", async () => {
     const a = await add("us", "t5", 1, 0);
-    const own = await add("us", "t5", 1, 0.5);
+    const own = await add("us", "t5", 1, 0.5, "u5", "now() - interval '5 days'");
     const dispute = await add("uk", "t5", 1, 0.05);
     expect(await pairs([a])).toEqual([[a, dispute], [a, own]]);
   });
@@ -43,14 +43,17 @@ describe("candidate_pairs", () => {
     const strike = await add("x", "t6", 1, 0, "u1", "now()", "action");
     const swap = await add("y", "t6", 1, 0, "u2", "now()", "action");
     expect(await pairs([strike, swap])).toEqual([]);
-    const denial = await add("x", "t6", 1, 0, "u3");
+    const denial = await add("z", "t6", 1, 0, "u3");
     expect(await pairs([denial])).toEqual([[strike, denial], [swap, denial]]);
   });
-  it("does not compare an actor with itself inside one article", async () => {
-    const a = await add("iran", "t3", 1, 0, "same");
-    await db.query("update claims set claim = 'first' where id = $1", [a]);
-    await add("iran", "t3", 1, 0, "same");
-    expect(await pairs([a])).toEqual([]);
+  it("compares an actor with itself only across two days or more", async () => {
+    const today = await add("iran", "t3", 1, 0);
+    await add("iran", "t3", 1, 0, "other outlet", "now() - interval '1 day'");
+    expect(await pairs([today])).toEqual([]);
+    const lastWeek = await add("iran", "t3", 1, 0, "last week", "now() - interval '7 days'");
+    expect(await pairs([today])).toEqual([[today, lastWeek]]);
+    const rival = await add("us", "t3", 1, 0, "same day");
+    expect(await pairs([rival])).toHaveLength(3); // disputes can happen on the same day
   });
 });
 
