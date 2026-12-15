@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import sample from "@/data/sample.json";
 import { canonicalActor } from "@/lib/actors";
 import { cleanUrl, interleave, parseFeed, type Article } from "@/lib/feeds";
+import { conflictTitle, shortName } from "@/lib/format";
 import { groundedQuote, worthRetrying } from "@/lib/gemini";
 import { conflictType } from "@/lib/types";
 
@@ -72,4 +73,12 @@ it("sample data is consistent with the app's own rules", () => {
     expect(conflictType(a!, b!)).toBe(c.type);
     expect(a!.topic).toBe(b!.topic);
   }
+});
+
+it("writes titles and short names people would write", () => {
+  const c = (type: "dispute" | "gap", a: string, b: string) => ({ type, a: { actorName: a }, b: { actorName: b } }) as unknown as Parameters<typeof conflictTitle>[0];
+  expect(conflictTitle(c("dispute", "United States", "European Parliament"))).toBe("The United States and the European Parliament disagree");
+  expect(conflictTitle(c("dispute", "Kuwait", "Iran"))).toBe("Kuwait and Iran disagree");
+  expect(shortName("International Criminal Court")).toBe("ICC");
+  expect(shortName("European Parliament")).toBe("European Parliament");
 });
