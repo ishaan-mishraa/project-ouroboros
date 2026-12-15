@@ -10,6 +10,12 @@ const EMBEDDING_MODEL = "gemini-embedding-001";
 let client: GoogleGenAI | undefined;
 const ai = () => (client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY }));
 
+/** A bad key or a malformed request fails the same way every time. Limits and outages may pass. */
+export function worthRetrying(error: unknown) {
+  const status = (error as { status?: unknown } | null)?.status;
+  return !(typeof status === "number" && status >= 400 && status < 500 && status !== 408 && status !== 429);
+}
+
 async function generate<T>(schema: z.ZodType<T>, system: string, input: unknown): Promise<T> {
   let lastError: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -23,6 +29,7 @@ async function generate<T>(schema: z.ZodType<T>, system: string, input: unknown)
       return schema.parse(JSON.parse(res.text ?? ""));
     } catch (e) {
       lastError = e;
+      if (!worthRetrying(e)) break;
     }
   }
   throw lastError;

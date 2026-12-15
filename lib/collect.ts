@@ -21,6 +21,8 @@ const must = <T,>({ data, error }: { data: T; error: { message: string } | null 
   return data as NonNullable<T>;
 };
 
+const reason = (e: unknown) => (e as Error).message.slice(0, 300);
+
 export async function collect() {
   const db = writer();
   const run = must(await db.from("runs").insert({}).select("id").single()) as { id: number };
@@ -51,9 +53,12 @@ export async function collect() {
         extracted.push(...(await extractClaims(batch)));
         read.push(...batch.map((a) => a.url));
       } catch (e) {
-        notes.push(`Extraction failed: ${(e as Error).message}`);
+        notes.push(`Extraction failed: ${reason(e)}`);
       }
     }
+
+    // If nothing could be read the run failed, and must not count as an update.
+    if (articles.length && !read.length) throw new Error("No article could be read.");
 
     // Marked only once their claims are safely stored, so a failed run can be repeated.
     const markRead = async () => {
@@ -101,7 +106,7 @@ export async function collect() {
           stats.compared += verdicts.length;
           stats.conflicts += verdicts.filter((v) => v.verdict !== "none").length;
         } catch (e) {
-          notes.push(`Judging failed: ${(e as Error).message}`);
+          notes.push(`Judging failed: ${reason(e)}`);
         }
       }
     }
