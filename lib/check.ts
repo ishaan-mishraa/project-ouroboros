@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { embed, judgePairs } from "./gemini";
 import { CLAIM_COLUMNS, toClaim, writer, type ClaimRow } from "./store";
 import type { Claim } from "./types";
+import { visitorNetwork } from "./visitor";
 
 const PER_VISITOR = 5;
 const PER_DAY = 100;
@@ -12,7 +13,7 @@ export type CheckResult = { conflicts: { claim: Claim; explanation: string }[]; 
 /** Returns null when today's allowance is used up. The statement itself is never stored. */
 export async function checkStatement(statement: string, actorName: string, ip: string): Promise<CheckResult | null> {
   const db = writer();
-  const visitor = createHash("sha256").update(`${process.env.CRON_SECRET}:${new Date().toISOString().slice(0, 10)}:${ip}`).digest("hex").slice(0, 32);
+  const visitor = createHash("sha256").update(`${process.env.CRON_SECRET}:${new Date().toISOString().slice(0, 10)}:${visitorNetwork(ip)}`).digest("hex").slice(0, 32);
   const slot = await db.rpc("take_check_slot", { visitor, per_visitor: PER_VISITOR, per_day: PER_DAY });
   if (slot.error) throw new Error(slot.error.message);
   if (!slot.data) return null;

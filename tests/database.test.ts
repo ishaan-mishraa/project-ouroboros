@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { vector } from "@electric-sql/pglite-pgvector";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -17,7 +17,7 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { vector } });
   await db.exec("create schema extensions; create role anon; create role authenticated; create role service_role bypassrls; grant usage on schema public to anon, service_role; grant usage on schema extensions to anon, service_role;");
   await db.exec("set search_path = public, extensions");
-  await db.exec(readFileSync("supabase/migrations/0001_init.sql", "utf8"));
+  for (const file of readdirSync("supabase/migrations").sort()) await db.exec(readFileSync(`supabase/migrations/${file}`, "utf8"));
 });
 
 describe("candidate_pairs", () => {
@@ -45,6 +45,10 @@ it("take_check_slot stops at the visitor limit and at the site limit", async () 
   const take = async (who: string) => (await db.query<{ ok: boolean }>("select take_check_slot($1, 2, 3) as ok", [who])).rows[0]!.ok;
   expect([await take("v1"), await take("v1"), await take("v1")]).toEqual([true, true, false]);
   expect([await take("v2"), await take("v2")]).toEqual([true, false]);
+
+  // Once the day is used up, new visitors leave nothing behind.
+  for (let i = 0; i < 50; i++) expect(await take(`flood-${i}`)).toBe(false);
+  expect((await db.query<{ n: number }>("select count(*)::int as n from check_usage")).rows[0]!.n).toBe(3);
 });
 
 it("prune_old_rows keeps old claims that are part of a conflict", async () => {
