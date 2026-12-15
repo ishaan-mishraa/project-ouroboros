@@ -1,8 +1,6 @@
--- Two changes to which pairs get judged.
+-- Chooses which pairs of claims are judged.
 -- 1. At least one side must be something an actor said. Two actions are two events, not a contradiction.
--- 2. Closest pairs come first whoever made them, with a small lead for an actor compared with itself.
---    Before, every self-comparison went ahead of every dispute, so on a busy day real disputes
---    never reached the front of the queue.
+-- 2. The closest pairs come first whoever made them, with a small lead for an actor compared with itself.
 
 create or replace function public.candidate_pairs(new_ids bigint[], min_similarity real, per_claim int, max_pairs int)
 returns table (claim_a bigint, claim_b bigint, similarity real)

@@ -1,6 +1,5 @@
--- The counter table could grow without limit: a row was added for every new visitor address,
--- even once the day's allowance was gone. Now a row is written only when a check is allowed,
--- so a day can never hold more than per_day + 1 rows.
+-- Takes one use from both the visitor's and the site's daily allowance, or neither.
+-- A row is written only when a check is allowed, so a day never holds more than per_day + 1 rows.
 
 create or replace function public.take_check_slot(visitor text, per_visitor int, per_day int)
 returns boolean

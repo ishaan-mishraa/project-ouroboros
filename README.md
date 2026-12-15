@@ -1,50 +1,45 @@
 # Ouroboros
 
-A daily record of what governments say and do, checked for places where it conflicts.
+**Finds where governments contradict each other, and themselves.**
 
-Ouroboros reads news feeds from different sides, turns each article into short claims ("Russia says it is open to peace"), and looks for earlier claims that cannot both hold. Conflicts are drawn on a snake biting its own tail: each actor is a stretch of its body, disputes cross the ring, and self-contradictions loop back to where they started.
+[ouroboros.ishaanm.dev](https://ouroboros.ishaanm.dev)
+
+[![The Ouroboros home page: a snake biting its tail, with lines joining countries whose claims conflict](docs/screenshot.png)](https://ouroboros.ishaanm.dev)
+
+Every morning Ouroboros reads 15 news feeds from different sides, turns each article into short claims ("There is only one aggressor in the war in Ukraine"), and looks for claims that cannot both be true. Each conflict is a line inside a snake eating its own tail.
 
 | Conflict | Meaning |
 | --- | --- |
+| Dispute | Two actors make claims that cannot both be true |
 | Reversal | An actor contradicts its own earlier position |
 | Say–do gap | An actor's actions contradict its words |
-| Dispute | Two actors make claims that cannot both hold |
+
+Choose a line to read both sides with their sources, open a country to see its full record, or paste in a statement to see what it clashes with.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[15 RSS feeds] --> B[Extract claims<br/>Gemini, structured output]
-    B --> C[Embed<br/>768 dimensions]
-    C --> D[(Supabase<br/>Postgres + pgvector)]
-    D --> E[Closest earlier claims<br/>on the same topic]
-    E --> F[Judge each pair<br/>Gemini]
-    F --> D
-    D --> G[Next.js on Vercel]
+    A[15 news feeds] --> B[Extract claims]
+    B --> C[(Postgres<br/>+ pgvector)]
+    C --> D[Find close claims<br/>on the same topic]
+    D --> E[Judge:<br/>do they conflict?]
+    E -->|yes| F[Second reading:<br/>can both be true?]
+    F -->|still a conflict| G[Publish]
 ```
 
-Vector search alone finds claims about the same thing, not claims that disagree. "We will attack" and "we will not attack" sit close together. So search only proposes pairs, and a second model call decides. A pair needs at least one statement: two actions are two events, not a contradiction. An actor is compared with itself only across two days or more, because closer claims are usually two outlets covering one event.
+Vector search finds claims about the same thing, not claims that disagree. "We will attack" and "we will not attack" sit almost on top of each other. So search only proposes pairs, and a language model decides.
 
-Safeguards:
+- **Every conflict is read twice.** The second reading looks for a way both claims can be true. A conflict is published only if both readings agree.
+- **Quotes are verified.** A quote is kept only if those exact words appear in quotation marks in the source.
+- **Reversals need time.** An actor is compared with itself only across two days or more, so two outlets covering one event do not look like a change of position.
+- **Code decides the type of conflict**, from who spoke and whether it was a statement or an action. The model only answers whether two claims collide.
 
-- A quote is kept only if those exact words appear in quotation marks in the source.
-- The conflict type is set by code from who spoke and whether it was a statement or an action. The model only answers whether the two collide.
-- A conflict is published only when two separate readings agree. The second one is told to look for a way both claims can be true.
-- Verdicts below 0.7 confidence are stored as "no conflict" and not shown.
-- Every judged pair is stored, so no pair is paid for twice.
-- `npm run eval` scores the judge on 20 hand-labelled pairs, most of the negatives chosen to be confusing.
+It reads headlines and summaries, so context can be missing, and a conflict does not say who is right. Every claim links to its source.
 
-## Built for free plans
+## Built with
 
-| Limit | What the app does |
-| --- | --- |
-| Vercel Hobby runs a cron job once a day | One run reads up to 80 new articles, taking turns between feeds |
-| Gemini free quota is small | Work is batched: about 8 to 12 generation calls per run |
-| Supabase free plan has 500 MB | `halfvec` embeddings (about 3 KB per claim), no vector index, and year-old claims without a conflict are deleted |
-| Supabase pauses idle projects | The daily run keeps the project active |
-| Anyone can use the check form | 5 checks a day per visitor and 100 in total, counted in Postgres. Nothing typed is stored, and the counter table cannot pass 101 rows a day |
-
-There is no vector index on purpose. At a few thousand claims an exact scan inside one topic is fast and never misses a neighbour.
+Next.js, React and TypeScript, Supabase (Postgres and pgvector), the Gemini API, and Vercel.
 
 ## Run it
 
@@ -53,26 +48,26 @@ npm install
 npm run dev
 ```
 
-Without keys the app shows `data/sample.json`: real headlines from 14–15 December 2026, labelled by hand.
+Without keys the app shows sample data from real headlines. For live data, run the files in `supabase/migrations` on a Supabase project, copy `.env.example` to `.env.local`, and fill in:
 
-For live data, create a Supabase project, run the files in `supabase/migrations` in order, copy `.env.example` to `.env.local`, fill it in, then start a run:
+| Variable | Used for |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Address of the database |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Reading claims and conflicts |
+| `SUPABASE_SECRET_KEY` | Writing, on the server only |
+| `GEMINI_API_KEY` | Extracting, matching and judging claims |
+| `CRON_SECRET` | Starting the daily run |
+
+Then start a run:
 
 ```bash
 curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/collect
 ```
 
-| Command | Does |
-| --- | --- |
-| `npm test` | Unit tests, plus the real migration in an in-memory Postgres |
-| `npm run eval` | Scores the judge on labelled pairs (needs a Gemini key) |
-| `npx tsx scripts/feeds.ts` | Shows what each feed returns now |
+`npm test` runs the tests, including the database migrations in an in-memory Postgres.
 
-## Security
+The daily run is in `lib/collect.ts`, the prompts are in `lib/gemini.ts`, and the snake is drawn in `lib/ring.ts`.
 
-The browser never talks to the database. The public key can read claims and conflicts, enforced by row level security and column grants, and nothing else. Writes need the server's secret key. `/api/collect` needs `CRON_SECRET`. Statements typed into the check form are not stored.
+---
 
-## Limits
-
-It reads headlines and summaries, not full articles. Claims are what an outlet reported, and both the outlet and the model can be wrong. A conflict does not say who is right.
-
-Built by [Ishaan Mishra](https://ishaanm.dev).
+Built by [Ishaan Mishra](https://ishaanm.dev)
