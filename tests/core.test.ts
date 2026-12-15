@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import sample from "@/data/sample.json";
 import { canonicalActor } from "@/lib/actors";
 import { cleanUrl, interleave, parseFeed, type Article } from "@/lib/feeds";
-import { groundedQuote } from "@/lib/gemini";
+import { groundedQuote, worthRetrying } from "@/lib/gemini";
 import { conflictType } from "@/lib/types";
 
 describe("canonicalActor", () => {
@@ -44,6 +44,12 @@ describe("groundedQuote", () => {
     expect(groundedQuote("Russia is the only aggressor", article)).toBeNull();
     expect(groundedQuote("aggressor", article)).toBeNull();
   });
+});
+
+it("retries limits and outages, not a rejected key", () => {
+  expect([400, 401, 403, 404].map((status) => worthRetrying({ status }))).toEqual([false, false, false, false]);
+  expect([429, 500, 503].map((status) => worthRetrying({ status }))).toEqual([true, true, true]);
+  expect(worthRetrying(new SyntaxError("bad JSON"))).toBe(true);
 });
 
 it("names conflicts by who and how", () => {
