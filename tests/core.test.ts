@@ -4,7 +4,7 @@ import { canonicalActor } from "@/lib/actors";
 import { cleanUrl, interleave, parseFeed, type Article } from "@/lib/feeds";
 import { conflictTitle, shortName } from "@/lib/format";
 import { groundedQuote, worthRetrying } from "@/lib/gemini";
-import { conflictType } from "@/lib/types";
+import { fitKind } from "@/lib/types";
 
 describe("canonicalActor", () => {
   it.each([
@@ -60,9 +60,14 @@ it("retries limits and outages, not a rejected key", () => {
 
 it("names conflicts by who and how", () => {
   const s = { actor: "x", kind: "statement" as const };
-  expect(conflictType(s, s)).toBe("reversal");
-  expect(conflictType(s, { ...s, kind: "action" })).toBe("gap");
-  expect(conflictType(s, { ...s, actor: "y" })).toBe("dispute");
+  const other = { ...s, actor: "y" };
+  expect(fitKind("blame", s, other)).toBe("blame");
+  expect(fitKind("promise", s, s)).toBe("promise");
+  // A kind from the wrong half, an unknown one, or none at all falls back to what the claims themselves show.
+  expect(fitKind("change", s, other)).toBe("stance");
+  expect(fitKind("blame", s, s)).toBe("change");
+  expect(fitKind(null, s, { ...s, kind: "action" })).toBe("gap");
+  expect(fitKind("nonsense", s, other)).toBe("stance");
 });
 
 it("sample data is consistent with the app's own rules", () => {
@@ -70,7 +75,9 @@ it("sample data is consistent with the app's own rules", () => {
   for (const c of sample.claims) expect(canonicalActor(c.actorName)?.slug).toBe(c.actor);
   for (const c of sample.conflicts) {
     const [a, b] = [byId.get(c.a)!, byId.get(c.b)!] as { actor: string; kind: "statement" | "action"; topic: string }[];
-    expect(conflictType(a!, b!)).toBe(c.type);
+    expect(fitKind(c.kind, a!, b!)).toBe(c.kind);
+    expect(c.question).toMatch(/\?$/);
+    expect(new Set(c.answers).size).toBe(2);
     expect(a!.topic).toBe(b!.topic);
   }
 });
@@ -79,6 +86,7 @@ it("writes titles and short names people would write", () => {
   const c = (type: "dispute" | "gap", a: string, b: string) => ({ type, a: { actorName: a }, b: { actorName: b } }) as unknown as Parameters<typeof conflictTitle>[0];
   expect(conflictTitle(c("dispute", "United States", "European Parliament"))).toBe("The United States and the European Parliament disagree");
   expect(conflictTitle(c("dispute", "Kuwait", "Iran"))).toBe("Kuwait and Iran disagree");
+  expect(conflictTitle({ ...c("dispute", "Kuwait", "Iran"), question: "Who fired first?" })).toBe("Who fired first?");
   expect(shortName("International Criminal Court")).toBe("ICC");
   expect(shortName("European Parliament")).toBe("European Parliament");
 });

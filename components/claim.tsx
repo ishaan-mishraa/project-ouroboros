@@ -3,7 +3,7 @@ import { formatDay } from "@/lib/format";
 import type { Claim } from "@/lib/types";
 
 /** One claim with who made it, the source's own words when we have them, and a link to check it. */
-export function ClaimBlock({ claim, linkActor = true }: { claim: Claim; linkActor?: boolean }) {
+export function ClaimBlock({ claim, linkActor = true, answer }: { claim: Claim; linkActor?: boolean; answer?: string | undefined }) {
   return (
     <article className="claim">
       <p className="claim-who">
@@ -11,6 +11,7 @@ export function ClaimBlock({ claim, linkActor = true }: { claim: Claim; linkActo
         {claim.speaker ? <span>{linkActor ? ", " : ""}{claim.speaker}</span> : null}
         {claim.kind === "action" ? <span className="claim-kind">Action</span> : null}
       </p>
+      {answer ? <p className="claim-answer">{answer}</p> : null}
       <p className="claim-text">{claim.claim}</p>
       {claim.quote && !claim.claim.includes(claim.quote) ? <p className="claim-quote">“{claim.quote}”</p> : null}
       <p className="claim-source">

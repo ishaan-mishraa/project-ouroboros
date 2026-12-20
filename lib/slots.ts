@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { writer } from "./store";
 import { visitorNetwork } from "./visitor";
 
-const LIMITS = { check: [5, 60], compare: [3, 12], report: [10, 300] } as const;
+const LIMITS = { check: [5, 60], report: [10, 300] } as const;
 export type SlotKind = keyof typeof LIMITS;
 
 /** On Vercel this header is set by the platform and cannot be forged by the visitor. */

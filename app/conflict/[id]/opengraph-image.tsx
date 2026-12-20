@@ -22,7 +22,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           <div style={{ display: "flex", gap: 36 }}>
             {[c.a, c.b].map((s, i) => (
               <div key={i} style={{ display: "flex", flexDirection: "column", width: 522, background: "#f8fbf8", borderLeft: `8px solid ${line}`, padding: "26px 28px" }}>
-                <div style={{ fontSize: 24, color: "#465c52" }}>{cut(s.actorName, 34)}</div>
+                <div style={{ fontSize: 24, color: "#465c52" }}>{cut(c.answers?.[i] ? `${s.actorName}: ${c.answers[i]}` : s.actorName, 46)}</div>
                 <div style={{ fontSize: 31, lineHeight: 1.25, marginTop: 10 }}>{cut(s.claim, 150)}</div>
               </div>
             ))}

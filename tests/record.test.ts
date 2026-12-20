@@ -33,7 +33,7 @@ it("reads the date field the EU Council uses", () => {
 describe("stories", () => {
   const conflict = (id: number, a: string, b: string, day: string, topic = "nuclear", type: ConflictType = "dispute"): Conflict => {
     const claim = (actor: string) => ({ actor, topic, publishedAt: `${day}T00:00:00Z` }) as unknown as Claim;
-    return { id, type, confidence: 1, explanation: "", a: claim(a), b: claim(b) };
+    return { id, type, kind: type === "dispute" ? "stance" : "change", question: null, answers: null, confidence: 1, explanation: "", a: claim(a), b: claim(b) };
   };
   it("tells one argument once, newest first, whichever side spoke first", () => {
     const stories = groupStories([conflict(1, "uk", "russia", "2026-12-01"), conflict(2, "russia", "uk", "2026-12-10"), conflict(3, "us", "iran", "2026-12-05")]);

@@ -1,11 +1,12 @@
 import "server-only";
+import { canonicalActor } from "./actors";
 import { confirmConflicts, isConflict } from "./confirm";
 import { embed, judgePairs } from "./gemini";
 import { CLAIM_COLUMNS, toClaim, writer, type ClaimRow } from "./store";
 import { takeSlot } from "./slots";
 import type { Claim } from "./types";
 
-export type CheckResult = { conflicts: { claim: Claim; explanation: string }[]; consistent: Claim[] };
+export type CheckResult = { conflicts: { claim: Claim; explanation: string; question: string }[]; consistent: Claim[] };
 
 /** Returns null when today's allowance is used up. The statement itself is never stored. */
 export async function checkStatement(statement: string, actorName: string, ip: string): Promise<CheckResult | null> {
@@ -22,12 +23,12 @@ export async function checkStatement(statement: string, actorName: string, ip: s
   const byId = new Map((rows.data as ClaimRow[]).map((r) => [r.id, toClaim(r)]));
   const claims = ids.flatMap((id) => byId.get(id) ?? []);
 
-  const side = { actorName: actorName || "unnamed speaker", speaker: null, kind: "statement" as const, claim: statement, source: "visitor", publishedAt: new Date().toISOString() };
+  const side = { actor: canonicalActor(actorName)?.slug ?? "visitor", actorName: actorName || "unnamed speaker", speaker: null, kind: "statement" as const, claim: statement, source: "visitor", publishedAt: new Date().toISOString() };
   const judged = await confirmConflicts(claims.map((b) => ({ a: side, b })), judgePairs);
   const result: CheckResult = { conflicts: [], consistent: [] };
   claims.forEach((claim, i) => {
     const j = judged[i];
-    if (j && isConflict(j)) result.conflicts.push({ claim, explanation: j.explanation });
+    if (j && isConflict(j)) result.conflicts.push({ claim, explanation: j.explanation, question: j.question });
     else result.consistent.push(claim);
   });
   return result;

@@ -5,6 +5,7 @@ import { useId, useMemo, useState } from "react";
 import { shortName } from "@/lib/format";
 import { buildRing, CX, CY, R, VIEW } from "@/lib/ring";
 import type { Claim, Conflict } from "@/lib/types";
+import { SnakeHead } from "./snake-head";
 
 type Props = { claims: Claim[]; conflicts: Conflict[]; visible: Set<number>; selected: number | null; onSelect: (id: number) => void };
 
@@ -49,11 +50,7 @@ export function Ring({ claims, conflicts, visible, selected, onSelect }: Props) 
           </g>
         ))}
       </g>
-      <g className="ring-head" transform={head} aria-hidden="true">
-        <path d="M-3 -16C6 -25 22 -33 42 -30C56 -28 68 -21 76 -12C62 -10 48 -6 34 0C48 5 60 10 69 18C56 28 40 32 24 29C12 27 3 22 -3 16Z" />
-        <circle cx="33" cy="-15" r="5.5" />
-        <ellipse cx="33.5" cy="-15" rx="1.6" ry="4.4" />
-      </g>
+      <SnakeHead transform={head} />
 
       {segments.map((s) => (
         <Link key={s.slug} href={`/actor/${s.slug}`} className="ring-label" data-active={active.has(s.slug) || undefined} {...hover(s.slug)}>

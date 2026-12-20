@@ -33,14 +33,32 @@ export type Claim = {
   publishedAt: string;
 };
 
-/** reversal: an actor contradicts itself. gap: its actions contradict its words. dispute: two actors clash. */
+/** How a conflict is drawn. reversal: an actor contradicts itself. gap: it does not do as it says. dispute: two actors clash. */
 export type ConflictType = "reversal" | "gap" | "dispute";
+
+/** What a conflict is about. The first four are between two actors, the rest within one. */
+export const KINDS = {
+  facts: { type: "dispute", label: "Two versions", about: "They give different accounts of the same thing." },
+  blame: { type: "dispute", label: "Blame", about: "Each holds the other side responsible." },
+  demand: { type: "dispute", label: "Standoff", about: "One demands what the other refuses." },
+  stance: { type: "dispute", label: "Opposite sides", about: "They want opposite things on the same question." },
+  change: { type: "reversal", label: "Change of mind", about: "It now says the opposite of what it said before." },
+  shift: { type: "reversal", label: "Shift", about: "Its position has moved a clear step, without turning round." },
+  gap: { type: "gap", label: "Says one, does another", about: "Its actions contradict its words." },
+  promise: { type: "gap", label: "Missed promise", about: "It did not do what it promised, or not in time." },
+} as const satisfies Record<string, { type: ConflictType; label: string; about: string }>;
+
+export type ConflictKind = keyof typeof KINDS;
+export const KIND_IDS = Object.keys(KINDS) as ConflictKind[];
 
 export type Conflict = {
   id: number;
   type: ConflictType;
+  kind: ConflictKind;
   confidence: number;
   explanation: string;
+  question: string | null; // the one question both sides answer
+  answers: [string, string] | null; // in the same order as a and b
   a: Claim;
   b: Claim;
 };
@@ -49,7 +67,10 @@ export type Run = { finishedAt: string; articles: number; claims: number; compar
 
 export type Overview = { claims: Claim[]; conflicts: Conflict[]; lastRun: Run | null; sample: boolean };
 
-export function conflictType(a: Pick<Claim, "actor" | "kind">, b: Pick<Claim, "actor" | "kind">): ConflictType {
-  if (a.actor !== b.actor) return "dispute";
-  return a.kind === b.kind ? "reversal" : "gap";
+/** Two actors cannot change one mind, and one actor cannot dispute with itself. A kind from the wrong half is put right. */
+export function fitKind(kind: string | null, a: Pick<Claim, "actor" | "kind">, b: Pick<Claim, "actor" | "kind">): ConflictKind {
+  const known = KIND_IDS.find((k) => k === kind);
+  const same = a.actor === b.actor;
+  if (known && (KINDS[known].type === "dispute") !== same) return known;
+  return same ? (a.kind === b.kind ? "change" : "gap") : "stance";
 }

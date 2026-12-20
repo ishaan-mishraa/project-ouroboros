@@ -7,7 +7,7 @@ import { CopyLink } from "@/components/copy-link";
 import { Report } from "@/components/report";
 import { conflictTitle } from "@/lib/format";
 import { getConflict } from "@/lib/store";
-import { TOPICS } from "@/lib/types";
+import { KINDS, TOPICS } from "@/lib/types";
 import { voteLine } from "@/lib/votes";
 
 export const revalidate = 3600;
@@ -36,9 +36,10 @@ export default async function ConflictPage({ params }: Props) {
       <p className="lede">{conflict.explanation}</p>
       <div className="sheet">
         <div className={`pair sides is-${conflict.type}`}>
-          <ClaimBlock claim={conflict.a} />
-          <ClaimBlock claim={conflict.b} />
+          <ClaimBlock claim={conflict.a} answer={conflict.answers?.[0]} />
+          <ClaimBlock claim={conflict.b} answer={conflict.answers?.[1]} />
         </div>
+        <p className="votes"><strong>{KINDS[conflict.kind].label}.</strong> {KINDS[conflict.kind].about}</p>
         {votes && <p className="votes">{votes} An abstention counts as half a match.</p>}
       </div>
       <div className="actions">
@@ -50,7 +51,7 @@ export default async function ConflictPage({ params }: Props) {
           <h2>More between them</h2>
           {related.map((c) => (
             <Link key={c.id} href={`/conflict/${c.id}`} className={`is-${c.type}`}>
-              <strong>{TOPICS[c.a.topic]}</strong>
+              <strong>{c.question ?? TOPICS[c.a.topic]}</strong>
               <span>{c.explanation}</span>
             </Link>
           ))}

@@ -1,17 +1,18 @@
 import "server-only";
 import { chunk, inParallel } from "./batch";
 import { chooseArticles } from "./choose";
-import { confirmConflicts, isConflict } from "./confirm";
+import { confirmConflicts, isConflict, type Judgement } from "./confirm";
 import { embed, extractClaims, judgePairs, type ExtractedClaim } from "./gemini";
 import { CLAIM_COLUMNS, toClaim, writer, type ClaimRow } from "./store";
-import { conflictType } from "./types";
+import { fitKind, KINDS, type Claim } from "./types";
 
 // One run a day on free plans: about 5 calls to pick headlines, 12 to 20 to extract claims,
 // 2 to embed them and 15 to 20 to judge them.
 const EXTRACT_BATCH = 10;
 const MAX_PAIRS = 140;
 const JUDGE_BATCH = 10;
-const PER_CLAIM = 4;
+const PER_CLAIM = 5;
+const REREAD = 30;
 const MIN_SIMILARITY = 0.76; // below this, claims share a topic but not a subject
 
 const must = <T,>({ data, error }: { data: T; error: { message: string } | null }) => {
@@ -19,7 +20,37 @@ const must = <T,>({ data, error }: { data: T; error: { message: string } | null 
   return data as NonNullable<T>;
 };
 
+type Sides = { a: Claim; b: Claim };
+
+/** How a judged pair is stored. Pairs that do not clash keep only the reason. */
+function verdictOf(j: Judgement, { a, b }: Sides) {
+  const about = { confidence: j.confidence, explanation: j.explanation };
+  if (!isConflict(j)) return { ...about, verdict: "none", kind: null, question: null, answer_a: null, answer_b: null };
+  const kind = fitKind(j.kind, a, b);
+  return { ...about, verdict: KINDS[kind].type, kind, question: j.question, answer_a: j.answers[0], answer_b: j.answers[1] };
+}
+
 const reason = (e: unknown) => (e as Error).message.slice(0, 300);
+
+/** Conflicts found before kinds and questions existed are read again, a few each run, until all have them. */
+async function rereadOld(db: ReturnType<typeof writer>, notes: string[]) {
+  try {
+    const rows = must(
+      await db.from("comparisons").select(`id, a:claims!comparisons_claim_a_fkey(${CLAIM_COLUMNS}), b:claims!comparisons_claim_b_fkey(${CLAIM_COLUMNS})`)
+        .neq("verdict", "none").is("kind", null).order("id", { ascending: false }).limit(REREAD),
+    ) as unknown as { id: number; a: ClaimRow; b: ClaimRow }[];
+    for (const batch of chunk(rows, JUDGE_BATCH)) {
+      const sides = batch.map((r) => ({ a: toClaim(r.a), b: toClaim(r.b) }));
+      const judged = await confirmConflicts(sides, judgePairs);
+      for (const [i, r] of batch.entries()) {
+        const j = judged[i];
+        if (j) must(await db.from("comparisons").update(verdictOf(j, sides[i]!)).eq("id", r.id).select("id"));
+      }
+    }
+  } catch (e) {
+    notes.push(`Rereading failed: ${reason(e)}`);
+  }
+}
 
 export async function collect() {
   const db = writer();
@@ -91,8 +122,7 @@ export async function collect() {
             const j = judged[i];
             const s = sides[i];
             if (!j || !s) return [];
-            const verdict = isConflict(j) ? conflictType(s.a, s.b) : "none";
-            return [{ claim_a: p.claim_a, claim_b: p.claim_b, similarity: p.similarity, verdict, confidence: j.confidence, explanation: j.explanation }];
+            return [{ claim_a: p.claim_a, claim_b: p.claim_b, similarity: p.similarity, ...verdictOf(j, s) }];
           });
           must(await db.from("comparisons").upsert(verdicts, { onConflict: "claim_a,claim_b", ignoreDuplicates: true }).select("id"));
           stats.compared += verdicts.length;
@@ -102,6 +132,7 @@ export async function collect() {
         }
       });
     }
+    await rereadOld(db, notes);
     const pruned = await db.rpc("prune_old_rows");
     if (pruned.error) throw new Error(pruned.error.message);
   } catch (e) {
