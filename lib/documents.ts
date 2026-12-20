@@ -36,7 +36,7 @@ export function locate(doc: Doc, quote: string, guess: number): number | null {
 }
 
 /** Groups pages into parts small enough to read in one go. */
-export function parts(doc: Doc, limit = 20_000): { page: number; text: string }[][] {
+export function parts(doc: Doc, limit = 9_000): { page: number; text: string }[][] {
   const out: { page: number; text: string }[][] = [];
   let part: { page: number; text: string }[] = [];
   let length = 0;

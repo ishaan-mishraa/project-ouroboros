@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { ClaimBlock } from "@/components/claim";
 import { conflictTitle, count } from "@/lib/format";
-import { getActor } from "@/lib/store";
+import { getActor, listActors } from "@/lib/store";
 import { TOPICS, type Topic } from "@/lib/types";
+import { VOTE_YEAR, votingNeighbours } from "@/lib/votes";
 
 export const revalidate = 3600;
 export const generateStaticParams = () => [];
@@ -18,8 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ActorPage({ params }: Props) {
-  const actor = await load((await params).slug);
+  const { slug } = await params;
+  const actor = await load(slug);
   if (!actor) notFound();
+  const neighbours = votingNeighbours(slug, await listActors());
 
   const byTopic = Object.entries(Object.groupBy(actor.claims, (c) => c.topic)) as [Topic, typeof actor.claims][];
   byTopic.sort((a, b) => b[1].length - a[1].length);
@@ -29,6 +33,18 @@ export default async function ActorPage({ params }: Props) {
     <div className="page">
       <h1>{actor.name}</h1>
       <p className="lede">{count(actor.claims.length, "claim")} on record, {count(own, "conflict")} with itself and {count(actor.conflicts.length - own, "dispute")} with others.</p>
+
+      {neighbours && (
+        <dl className="neighbours">
+          {([["Votes most like", neighbours.most], ["Votes least like", neighbours.least]] as const).map(([label, list]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              {list.map((n) => <dd key={n.slug}><Link href={`/versus?a=${slug}&b=${n.slug}`}>{n.name}</Link> {n.likeness}%</dd>)}
+            </div>
+          ))}
+          <p>UN General Assembly, {VOTE_YEAR}, among countries on this record.</p>
+        </dl>
+      )}
 
       {actor.conflicts.length > 0 && (
         <section className="actor-conflicts">

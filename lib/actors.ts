@@ -1,7 +1,7 @@
 // Reports name the same actor many ways ("Moscow", "the Kremlin", "Russian Federation").
 // Everything is folded onto one canonical name, so an actor's record stays in one place.
 
-const ALIASES: Record<string, string[]> = {
+export const ACTOR_ALIASES: Record<string, string[]> = {
   "United States": ["us", "usa", "u s", "u s a", "united states of america", "america", "washington", "white house", "the white house", "pentagon", "state department", "trump administration"],
   "United Kingdom": ["uk", "u k", "britain", "great britain", "england", "london", "downing street", "no 10"],
   Russia: ["russian federation", "moscow", "kremlin", "the kremlin"],
@@ -43,7 +43,7 @@ const key = (s: string) =>
     .replace(/^the (?=.)/, "");
 
 const LOOKUP = new Map<string, string>();
-for (const [name, aliases] of Object.entries(ALIASES)) {
+for (const [name, aliases] of Object.entries(ACTOR_ALIASES)) {
   for (const alias of [name, ...aliases]) LOOKUP.set(key(alias), name);
 }
 

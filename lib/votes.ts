@@ -18,6 +18,16 @@ export function voteLikeness(a: string, b: string): number | null {
   return value === undefined || value < 0 ? null : value;
 }
 
+/** The countries on record that voted most and least like this one. */
+export function votingNeighbours(actor: string, others: { slug: string; name: string }[], n = 3) {
+  const scored = others.flatMap((o) => {
+    const likeness = voteLikeness(actor, o.slug);
+    return likeness === null ? [] : [{ ...o, likeness }];
+  });
+  scored.sort((a, b) => b.likeness - a.likeness || a.name.localeCompare(b.name));
+  return scored.length < n * 2 ? null : { most: scored.slice(0, n), least: scored.slice(-n).reverse() };
+}
+
 /** One plain sentence of context for a dispute between two countries, or null. */
 export function voteLine(c: Conflict): string | null {
   if (c.type !== "dispute") return null;

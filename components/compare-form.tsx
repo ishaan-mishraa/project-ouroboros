@@ -95,10 +95,27 @@ export function CompareForm({ enabled }: { enabled: boolean }) {
 }
 
 function Result({ docs, data }: { docs: Doc[]; data: CompareResult }) {
+  const [copied, setCopied] = useState(false);
   const n = data.conflicts.length;
+  const cite = (p: Passage) => `${docs[p.doc]?.name}, page ${p.page}: "${p.quote}"`;
+
+  async function copy() {
+    const text = data.conflicts.map((c, i) => `${i + 1}. ${c.explanation}\n   ${cite(c.a)}\n   ${cite(c.b)}`).join("\n\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt("Copy the results", text);
+    }
+  }
+
   return (
     <section className="compare-result">
-      <h2>{n ? `${count(n, "contradiction")} found` : "No contradictions found"}</h2>
+      <div className="latest-head">
+        <h2>{n ? `${count(n, "contradiction")} found` : "No contradictions found"}</h2>
+        {n > 0 && <button type="button" className="button quiet" onClick={copy}>{copied ? "Copied" : "Copy results"}</button>}
+      </div>
       <p className="note">{count(data.passages, "statement")} checked. {n ? "Read each one in the document before you act on it." : "Something may still have been missed, so this does not replace reading the documents."}</p>
       {data.conflicts.map((c, i) => (
         <article key={i}>

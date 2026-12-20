@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ouroboros.ishaanm.dev"),
   title: { default: "Ouroboros: where governments contradict themselves", template: "%s | Ouroboros" },
   description,
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
   openGraph: { title: "Ouroboros", description, type: "website" },
 };
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Ouroboros
           </Link>
           <nav aria-label="Main">
+            <Link href="/record">Record</Link>
             <Link href="/check">Check<span> a statement</span></Link>
             <Link href="/compare">Compare<span> documents</span></Link>
             <Link href="/how-it-works">How it works</Link>
