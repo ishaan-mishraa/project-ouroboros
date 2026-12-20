@@ -26,6 +26,15 @@ async function unseen(db: SupabaseClient, articles: Article[]): Promise<Set<stri
   return new Set(articles.map((a) => a.url).filter((u) => !known.has(u)));
 }
 
+/** Archive pages are judged by what is on record, not by what was once looked at, so a page can be read again. */
+async function notOnRecord(db: SupabaseClient, articles: Article[]): Promise<Article[]> {
+  if (!articles.length) return [];
+  const { data, error } = await db.from("claims").select("url").in("url", articles.map((a) => a.url));
+  if (error) throw new Error(error.message);
+  const known = new Set(data.map((r) => r.url as string));
+  return articles.filter((a) => !known.has(a.url));
+}
+
 /** Today's news: every fresh headline is looked at, and only the relevant ones are read. */
 async function todaysNews(db: SupabaseClient, notes: string[]) {
   const { groups, failed } = await fetchFeeds();
@@ -70,8 +79,7 @@ async function pastStatements(db: SupabaseClient, notes: string[]) {
       try {
         const page = await archive.page(at.page);
         const within = page.filter((a) => a.publishedAt > limit);
-        const fresh = await unseen(db, within);
-        const chosen = (await pickArticles(within.filter((a) => fresh.has(a.url)))).slice(0, PER_ARCHIVE);
+        const chosen = (await pickArticles(await notOnRecord(db, within))).slice(0, PER_ARCHIVE);
         for (const a of chosen) if (archive.body) a.summary = await archive.body(a);
         articles.push(...chosen);
         moves.push({ source: archive.id, next_page: at.page + 1, done: within.length < page.length || page.length === 0 });

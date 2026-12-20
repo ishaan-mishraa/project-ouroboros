@@ -6,9 +6,9 @@ import { embed, extractClaims, judgePairs, type ExtractedClaim } from "./gemini"
 import { CLAIM_COLUMNS, toClaim, writer, type ClaimRow } from "./store";
 import { conflictType } from "./types";
 
-// One run a day on free plans: about 5 calls to pick headlines, 6 to extract claims,
+// One run a day on free plans: about 5 calls to pick headlines, 12 to 20 to extract claims,
 // 2 to embed them and 15 to 20 to judge them.
-const EXTRACT_BATCH = 20;
+const EXTRACT_BATCH = 10;
 const MAX_PAIRS = 140;
 const JUDGE_BATCH = 10;
 const PER_CLAIM = 4;
@@ -35,7 +35,7 @@ export async function collect() {
     // A failed batch costs its own articles, not the whole run.
     const extracted: ExtractedClaim[] = [];
     const read: string[] = [];
-    await inParallel(chunk(articles, EXTRACT_BATCH), 2, async (batch) => {
+    await inParallel(chunk(articles, EXTRACT_BATCH), 4, async (batch) => {
       try {
         extracted.push(...(await extractClaims(batch)));
         read.push(...batch.map((a) => a.url));
