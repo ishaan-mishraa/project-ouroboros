@@ -38,7 +38,7 @@ Another reader believes each of these pairs contradicts. Check that before it is
 
 async function readDocument(doc: Doc, which: 0 | 1): Promise<Passage[]> {
   const found: Passage[] = [];
-  await inParallel(parts(doc), 2, async (part) => {
+  await inParallel(parts(doc), 4, async (part) => {
     const { facts } = await generate(Facts, READ, part);
     for (const f of facts.slice(0, 40)) {
       const page = locate(doc, f.quote, f.page); // a quote that is not in the document is dropped

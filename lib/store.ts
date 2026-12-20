@@ -106,5 +106,38 @@ export async function getConflict(id: number): Promise<{ conflict: Conflict; rel
   return { conflict, related: all.filter((c) => c.id !== id && pair(c) === pair(conflict)) };
 }
 
+export const PAGE_SIZE = 30;
+export type Search = { q: string; actor: string; topic: string; page: number };
+
+/** Searches the whole record, newest first. */
+export async function searchClaims({ q, actor, topic, page }: Search): Promise<{ claims: Claim[]; more: boolean }> {
+  const from = (page - 1) * PAGE_SIZE;
+  const db = reader();
+  if (!db) {
+    const hits = sampleOverview().claims.filter((c) => (!actor || c.actor === actor) && (!topic || c.topic === topic) && (!q || c.claim.toLowerCase().includes(q.toLowerCase())));
+    return { claims: hits.slice(from, from + PAGE_SIZE), more: hits.length > from + PAGE_SIZE };
+  }
+  let query = db.from("claims").select(CLAIM_COLUMNS).order("published_at", { ascending: false }).order("id", { ascending: false }).range(from, from + PAGE_SIZE);
+  if (actor) query = query.eq("actor", actor);
+  if (topic) query = query.eq("topic", topic);
+  for (const word of q.split(/\s+/).filter(Boolean).slice(0, 6)) query = query.ilike("claim", `%${word.replace(/[\\%_]/g, "\\$&")}%`);
+  const { data, error } = await query;
+  if (error) throw new Error(`Could not search the record: ${error.message}`);
+  const claims = (data as ClaimRow[]).map(toClaim);
+  return { claims: claims.slice(0, PAGE_SIZE), more: claims.length > PAGE_SIZE };
+}
+
+/** Everyone with at least one recent claim, by name. */
+export async function listActors(): Promise<{ slug: string; name: string; claims: number }[]> {
+  const { claims } = await getOverview();
+  const seen = new Map<string, { slug: string; name: string; claims: number }>();
+  for (const c of claims) {
+    const a = seen.get(c.actor) ?? { slug: c.actor, name: c.actorName, claims: 0 };
+    a.claims++;
+    seen.set(c.actor, a);
+  }
+  return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /** True when the database and both server keys are present, so statements can be checked. */
 export const canCheck = () => Boolean(URL && process.env.SUPABASE_SECRET_KEY && process.env.GEMINI_API_KEY);

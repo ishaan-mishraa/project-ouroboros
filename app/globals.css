@@ -152,6 +152,14 @@ main { flex: 1; }
 .ask .button { margin: 0; background: var(--ink); }
 .ask :focus-visible { outline-color: #f2d479; }
 
+.latest-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.latest-head .button { margin: 0; }
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); background: var(--paper); border-top: 1px solid var(--rule); padding: 0 calc(var(--pad) - 1rem); }
+.more a { display: grid; align-content: start; gap: 0.25rem; padding: 1.75rem 1rem 2.25rem; text-decoration: none; }
+.more a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+.more strong { font-size: 1.1875rem; letter-spacing: -0.015em; }
+.more span { color: var(--muted); }
+
 .claims { columns: 3 19rem; column-gap: 2.75rem; margin-top: 1.5rem; }
 .claims .claim { break-inside: avoid; padding-bottom: 2rem; }
 .claims .claim-text { font-size: 1.0625rem; }
@@ -175,6 +183,37 @@ main { flex: 1; }
 .prose dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.6rem 1.5rem; padding: 1.25rem 1.5rem; background: var(--paper); border-radius: 0.75rem; }
 .prose dt { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
 .prose .sources { color: var(--muted); font-size: 0.9375rem; }
+
+/* Search, side by side and quiz */
+.page.wide { max-width: 78rem; }
+.search { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.search label { flex: 1 1 12rem; max-width: 24rem; }
+.search input, .search select { width: 100%; height: 100%; min-height: 3rem; padding: 0.6rem 0.8rem; background: var(--paper); border: 1.5px solid var(--snake-light); border-radius: 4px; }
+.search ::placeholder { color: #6b8177; }
+.search .button { margin: 0; }
+.page .claims { margin-top: 2.5rem; }
+.pages { display: flex; gap: 2rem; font-weight: 600; }
+.likeness { max-width: 40rem; margin-top: 2.5rem; font-size: 1.1875rem; }
+.likeness > div { height: 10px; margin-top: 0.75rem; background: var(--rule); border-radius: 99px; overflow: hidden; }
+.likeness > div span { display: block; height: 100%; background: var(--snake); }
+.related strong .line-mark { vertical-align: -1px; margin-right: 0.35rem; }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.versus h2 { grid-column: 1 / -1; }
+.versus > div { display: grid; align-content: start; gap: 1.75rem; }
+.neighbours { display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; margin-top: 1.75rem; }
+.neighbours dt { font-weight: 600; }
+.neighbours p { flex-basis: 100%; color: var(--muted); font-size: 0.9375rem; }
+
+.quiz { max-width: 44rem; margin-top: 2rem; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--paper); border-radius: 0.75rem; }
+.quiz-step { color: var(--muted); font-size: 0.9375rem; outline: none; }
+.quiz blockquote { margin: 0.75rem 0 1.75rem; font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); line-height: 1.35; text-wrap: pretty; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 0.75rem; }
+.options button { padding: 0.85rem 1rem; text-align: left; background: none; border: 1.5px solid var(--rule); border-radius: 4px; cursor: pointer; }
+.options button:hover:enabled { border-color: var(--snake); }
+.options button:disabled { cursor: default; color: var(--muted); }
+.options button[data-right] { background: var(--snake); border-color: var(--snake); color: #fff; font-weight: 600; }
+.options button[data-wrong] { border-color: var(--self); color: var(--self); text-decoration: line-through; }
+.answer { margin-top: 1.5rem; }
 
 /* A single conflict, and document comparison */
 .sheet { margin-top: 2rem; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--paper); border-radius: 0.75rem; }
@@ -240,7 +279,8 @@ main { flex: 1; }
   .stage-ring { padding-bottom: 1.5rem; }
   .ring-label text { font-size: 31px; }
   .top nav span { display: none; }
-  .topic { grid-template-columns: minmax(0, 1fr); }
+  .top nav { gap: 0.35rem 1.1rem; font-size: 1rem; }
+  .topic, .versus { grid-template-columns: minmax(0, 1fr); }
   .prose section { grid-template-columns: minmax(0, 1fr); }
   .prose dl { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
   .prose dd { margin-bottom: 0.75rem; }

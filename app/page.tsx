@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ClaimBlock } from "@/components/claim";
 import { Explorer } from "@/components/explorer";
 import { count, formatTime } from "@/lib/format";
@@ -35,10 +36,18 @@ export default async function Home() {
       </section>
       {claims.length > 0 && (
         <section className="latest" aria-labelledby="latest-title">
-          <h2 id="latest-title">Latest claims</h2>
+          <div className="latest-head">
+            <h2 id="latest-title">Latest claims</h2>
+            <Link href="/record">Search all claims</Link>
+          </div>
           <div className="claims">{claims.toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 12).map((c) => <ClaimBlock key={c.id} claim={c} />)}</div>
         </section>
       )}
+      <nav className="more" aria-label="More to explore">
+        <Link href="/versus"><strong>Put two countries side by side</strong><span>Where they clash, and how alike they vote at the UN.</span></Link>
+        <Link href="/who-said-it"><strong>Who said it?</strong><span>Real statements with the names removed. A five-question quiz.</span></Link>
+        <a href="/feed.xml"><strong>Follow new conflicts</strong><span>Add the RSS feed to your reader.</span></a>
+      </nav>
     </>
   );
 }

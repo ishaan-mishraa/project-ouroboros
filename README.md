@@ -14,7 +14,7 @@ Every morning Ouroboros goes through the headlines of 18 news and government sou
 | Reversal | An actor contradicts its own earlier position |
 | Say–do gap | An actor's actions contradict its words |
 
-Choose a line to read both sides with their sources, open a country to see its full record, or paste in a statement to see what it clashes with. You can also compare two documents, such as a tender and its contract, and see where they disagree, with page numbers.
+Choose a line to read both sides with their sources, open a country to see its full record, or paste in a statement to see what it clashes with. You can also search the record, put two countries side by side, guess who said what in a short quiz, follow new conflicts by RSS, and compare two documents, such as a tender and its contract, and see where they disagree, with page numbers.
 
 ## How it works
 

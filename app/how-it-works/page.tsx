@@ -39,6 +39,13 @@ export default function HowItWorks() {
       </section>
 
       <section>
+        <h2>Look around</h2>
+        <div>
+          <p><Link href="/record">Search the record</Link> for any word, country or topic. <Link href="/versus">Put two countries side by side</Link> to see where they clash and how alike they vote at the UN. Or find out how well you know them in <Link href="/who-said-it">Who said it?</Link></p>
+        </div>
+      </section>
+
+      <section>
         <h2>Where claims come from</h2>
         <div>
           <p>Every morning, an AI goes through the headlines of {FEEDS.length} news outlets and government websites and notes who said or did what. It also works its way back through a year of official statements from London, Washington and Moscow, so it can notice when a position changes.</p>
