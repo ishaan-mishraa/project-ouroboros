@@ -60,7 +60,7 @@ export default async function VersusPage({ searchParams }: Props) {
             <h2>{stories.length ? "Where they clash" : "No clash between them on record"}</h2>
             {stories.map((s) => (
               <Link key={s.id} href={`/conflict/${s.id}`} className={`is-${s.type}`}>
-                <strong><LineMark type={s.type} /> {TOPICS[s.topic]}<span className="sr-only">: {conflictTitle(s.lead)}</span></strong>
+                <strong><LineMark type={s.type} /> {conflictTitle(s.lead)}</strong>
                 <span>{s.lead.explanation}</span>
               </Link>
             ))}

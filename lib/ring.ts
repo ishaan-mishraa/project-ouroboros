@@ -20,6 +20,8 @@ export type Link = { id: number; type: ConflictType; path: string; ends: [Point,
 const f = (n: number) => n.toFixed(1);
 const at = (angle: number, radius: number) => ({ x: CX + radius * Math.sin(angle), y: CY - radius * Math.cos(angle) });
 
+const HEAD = (({ x, y }) => `translate(${f(x)} ${f(y)}) rotate(${f((NECK * 180) / Math.PI)})`)(at(NECK + 0.005, R));
+
 /** Half the body's thickness: a thin tail, a full body, a slight neck. */
 function girth(angle: number) {
   const t = (angle - TAIL) / (NECK - TAIL);
@@ -48,6 +50,28 @@ function scales(from: number, to: number) {
     out.push(`M${[at(a - l, R), at(a, R + w), at(a + l, R), at(a, R - w)].map((p) => `${f(p.x)} ${f(p.y)}`).join("L")}Z`);
   }
   return out.join("");
+}
+
+/** The same snake as a calendar: the tail is the first year, the head the last, and a line joins the two years of a pair. */
+export function buildYears(pairs: { id: string; from: number; to: number }[], first: number, last: number) {
+  const angle = (year: number) => TAIL + 0.1 + ((NECK - TAIL - 0.16) * (year - first)) / (last - first);
+  const decades = [first, ...Array.from({ length: 20 }, (_, i) => Math.ceil((first + 1) / 10) * 10 + i * 10).filter((y) => y < last)];
+  const segments = decades.map((year, i) => {
+    const from = i ? angle(year) + GAP / 2 : TAIL;
+    const to = i + 1 < decades.length ? angle(decades[i + 1]!) - GAP / 2 : NECK;
+    const mid = (from + to) / 2;
+    const side = Math.sin(mid);
+    const p = at(mid, R + (Math.abs(side) > 0.22 ? 40 : 54));
+    return { year, name: i ? `${year}s` : String(year), path: band(from, to), scales: scales(from, to), label: { x: p.x, y: p.y, anchor: side > 0.22 ? ("start" as const) : side < -0.22 ? ("end" as const) : ("middle" as const) } };
+  });
+  const links = pairs.map((p) => {
+    const [s, t] = [angle(p.from), angle(p.to)];
+    const [a, b, m, n] = [at(s, R - girth(s) - 5), at(t, R - girth(t) - 5), at(s, R * 0.3), at(t, R * 0.3)];
+    const apart = Math.max(0, 0.36 - (t - s)) / 2; // the two year labels never sit on each other
+    const marks = [at(s - apart, R - girth(s) - 46), at(t + apart, R - girth(t) - 46)] as [Point, Point];
+    return { id: p.id, ends: [a, b] as [Point, Point], marks, path: `M${f(a.x)} ${f(a.y)}C${f(m.x)} ${f(m.y)} ${f(n.x)} ${f(n.y)} ${f(b.x)} ${f(b.y)}` };
+  });
+  return { segments, links, head: HEAD };
 }
 
 export function buildRing(claims: Claim[], conflicts: Conflict[]): { segments: Segment[]; links: Link[]; head: string } {
@@ -118,6 +142,5 @@ export function buildRing(claims: Claim[], conflicts: Conflict[]): { segments: S
     return { id: c.id, type: c.type, ends: [a, b], actors: [c.a.actor, c.b.actor], path: `M${f(a.x)} ${f(a.y)}C${f(m.x)} ${f(m.y)} ${f(n.x)} ${f(n.y)} ${f(b.x)} ${f(b.y)}` };
   });
 
-  const h = at(NECK + 0.005, R);
-  return { segments, links, head: `translate(${f(h.x)} ${f(h.y)}) rotate(${f((NECK * 180) / Math.PI)})` };
+  return { segments, links, head: HEAD };
 }

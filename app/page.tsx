@@ -4,9 +4,28 @@ import { Explorer } from "@/components/explorer";
 import { count, formatTime } from "@/lib/format";
 import { getOverview, WINDOW_DAYS } from "@/lib/store";
 import { groupStories } from "@/lib/stories";
+import { pairOfTheDay, PAIRS, type Pair } from "@/lib/then-and-now";
 import { voteLine } from "@/lib/votes";
 
 export const revalidate = 3600;
+
+function Today({ pair }: { pair: Pair }) {
+  return (
+    <section className="today" aria-labelledby="today-title">
+      <div>
+        <p>Then and now, {pair.actorName}</p>
+        <h2 id="today-title"><Link href={`/then-and-now/${pair.id}`}>{pair.question}</Link></h2>
+        <Link href="/then-and-now">See {PAIRS.length - 1} more</Link>
+      </div>
+      {[pair.then, pair.now].map((s) => (
+        <figure key={s.year}>
+          <figcaption><strong>{s.year}</strong> {s.answer}</figcaption>
+          <blockquote>“{s.quote}”</blockquote>
+        </figure>
+      ))}
+    </section>
+  );
+}
 
 export default async function Home() {
   const { claims, conflicts, lastRun, sample } = await getOverview();
@@ -16,7 +35,7 @@ export default async function Home() {
 
   return (
     <>
-      <Explorer claims={claims} stories={stories} votes={votes}>
+      <Explorer claims={claims} stories={stories} votes={votes} feature={<Today pair={pairOfTheDay()} />}>
         <div className="intro">
           <h1>Where governments contradict each other, and themselves</h1>
           <p>
@@ -45,7 +64,7 @@ export default async function Home() {
       )}
       <nav className="more" aria-label="More to explore">
         <Link href="/versus"><strong>Put two countries side by side</strong><span>Where they clash, and how alike they vote at the UN.</span></Link>
-        <Link href="/who-said-it"><strong>Who said it?</strong><span>Real statements with the names removed. A five-question quiz.</span></Link>
+        <Link href="/then-and-now"><strong>Then and now</strong><span>What countries told the UN, and what they said years later.</span></Link>
         <a href="/feed.xml"><strong>Follow new conflicts</strong><span>Add the RSS feed to your reader.</span></a>
       </nav>
     </>

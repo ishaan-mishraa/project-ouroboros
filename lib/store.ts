@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import sample from "@/data/sample.json";
-import type { Claim, ClaimKind, Conflict, ConflictType, Overview, Run, Topic } from "./types";
+import { fitKind, KINDS, type Claim, type ClaimKind, type Conflict, type Overview, type Run, type Topic } from "./types";
 
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const PUBLISHABLE = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -29,22 +29,34 @@ export const toClaim = (r: ClaimRow): Claim => ({
   claim: r.claim, quote: r.quote, headline: r.headline, url: r.url, source: r.source, publishedAt: r.published_at,
 });
 
-type ConflictRow = { id: number; verdict: string; confidence: number; explanation: string; a: ClaimRow; b: ClaimRow };
+type ConflictRow = {
+  id: number; confidence: number; explanation: string; a: ClaimRow; b: ClaimRow;
+  kind?: string | null; question?: string | null; answer_a?: string | null; answer_b?: string | null;
+};
 
-const CONFLICT_COLUMNS = `id, verdict, confidence, explanation,
+const CONFLICT_COLUMNS = `*,
   a:claims!comparisons_claim_a_fkey(${CLAIM_COLUMNS}),
   b:claims!comparisons_claim_b_fkey(${CLAIM_COLUMNS})`;
 
 /** Shows the earlier claim first. */
 function toConflict(r: ConflictRow): Conflict {
-  const [a, b] = [toClaim(r.a), toClaim(r.b)].sort((x, y) => x.publishedAt.localeCompare(y.publishedAt)) as [Claim, Claim];
-  return { id: r.id, type: r.verdict as ConflictType, confidence: r.confidence, explanation: r.explanation, a, b };
+  const sides = [{ claim: toClaim(r.a), answer: r.answer_a }, { claim: toClaim(r.b), answer: r.answer_b }];
+  const [a, b] = sides.sort((x, y) => x.claim.publishedAt.localeCompare(y.claim.publishedAt)) as [(typeof sides)[0], (typeof sides)[0]];
+  const kind = fitKind(r.kind ?? null, a.claim, b.claim);
+  return {
+    id: r.id, type: KINDS[kind].type, kind, confidence: r.confidence, explanation: r.explanation, a: a.claim, b: b.claim,
+    question: r.question || null, answers: a.answer && b.answer ? [a.answer, b.answer] : null,
+  };
 }
 
 function sampleOverview(): Overview {
   const claims = sample.claims as Claim[];
   const byId = new Map(claims.map((c) => [c.id, c]));
-  const conflicts = sample.conflicts.map((c) => ({ ...c, a: byId.get(c.a)!, b: byId.get(c.b)! })) as Conflict[];
+  const conflicts = sample.conflicts.map((c): Conflict => {
+    const [a, b] = [byId.get(c.a)!, byId.get(c.b)!];
+    const kind = fitKind(c.kind, a, b);
+    return { ...c, type: KINDS[kind].type, kind, a, b, answers: c.answers as [string, string] };
+  });
   return { claims, conflicts, lastRun: null, sample: true };
 }
 

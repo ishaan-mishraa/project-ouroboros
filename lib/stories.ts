@@ -6,7 +6,7 @@ export type Story = { id: number; type: ConflictType; topic: Topic; lead: Confli
 const GAP_DAYS = 45;
 const when = (c: Conflict) => Date.parse(c.b.publishedAt);
 
-const key = (c: Conflict) => (c.a.topic === "other" ? `one:${c.id}` : [c.type, c.a.topic, ...[c.a.actor, c.b.actor].sort()].join("|"));
+const key = (c: Conflict) => (c.a.topic === "other" ? `one:${c.id}` : [c.kind, c.a.topic, ...[c.a.actor, c.b.actor].sort()].join("|"));
 
 /** The same argument is often reported many times. It is told once, with its history behind it. */
 export function groupStories(conflicts: Conflict[]): Story[] {

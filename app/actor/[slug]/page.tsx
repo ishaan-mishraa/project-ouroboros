@@ -5,6 +5,7 @@ import { cache } from "react";
 import { ClaimBlock } from "@/components/claim";
 import { conflictTitle, count } from "@/lib/format";
 import { getActor, listActors } from "@/lib/store";
+import { pairsOf } from "@/lib/then-and-now";
 import { TOPICS, type Topic } from "@/lib/types";
 import { VOTE_YEAR, votingNeighbours } from "@/lib/votes";
 
@@ -27,6 +28,7 @@ export default async function ActorPage({ params }: Props) {
 
   const byTopic = Object.entries(Object.groupBy(actor.claims, (c) => c.topic)) as [Topic, typeof actor.claims][];
   byTopic.sort((a, b) => b[1].length - a[1].length);
+  const past = pairsOf(slug);
   const own = actor.conflicts.filter((c) => c.type !== "dispute").length;
 
   return (
@@ -52,8 +54,20 @@ export default async function ActorPage({ params }: Props) {
           {actor.conflicts.map((c) => (
             <details key={c.id} className={`is-${c.type}`}>
               <summary><strong>{conflictTitle(c)}</strong> <span>{c.explanation}</span></summary>
-              <div className={`pair is-${c.type}`}><ClaimBlock claim={c.a} /><ClaimBlock claim={c.b} /></div>
+              <div className={`pair is-${c.type}`}><ClaimBlock claim={c.a} answer={c.answers?.[0]} /><ClaimBlock claim={c.b} answer={c.answers?.[1]} /></div>
             </details>
+          ))}
+        </section>
+      )}
+
+      {past.length > 0 && (
+        <section className="related">
+          <h2>Then and now</h2>
+          {past.map((p) => (
+            <Link key={p.id} href={`/then-and-now/${p.id}`}>
+              <strong>{p.question}</strong>
+              <span>{p.then.year}: {p.then.answer}. {p.now.year}: {p.now.answer}.</span>
+            </Link>
           ))}
         </section>
       )}

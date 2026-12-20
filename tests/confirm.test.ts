@@ -4,7 +4,7 @@ import { score } from "@/lib/score";
 import type { Side } from "@/lib/gemini";
 
 const pair = (claim: string) => ({ a: { claim } as Side, b: { claim } as Side });
-const say = (conflict: boolean, confidence = 0.9): Judgement => ({ conflict, confidence, explanation: "" });
+const say = (conflict: boolean, confidence = 0.9): Judgement => ({ conflict, confidence, explanation: "", kind: conflict ? "stance" : "none", question: "", answers: ["", ""] });
 
 it("keeps a conflict only when the second reading agrees", async () => {
   const judge = vi.fn()

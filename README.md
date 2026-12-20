@@ -8,13 +8,16 @@
 
 Every morning Ouroboros goes through the headlines of 18 news and government sources from different sides, turns the relevant ones into short claims ("There is only one aggressor in the war in Ukraine"), and looks for claims that cannot both be true. Each conflict is a line inside a snake eating its own tail.
 
-| Conflict | Meaning |
+| Between two actors | Within one actor |
 | --- | --- |
-| Dispute | Two actors make claims that cannot both be true |
-| Reversal | An actor contradicts its own earlier position |
-| Say–do gap | An actor's actions contradict its words |
+| **Two versions**: different accounts of the same thing | **Change of mind**: the opposite of what it said before |
+| **Blame**: each holds the other side responsible | **Shift**: its position has moved a clear step |
+| **Standoff**: one demands what the other refuses | **Says one, does another**: actions contradict words |
+| **Opposite sides**: they want opposite things | **Missed promise**: it did not deliver, or not in time |
 
-Choose a line to read both sides with their sources, open a country to see its full record, or paste in a statement to see what it clashes with. You can also search the record, put two countries side by side, guess who said what in a short quiz, follow new conflicts by RSS, and compare two documents, such as a tender and its contract, and see where they disagree, with page numbers.
+Each conflict is put as one question with two answers. See them on the ring or on a world map, read both sides with their sources, open a country to see its full record, or paste in a statement to see what it clashes with. You can also search the record, put two countries side by side and follow new conflicts by RSS.
+
+**[Then and now](https://ouroboros.ishaanm.dev/then-and-now)** does the same across 78 years of speeches at the UN: what a country said then, and what it said years later. India in 1974: "We have no intention of making nuclear weapons." Every quote is checked word for word against the UN General Debate Corpus.
 
 ## How it works
 
@@ -36,7 +39,7 @@ Vector search finds claims about the same thing, not claims that disagree. "We w
 - **Reversals need time.** An actor is compared with itself only across two days or more, so two outlets covering one event do not look like a change of position.
 - **It has a memory.** Each run also reads further back through official statements from London, Washington and Moscow, up to a year.
 - **One argument, one line.** Repeated clashes between the same two actors on the same topic are told as one story.
-- **Code decides the type of conflict**, from who spoke and whether it was a statement or an action. The model only answers whether two claims collide.
+- **One question, two answers.** A pair counts as a conflict only if the model can name the question both claims answer, and the answers differ. Code then checks that the kind of conflict fits who spoke.
 
 It reads headlines and summaries, so context can be missing, and a conflict does not say who is right. Every claim links to its source.
 
@@ -71,9 +74,9 @@ curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/collect
 
 `npm test` runs the tests, including the database migrations in an in-memory Postgres.
 
-The daily run is in `lib/collect.ts`, the prompts are in `lib/gemini.ts`, document comparison is in `lib/compare.ts`, and the snake is drawn in `lib/ring.ts`.
+The daily run is in `lib/collect.ts`, the prompts are in `lib/gemini.ts`, the snake is drawn in `lib/ring.ts` and the map in `lib/world.ts`. `scripts/check-speeches.ts` checks the Then and now quotes against the corpus.
 
-UN voting data: [Bailey, Strezhnev and Voeten](https://doi.org/10.7910/DVN/LEJUQZ), CC0. UK statements: GOV.UK, Open Government Licence. Kremlin transcripts: kremlin.ru, CC BY 4.0.
+UN speeches: [Jankin, Baturo and Dasandi](https://doi.org/10.7910/DVN/0TJX8Y), CC0. Map: [Natural Earth](https://www.naturalearthdata.com), public domain. UN voting data: [Bailey, Strezhnev and Voeten](https://doi.org/10.7910/DVN/LEJUQZ), CC0. UK statements: GOV.UK, Open Government Licence. Kremlin transcripts: kremlin.ru, CC BY 4.0.
 
 ---
 

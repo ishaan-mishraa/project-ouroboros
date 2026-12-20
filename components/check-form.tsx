@@ -47,8 +47,8 @@ export function CheckForm({ actors, enabled }: { actors: string[]; enabled: bool
         {result && (
           <section className="check-result">
             <h2>{result.conflicts.length ? `Conflicts with ${count(result.conflicts.length, "claim")} on record` : "Nothing on record conflicts with this"}</h2>
-            {result.conflicts.map(({ claim, explanation }) => (
-              <div key={claim.id} className="pair is-dispute"><p className="reading-why">{explanation}</p><ClaimBlock claim={claim} /></div>
+            {result.conflicts.map(({ claim, explanation, question }) => (
+              <div key={claim.id} className="pair is-dispute"><div><h3>{question}</h3><p>{explanation}</p></div><ClaimBlock claim={claim} /></div>
             ))}
             {result.consistent.length > 0 && (
               <details open={!result.conflicts.length}>

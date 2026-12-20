@@ -1,0 +1,1892 @@
+[
+ {
+  "id": "india-bomb",
+  "actor": "india",
+  "actorName": "India",
+  "code": "IND",
+  "topic": "nuclear",
+  "question": "Will India build nuclear weapons?",
+  "then": {
+   "year": 1974,
+   "session": 29,
+   "answer": "No",
+   "quote": "We have no intention of making nuclear weapons.",
+   "speaker": "Swaran Singh, foreign minister",
+   "before": "… The international community has long recognized that nuclear explosive technology can be of great value in the development process. The non-aligned countries had also stressed this in the Declaration adopted by the Third Conference of Heads of State or Government of the Non-Aligned Countries, held at Lusaka from 8 to 10 September 1970.",
+   "after": "I wish to reiterate once again in this forum our firm and consistent policy to use nuclear energy and technology solely for peaceful purposes."
+  },
+  "now": {
+   "year": 1998,
+   "session": 53,
+   "answer": "It has tested them",
+   "quote": "Accordingly, after concluding this limited testing programme, India announced a voluntary moratorium on further underground nuclear test explosions.",
+   "speaker": "Atal Bihari Vajpayee, prime minister",
+   "before": "… These tests were essential for ensuring a credible nuclear deterrent for India’s national security in the foreseeable future. These tests do not signal a dilution of India’s commitment to the pursuit of global nuclear disarmament.",
+   "after": "We conveyed our willingness to move towards a de jure formalization of that obligation. In announcing a moratorium, India has already accepted the basic obligation of the CTBT. In 1996, India could not have accepted the obligation, as such a restraint would have eroded our capability and compromised our national security. …"
+  },
+  "between": "India set off a nuclear device in May 1974 and called it peaceful. In May 1998 it tested five more and declared itself a nuclear weapon state."
+ },
+ {
+  "id": "pakistan-bomb",
+  "actor": "pakistan",
+  "actorName": "Pakistan",
+  "code": "PAK",
+  "topic": "nuclear",
+  "question": "Will Pakistan build nuclear weapons?",
+  "then": {
+   "year": 1984,
+   "session": 39,
+   "answer": "Never",
+   "quote": "Pakistan is committed, and shall remain committed, not to develop nuclear weapons or allow their deployment on its soil.",
+   "speaker": "Sahabzada Yaqub Khan, foreign minister",
+   "before": "… As repeatedly affirmed by President Zia-ul- Haq,"
+  },
+  "now": {
+   "year": 1998,
+   "session": 53,
+   "answer": "It had to",
+   "quote": "Thus circumstances forced us to test and establish nuclear deterrence in self-defence.",
+   "speaker": "Nawaz Sharif, prime minister",
+   "before": "… The world must appreciate that Pakistan did not initiate these tests. India tested to alter the strategic balance and threatened our security and sovereignty. We waited for 17 days for the world to respond. We knew that no country could provide us security assurances against a nuclear India.",
+   "after": "We have violated no international norm. Regrettably, some friendly countries have imposed sanctions and other restrictions against Pakistan. These are unjust. I ask the international community to determine who is in the wrong and why Pakistan should be subjected to punitive measures. …"
+  },
+  "between": "Pakistan tested nuclear weapons in May 1998, 17 days after India did."
+ },
+ {
+  "id": "north-korea-bomb",
+  "actor": "north-korea",
+  "actorName": "North Korea",
+  "code": "PRK",
+  "topic": "nuclear",
+  "question": "Does North Korea want nuclear weapons?",
+  "then": {
+   "year": 1991,
+   "session": 46,
+   "answer": "No, and it could not make them",
+   "quote": "With all clarity we reiterate that we have no intention of developing nuclear weapons, nor do we have the capability of so doing.",
+   "speaker": "Yon Hyong Muk, premier",
+   "before": "… If the north and the south of Korea jointly declare the Korean peninsula to be a nuclear-weapon-free zone and the nuclear-weapon States neighbouring the Korean peninsula legally guarantee its nuclear-weapon-free status, the danger of nuclear war in Korea would undoubtedly be removed once and for all and the establishment of a durable peace would be assisted.",
+   "after": "The matter of nuclear inspections in our country cannot be resolved in isolation from the particular environment prevailing there: we expected that, as a matter of course, once our country adhered to the Treaty on the Non-Proliferation of Nuclear Weapons, the nuclear threat against us would be removed. …"
+  },
+  "now": {
+   "year": 2017,
+   "session": 72,
+   "answer": "It is almost finished building them",
+   "quote": "Through such a prolonged arduous struggle, we are at last only a few steps away from the final stage of completing the State’s nuclear force.",
+   "speaker": "Ri Yong Ho, foreign minister",
+   "before": "… The United States imposed sanctions on our country from the very first day that it was founded, and the history of the Democratic People’s Republic of Korea, which spans more that 70 years, is in a sense a history of struggle where its people have had to persevere on the road of self-development despite being under the world’s harshest sanctions.",
+   "after": "The possibility that the Democratic People’s Republic of Korea might be shaken an inch or change its stance as a result of harsher sanctions imposed by hostile forces is a vain hope. In the near future, the day will certainly come when we will settle the account for all damages caused to our peaceful economic development and to the improvement of our people’s lives. …"
+  },
+  "between": "North Korea left the nuclear non-proliferation treaty in 2003 and tested its first bomb in 2006."
+ },
+ {
+  "id": "us-criminal-court",
+  "actor": "united-states",
+  "actorName": "United States",
+  "code": "USA",
+  "topic": "institutions",
+  "question": "Should there be a world court for war crimes?",
+  "then": {
+   "year": 1997,
+   "session": 52,
+   "answer": "Yes, before the century ends",
+   "quote": "And before the century ends, we should establish a permanent international court to prosecute the most serious violations of humanitarian law.",
+   "speaker": "Bill Clinton, president",
+   "before": "… To strengthen democratic institutions - the best guarantors of human rights - we must pursue programmes to help new legal, parliamentary and electoral institutions get off the ground. To punish those responsible for crimes against humanity, and to promote justice so that peace endures, we must maintain our strong support for the United Nations warcrime tribunals and truth commissions.",
+   "after": "The United States welcomes the Secretary General's efforts to strengthen the role of human rights within the United Nations system and his splendid choice of Mary Robinson as the new High Commissioner for Human Rights. We will work hard to make sure that she has the support she needs to carry out her mandate. …"
+  },
+  "now": {
+   "year": 2018,
+   "session": 73,
+   "answer": "Not one it will recognise",
+   "quote": "For similar reasons, the United States will provide no support or recognition to the International Criminal Court (ICC).",
+   "speaker": "Donald Trump, president",
+   "before": "… Our Ambassador to the United Nations, Nikki Haley, laid out a clear agenda for reform, but despite reported and repeated warnings, no action at all was taken. The United States took the only responsible course. We withdrew from the Human Rights Council, and we will not return until real reform is enacted.",
+   "after": "As far as America is concerned, the ICC has no jurisdiction, no legitimacy and no authority. The ICC claims near-universal jurisdiction over the citizens of every country, violating all principles of justice, fairness and due process. We will never surrender America’s sovereignty to an unelected, unaccountable global bureaucracy. America is governed"
+  },
+  "between": "The International Criminal Court was agreed in 1998 and opened in 2002. The United States never became a member."
+ },
+ {
+  "id": "us-kim",
+  "actor": "united-states",
+  "actorName": "United States",
+  "code": "USA",
+  "topic": "asia-security",
+  "question": "How should America deal with North Korea?",
+  "then": {
+   "year": 2017,
+   "session": 72,
+   "answer": "Destroy it, if forced to",
+   "quote": "The United States has great strength and patience, but if it is forced to defend itself or its allies, we will have no choice but to totally destroy North Korea.",
+   "speaker": "Donald Trump, president",
+   "before": "… It is an outrage that some nations would not only trade with such a regime, but would arm, supply and financially support a country that imperils the world with nuclear conflict. No nation on Earth has an interest in seeing this band of criminals arm itself with nuclear weapons and missiles.",
+   "after": "Rocket man is on a suicide mission for himself and for his regime. The United States is ready, willing and able but, hopefully, that will not be necessary. That is what the United Nations is all about. That is what the United Nations is for. Let us see how they do. It is time for North Korea to realize that denuclearization is its only acceptable future. …"
+  },
+  "now": {
+   "year": 2018,
+   "session": 73,
+   "answer": "Thank its leader for his courage",
+   "quote": "I would like to thank Chairman Kim for his courage and for the steps he has taken, though much work remains to be done.",
+   "speaker": "Donald Trump, president",
+   "before": "… Since that meeting, we have already seen a number of encouraging measures that few could have imagined only a short time ago. Missiles and rockets are no longer flying in every direction, nuclear testing has stopped and some military facilities are already being dismantled. Our hostages have been released and, as promised, the remains of our fallen heroes are being returned home to lay at rest in American soil.",
+   "after": "The sanctions will stay in place until denuclearization occurs. I also want to thank the many Member States who helped us reach this moment — which is in fact far greater than people might understand — for their critical support, which we will all need going forward. I would also like to extend special thanks to President Moon of South Korea, Prime Minister Abe of Japan and President Xi of China. …"
+  },
+  "between": "Donald Trump gave both speeches. In June 2018 he met Kim Jong Un in Singapore."
+ },
+ {
+  "id": "us-iran-deal",
+  "actor": "united-states",
+  "actorName": "United States",
+  "code": "USA",
+  "topic": "iran-gulf",
+  "question": "Was the Iran nuclear deal any good?",
+  "then": {
+   "year": 2015,
+   "session": 70,
+   "answer": "Yes, it was lasting and comprehensive",
+   "quote": "The result is a lasting, comprehensive deal that prevents Iran from obtaining a nuclear weapon while allowing it to access peaceful energy.",
+   "speaker": "Barack Obama, president",
+   "before": "… Together, we showed that laws and agreements mean something. But we also understood that the goal of sanctions was not simply to punish Iran. Our objective was to test whether Iran could change course, accept constraints and allow the world to verify that its nuclear programme would be peaceful. For two years, the United States and our partners, including Russia and China, stuck together in complex negotiations.",
+   "after": "If the deal is fully implemented, the prohibition on nuclear weapons is strengthened, a potential war is averted and our world is safer. That is the strength of the international system when it works the way it should. That same fidelity to international order guides our responses to other challenges around the world. Consider Russia’s annexation of Crimea and further aggression in eastern Ukraine. …"
+  },
+  "now": {
+   "year": 2017,
+   "session": 72,
+   "answer": "One of the worst ever",
+   "quote": "The Iran deal was one of the worst and most one-sided transactions the United States has ever entered into.",
+   "speaker": "Donald Trump, president",
+   "before": "… That wealth, which rightly belongs to Iran’s people, also goes to shore up Bashar Al-Assad’s dictatorship, fuel Yemen’s civil war and undermine peace throughout the entire Middle East. We cannot let a murderous regime continue such destabilizing activities, while building dangerous missiles. And we cannot abide by an agreement if it provides cover for the eventual construction of a nuclear programme.",
+   "after": "Frankly, that deal is an embarrassment to the United States — and I do not think that the Assembly has heard the last of it, believe me. It is time for the entire world to join us in demanding that Iran’s Government end its pursuit of death and destruction. It is time for the regime to free all the Americans and citizens of other nations whom they have unjustly detained. …"
+  },
+  "between": "Donald Trump followed Barack Obama as president in January 2017. The United States left the deal in May 2018."
+ },
+ {
+  "id": "us-trade",
+  "actor": "united-states",
+  "actorName": "United States",
+  "code": "USA",
+  "topic": "trade-sanctions",
+  "question": "Should America protect its own industries?",
+  "then": {
+   "year": 1993,
+   "session": 48,
+   "answer": "No, protectionism is poison",
+   "quote": "We must help our publics to understand this distinction: domestic renewal is an overdue tonic; but isolationism and protectionism are still poison.",
+   "speaker": "Bill Clinton, president",
+   "before": "… create millions of jobs world wide; peace in the Middle East, buttressed as it should be by the repeal of outdated United Nations resolutions, can help to unleash that region’s great economic potential and calm a perpetual source of tension in global affairs; and the growing economic power of China - coupled with greater political openness - could bring enormous benefits to all of Asia and to the rest of the world.",
+   "after": "We must inspire our peoples to look beyond their immediate fears towards a broader horizon. Let me start by being clear about where the United States stands. The United States occupies a unique position in world affairs today: we recognize that and we welcome it. Yet, with the cold war over, I know many people ask whether the United States plans to retreat or remain active in the world; and if active, to what end? …"
+  },
+  "now": {
+   "year": 2019,
+   "session": 74,
+   "answer": "Yes, with massive tariffs",
+   "quote": "To confront those unfair practices, I placed massive tariffs on more than $500 billion worth of Chinese-made goods.",
+   "speaker": "Donald Trump, president",
+   "before": "… The second-largest economy in the world should not be permitted to declare itself a developing country in order to game the system at others’ expense. For years, those abuses were tolerated, ignored or even encouraged. Globalism exerted a religious pull over past leaders, causing them to ignore their own national interests. But as far as America is concerned, those days are over.",
+   "after": "Already, as a result of those tariffs, supply chains are relocating back to America and other nations and billions of dollars are being paid to our Treasury. The American people are absolutely committed to restoring balance to our relationship with China. Hopefully, we can reach an agreement that would be beneficial for both countries. …"
+  }
+ },
+ {
+  "id": "us-human-rights-council",
+  "actor": "united-states",
+  "actorName": "United States",
+  "code": "USA",
+  "topic": "human-rights",
+  "question": "Does America belong in the UN Human Rights Council?",
+  "then": {
+   "year": 2009,
+   "session": 64,
+   "answer": "Yes, it has joined",
+   "quote": "We have joined the Human Rights Council.",
+   "speaker": "Barack Obama, president",
+   "before": "… We mobilized resources that help prevent the crisis from spreading further to developing countries, and we joined with others to launch a $20 billion global food security initiative that will lend a hand to those who need it most and help them build their own capacity. We have also re-engaged the United Nations. We have paid our bills.",
+   "after": "We have signed the Convention on the Rights of Persons with Disabilities. We have fully embraced the Millennium Development Goals, and we address our priorities here in this institution, for instance through the Security Council meeting on nuclear non-proliferation and disarmament that I will chair tomorrow and through the issues that I will discuss today. …"
+  },
+  "now": {
+   "year": 2018,
+   "session": 73,
+   "answer": "No, it has walked out",
+   "quote": "We withdrew from the Human Rights Council, and we will not return until real reform is enacted.",
+   "speaker": "Donald Trump, president",
+   "before": "… Our Ambassador to the United Nations, Nikki Haley, laid out a clear agenda for reform, but despite reported and repeated warnings, no action at all was taken. The United States took the only responsible course.",
+   "after": "For similar reasons, the United States will provide no support or recognition to the International Criminal Court (ICC). As far as America is concerned, the ICC has no jurisdiction, no legitimacy and no authority. The ICC claims near-universal jurisdiction over the citizens of every country, violating all principles of justice, fairness and due process. …"
+  },
+  "between": "The United States was elected back on to the council in 2021."
+ },
+ {
+  "id": "us-immigrants",
+  "actor": "united-states",
+  "actorName": "United States",
+  "code": "USA",
+  "topic": "human-rights",
+  "question": "What does immigration do to a country?",
+  "then": {
+   "year": 2016,
+   "session": 71,
+   "answer": "It built America",
+   "quote": "My own family is made up of the flesh and blood and traditions and cultures and faiths from a lot of different parts of the world — just as America has been built by immigrants from every shore.",
+   "speaker": "Barack Obama, president",
+   "before": "… I draw strength from the young Americans — entrepreneurs, activists, soldiers, new citizens — who are remaking our nation once again, and who are unconstrained by old habits and old conventions and unencumbered by what is, but are instead ready to seize what ought to be.",
+   "after": "And in my own life in this country, and as President, I have learned that our identities do not have to be defined by putting someone else down, but can be enhanced by lifting somebody else up. They do not have to be defined in opposition to others, but rather by a belief in liberty and equality and justice and fairness. …"
+  },
+  "now": {
+   "year": 2019,
+   "session": 74,
+   "answer": "Illegal immigration rips societies apart",
+   "quote": "In that mission, one of our most critical challenges is illegal immigration, which undermines prosperity, rips apart societies and empowers ruthless criminal cartels.",
+   "speaker": "Donald Trump, president",
+   "before": "… Unfortunately, the Taliban has chosen to continue their savage attacks. We will continue to work with our coalition of Afghan partners to stamp out terrorism, and we will never stop working to make peace a reality. Here in the Western hemisphere we are joining with our partners to ensure stability and opportunity all across the region.",
+   "after": "Mass illegal migration is unfair, unsafe and unsustainable for everyone involved. The sending countries become depleted very fast, their young people are not taken care of and human capital goes to waste. The receiving countries are overburdened with more migrants than they can responsibly accept, and the migrants themselves are exploited, assaulted and abused by vicious coyotes. …"
+  },
+  "between": "Donald Trump followed Barack Obama as president in January 2017."
+ },
+ {
+  "id": "us-china-seat",
+  "actor": "united-states",
+  "actorName": "United States",
+  "code": "USA",
+  "topic": "institutions",
+  "question": "Should communist China have a seat at the UN?",
+  "then": {
+   "year": 1959,
+   "session": 14,
+   "answer": "No, it is completely unfit",
+   "quote": "In supporting efforts to subvert the will of the free people of Laos, in attempting to exterminate the people of Tibet, and in its incursions into India, the Chinese Communist regime has demonstrated more clearly in the past year than at any time since its aggression in Korea its complete unfitness to be admitted to this Organization.",
+   "speaker": "Christian Herter, secretary of state",
+   "after": "We are confident that the Members of this Assembly will continue to resist efforts to obtain China’s seat in the United Nations for the Communist regime. That seat is honourably occupied by the representative of the Republic of China, a charter Member of this Organization. …"
+  },
+  "now": {
+   "year": 1971,
+   "session": 26,
+   "answer": "Yes",
+   "quote": "And he decided to support the seating of the People's Republic of China in the General Assembly and as a permanent member of the Security Council.",
+   "speaker": "William Rogers, secretary of state",
+   "before": "Thus, President Nixon began over two years ago, unilaterally and at first without response, to improve bilateral relations. Recently, he resolved to move decisively into a new era of relations by accepting an invitation to visit Peking before 1 May 1972."
+  },
+  "between": "China and the Soviet Union had fallen out, and in July 1971 President Nixon announced that he would visit Beijing."
+ },
+ {
+  "id": "us-guantanamo",
+  "actor": "united-states",
+  "actorName": "United States",
+  "code": "USA",
+  "topic": "human-rights",
+  "question": "Is Guantanamo Bay prison closing?",
+  "then": {
+   "year": 2009,
+   "session": 64,
+   "answer": "It has been ordered closed",
+   "quote": "I ordered the prison at Guantanamo Bay closed, and we are doing the hard work of forging a framework to combat extremism within the rule of law.",
+   "speaker": "Barack Obama, president",
+   "before": "… We know the future will be forged by deeds, and not simply words. Speeches alone will not solve our problems. It will take persistent action. So for those who question the character and cause of my nation, I ask you to look at the concrete actions we have taken in just nine months. On my first day in office I prohibited, without exception or equivocation, the use of torture by the United States of America.",
+   "after": "Every nation must know that America will live its values, and we will lead by example. We have set a clear and focused goal to work with all members of this body to disrupt, dismantle and defeat Al-Qaida and its extremist allies — a network that has killed thousands of people of many faiths and nations and has plotted to blow up this very building. …"
+  },
+  "now": {
+   "year": 2013,
+   "session": 68,
+   "answer": "Still working on it",
+   "quote": "We are transferring detainees to other countries and trying terrorists in courts of law, while working diligently to close the prison at Guantanamo Bay.",
+   "speaker": "Barack Obama, president",
+   "before": "For the United States, those new circumstances have also meant shifting away from a perpetual war footing. Beyond bringing our troops home we have limited the use of drones so that they target only those who pose a continuing imminent threat to the United States, when capture is not feasible and when there is a near certainty of no civilian casualties.",
+   "after": "Just as we have reviewed how we deploy our extraordinary military capabilities in a way that lives up to our ideals, we have begun to review the way that we gather intelligence, so that we properly balance the legitimate security concerns of our citizens and allies with the privacy concerns that all people share."
+  },
+  "between": "President Obama gave both speeches. The prison was still open when he left office in 2017."
+ },
+ {
+  "id": "russia-separatism",
+  "actor": "russia",
+  "actorName": "Russia",
+  "code": "RUS",
+  "topic": "russia-ukraine",
+  "question": "Can a region break away from its country?",
+  "then": {
+   "year": 1999,
+   "session": 54,
+   "answer": "No, borders must be defended",
+   "quote": "The international community and, above all, the United Nations, must decisively clamp down on any manifestations of separatism and strictly and consistently defend the principles of the sovereignty and territorial integrity of States and the inviolability of their borders.",
+   "speaker": "Igor Ivanov, foreign minister",
+   "before": "… This is a common challenge which is claiming countless victims and wreaking destruction in various parts of the globe. Aggressive separatism, which has become a growth medium for various extremist forces, has become one of the main sources of domestic conflict and regional instability. No one is immune to it.",
+   "after": "Outside encouragement and support for separatist forces must be totally eradicated. Recently, separatism has been increasingly merging with the monster of terrorism. We could even now, during this session, take a number of specific steps to stimulate practical international cooperation in combating terrorism. We must finalize the draft international convention on the suppression of acts of nuclear terrorism. …"
+  },
+  "now": {
+   "year": 2014,
+   "session": 69,
+   "answer": "Yes, Crimea made its choice",
+   "quote": "It is precisely the aggressive assault on those rights that compelled the population of Crimea to take its destiny in its own hands and make a choice in favour of self-determination.",
+   "speaker": "Sergei Lavrov, foreign minister",
+   "before": "The United States and the European Union supported the coup d’état in Ukraine, recklessly justifying any acts by the self-proclaimed Kyiv authorities, who opted to suppress by force that part of the Ukrainian people who had rejected the attempts to impose an anti-constitutional order throughout the country and wanted to defend their rights to their native language, culture and history.",
+   "after": "That was an absolutely free choice, no matter what was invented by those who were responsible in the first place for the internal conflict in Ukraine."
+  },
+  "between": "Russia was at war with separatists in Chechnya in 1999. In 2014 it annexed Crimea from Ukraine."
+ },
+ {
+  "id": "soviet-human-rights",
+  "actor": "russia",
+  "actorName": "Russia",
+  "code": "RUS",
+  "topic": "human-rights",
+  "question": "Are a country’s human rights other countries’ business?",
+  "then": {
+   "year": 1991,
+   "session": 46,
+   "answer": "Yes, “internal affairs” is a pretext",
+   "quote": "Substantive discussion of specific human rights issues and matters of compliance with international commitments in this area can no longer be dismissed under the artificial pretext of interference in internal affairs.",
+   "speaker": "Boris Pankin, foreign minister",
+   "as": "Soviet Union",
+   "before": "… The domestic policies of States and the practice of international communication should rest on uniform rules applied across the entire range of human rights as an inseparable set of equal categories of a political, civil, social, economic and cultural nature defining the status of the individual and his relations with the State and society.",
+   "after": "By signing appropriate international instruments, every State, as it were, delegates a fraction of its sovereignty to the international community. The criterion is the primacy of human rights over the rights of nations and other bodies. …"
+  },
+  "now": {
+   "year": 2012,
+   "session": 67,
+   "answer": "No, human rights are the pretext",
+   "quote": "In turn, the protection of human rights should contribute to security and development, rather than serve as a pretext for illegal interference in the domestic affairs of States.",
+   "speaker": "Sergei Lavrov, foreign minister",
+   "before": "… The final goal of the efforts to settle a conflict is to ensure the right to life and other fundamental human rights, be they political, economic or social. The events of recent years confirm that, without lasting peace and sustainable development, it is impossible to ensure human rights.",
+   "after": "The Universal Declaration of Human Rights states that everyone is entitled to an international order in which their rights can be fully realized. Those who use military force and sanctions, bypassing the Charter, engage in illicit supplies of arms, or provide cover for terrorists grossly violate this right. …"
+  },
+  "between": "The Soviet Union broke up in December 1991. Russia took over its seat."
+ },
+ {
+  "id": "soviet-america-friends",
+  "actor": "russia",
+  "actorName": "Russia",
+  "code": "RUS",
+  "topic": "institutions",
+  "question": "Are Moscow and Washington friends?",
+  "then": {
+   "year": 1991,
+   "session": 46,
+   "answer": "Yes, no longer even rivals",
+   "quote": "This commitment rests on a new foundation in the Soviet-United States relationship - no longer one of confrontation or even rivalry, but cooperation and friendship for the good of the world community as a whole.",
+   "speaker": "Boris Pankin, foreign minister",
+   "as": "Soviet Union",
+   "before": "… Members may recall that that resolution was the joint initiative of the USSR and the United States. When I met President Bush today, we reiterated the commitment of our two countries to broader cooperation in strengthening the United Nations as well as in all other areas.",
+   "after": "The philosophy of new international solidarity, which is finding its way into practice, signifies a de-ideologization of the United Nations. In renewing our Organisation we should once and for all leave behind us the legacy of the ice age - like the obnoxious resolution equating Zionism with racism. …"
+  },
+  "now": {
+   "year": 2022,
+   "session": 77,
+   "answer": "No, America thinks it is above everyone",
+   "quote": "Having at some point declared victory in the Cold War, Washington elevated itself almost to the level of God’s messenger on Earth, free of constraints and with a sacred right to act with impunity wherever and however it wants.",
+   "speaker": "Sergei Lavrov, foreign minister",
+   "before": "… Today, with the emergence of sovereign States that are ready to defend their national interests, an equal, socially oriented and sustainable multipolar architecture is taking shape. However, Washington, and the Western ruling elites that have fully submitted to its rule, view those objective geopolitical processes as a threat to their dominance. The United States and its allies want to stop the march of history.",
+   "after": "Any State could be declared its next target, especially if it has somehow displeased the self-proclaimed masters of the universe. We all remember the wars of aggression that were unleashed far from American shores and on far-fetched pretexts in Yugoslavia, Iraq and Libya, claiming the lives of hundreds of thousands of peaceful civilians. …"
+  },
+  "between": "The Soviet Union broke up in December 1991. Russia invaded Ukraine in February 2022."
+ },
+ {
+  "id": "soviet-free-market",
+  "actor": "russia",
+  "actorName": "Russia",
+  "code": "RUS",
+  "topic": "trade-sanctions",
+  "question": "What does Moscow think of free enterprise?",
+  "then": {
+   "year": 1987,
+   "session": 42,
+   "answer": "Do not preach it here",
+   "quote": "This rostrum is not a pulpit for preaching \"free enterprise\".",
+   "speaker": "Eduard Shevardnadze, foreign minister",
+   "as": "Soviet Union",
+   "before": "… Those who want to support us will also support the project of rebuilding international relations on a broad democratic basis. They will support the concept of a nuclear-free world and all actions to resolve the knottiest issues of world politics. For here the interests of most members of the community fully coincide.",
+   "after": "This Hall is not a schoolroom or a university auditorium in which one can teach lessons in rhetoric or lecture the international community on the manners of \"good political behaviour\". it is even less worthy to adopt the tone of pastoral admonition and tell the Organization that \"sometimes it has strayed\" and \"it is time for it to come home\". …"
+  },
+  "now": {
+   "year": 1994,
+   "session": 49,
+   "answer": "It is putting it into practice",
+   "quote": "A free market economy is being put into effect.",
+   "speaker": "Boris Yeltsin, president",
+   "before": "… The new Russia was born in 1991 as a democratic State. Its birth was witnessed by the entire world. For several years now we have been engaged in a tremendous, and painstaking task, the essence of which is to remove the legacy of totalitarianism and the cold war. Freedom has come to Russia. The people have obtained fundamental civil rights long denied them. Profound economic reform is in progress in Russia.",
+   "after": "Thus, each of our new success stories reinforces Russian democracy. Russia has decisively drawn a final line under the Second World War. Our forces have been withdrawn from Germany, Central Europe and the Baltic States. Of its own accord, and at great effort, Russia has removed any threat to the security of other States. …"
+  },
+  "between": "The Soviet Union broke up in December 1991."
+ },
+ {
+  "id": "china-nuclear-treaty",
+  "actor": "china",
+  "actorName": "China",
+  "code": "CHN",
+  "topic": "nuclear",
+  "question": "Is the nuclear non-proliferation treaty fair?",
+  "then": {
+   "year": 1972,
+   "session": 27,
+   "answer": "No, it is a trap",
+   "quote": "another trap blatantly designed to maintain its nuclear monopoly, following the partial nuclear test-ban treaty and the Treaty on the Non-Proliferation of Nuclear Weapons",
+   "speaker": "Qiao Guanhua, deputy foreign minister",
+   "before": "… When it had made enough tests in the atmosphere, it proposed the partial ban on nuclear tests. Now when it has made enough underground tests, it calls for a ban on all nuclear tests. Actually this means that the Soviet Union could make any kind of tests when it had the need, and that when it no longer has the need the others are not permitted to make any test. This is",
+   "after": "[resolution 2373 (XXII)]. As a Chinese saying goes, \"The magistrates are allowed to burn down houses, while the common people are forbidden even to light lamps.\" China absolutely will not fall into this trap. At no time and in no circumstances will China recognize such a right for the Soviet Union or any other nuclear Power. …"
+  },
+  "now": {
+   "year": 1995,
+   "session": 50,
+   "answer": "It makes the world safer",
+   "quote": "helps to strengthen the international non-proliferation regime",
+   "speaker": "Qian Qichen, deputy prime minister",
+   "before": "… Last May, the Review and Extension Conference of the States Parties to the Treaty on the Non-Proliferation of Nuclear Weapons (NPT) adopted the decision to renew the NPT indefinitely. This serves the interests of all signatories,",
+   "after": "and is conducive to the maintenance of world peace and security. China believes that nuclear non-proliferation is only an interim step towards the ultimate goal of the complete prohibition and total destruction of nuclear weapons. The indefinite extension of the NPT must not be construed as an indefinite license for the nuclear-weapon States to perpetuate their prerogatives. …"
+  },
+  "between": "China joined the treaty in 1992."
+ },
+ {
+  "id": "china-globalisation",
+  "actor": "china",
+  "actorName": "China",
+  "code": "CHN",
+  "topic": "trade-sanctions",
+  "question": "What drives the world forward?",
+  "then": {
+   "year": 1977,
+   "session": 32,
+   "answer": "Workers’ revolution",
+   "quote": "the revolutionary struggle of the international proletariat, the liberation struggles of the oppressed people and nations and the revolutionary mass movements in many countries have continued to surge forward",
+   "speaker": "Huang Hua, foreign minister",
+   "before": "Over the past year,",
+   "after": ". The Korean people's struggle for the independent and peaceful reunification of their country has won more popular support. …"
+  },
+  "now": {
+   "year": 2016,
+   "session": 71,
+   "answer": "Free trade and investment",
+   "quote": "Economic globalization, represented by liberalization in and facilitation of trade and investment, has been a significant driving force behind rapid global growth",
+   "speaker": "Li Keqiang, premier",
+   "before": "… Given their significant influence, major economies need to act responsibly in policymaking, particularly when coordinating macroeconomic policies. While focusing on their own growth, they also need to strive to reduce negative spillover and refrain from adding to the weakness of the global economic recovery.",
+   "after": "in past decades, but it is no panacea to the ills of the world. Frankly, globalization has to some degree taken its toll on industries and communities in certain countries. Active measures need to be taken to address the problem, but it is always important to keep in mind the bigger picture, instead of focusing only on narrower interests. …"
+  },
+  "between": "China opened its economy from 1978 and joined the World Trade Organization in 2001."
+ },
+ {
+  "id": "uk-empire",
+  "actor": "united-kingdom",
+  "actorName": "United Kingdom",
+  "code": "GBR",
+  "topic": "human-rights",
+  "question": "Is Britain proud of its empire?",
+  "then": {
+   "year": 1952,
+   "session": 7,
+   "answer": "Yes, proud of its responsibilities",
+   "quote": "As the representative of a colonial Power, I tell this Assembly that we are proud of the responsibilities we bear towards our dependent peoples.",
+   "speaker": "Anthony Eden, foreign secretary",
+   "after": "We regard these duties as a solemn trust. We have carried them through faithfully, and shall continue to do so. I assure you that we require no urging nor admonition in that task, Naturally, we are very ready to make use of technical knowledge and skill from any quarter. We are very well aware of the wide desire for self-government in Asia and Africa. We have always respected these aspirations and we always shall. …"
+  },
+  "now": {
+   "year": 1966,
+   "session": 21,
+   "answer": "Proud of ending it",
+   "quote": "All my political life I have fought against colonialism, and I am proud of the part that we have played in the peaceful transition from dependence to independence and from Empire to Commonwealth.",
+   "scanned": "All my political life I have fought, against colonialism, and I am proud of the part that we have played in the peaceful transition from dependence to independence and from Empire to Commonwealth.",
+   "speaker": "George Brown, foreign secretary",
+   "before": "In his annual report [A/6301], the Secretary-General rightly speaks of colonialism and points a finger at the colonial Powers. I share his views; I share his impatience.",
+   "after": "I hope that no one will try to reverse this process, and that there will be no “neo-colonialism” or interference with hard-won independence. For its part, the British Government is guided and will continue to be guided by the principle that the interests of the inhabitants of the territories for which it still has responsibility are paramount. …"
+  },
+  "between": "About twenty British colonies became independent between the two speeches."
+ },
+ {
+  "id": "uk-europe",
+  "actor": "united-kingdom",
+  "actorName": "United Kingdom",
+  "code": "GBR",
+  "topic": "europe-security",
+  "question": "Does Britain belong in the European Union?",
+  "then": {
+   "year": 1986,
+   "session": 41,
+   "answer": "Yes, it is speaking for all of it",
+   "quote": "I have the honor to address the General Assembly today on behalf of the European Community and its 12 Member States.",
+   "speaker": "Geoffrey Howe, foreign secretary",
+   "before": "… He did not disappoint the high expectations we all had of him. Nor can I omit to pay a tribute to our Secretary-General and to say how happy I am, how happy we all are, to see him restored to health. His modesty and patience - qualities which once again showed through in his annual report - are an example to us all.",
+   "after": "Forty years ago, on 19 September 1946, Winston Churchill had this to say of Europe: \"Over wide areas a vast quivering mass of tormented, hungry, care-worn and bewildered human beings gape at the ruins of their cities and homes and scan the dark horizons for the approach of some new peril, tyranny or terror.\" A generation later it is sobering for us in Western Europe to remember those words. …"
+  },
+  "now": {
+   "year": 2018,
+   "session": 73,
+   "answer": "No, its people voted to leave",
+   "quote": "The vote by the British people to leave the European Union (EU) was not a rejection of multilateralism or international cooperation; it was a clear demand for decisions and accountability to lie closer to home.",
+   "speaker": "Theresa May, prime minister",
+   "before": "… Just as there is no single recipe for an inclusive society, so there is no single model for balancing the democratic demands of our public with the imperative to cooperate internationally.",
+   "after": "I believe the role of leadership in these circumstances is clear: it is delivering on the democratic wishes of our people and international cooperation, working with allies and partners in pursuit of our shared values. Thirdly, we must have the will and confidence to act when the fundamental rules that we live by are broken. …"
+  },
+  "between": "Britain voted to leave in June 2016 and left on 31 January 2020."
+ },
+ {
+  "id": "france-algeria",
+  "actor": "france",
+  "actorName": "France",
+  "code": "FRA",
+  "topic": "human-rights",
+  "question": "Is Algeria a country?",
+  "then": {
+   "year": 1959,
+   "session": 14,
+   "answer": "It never has been",
+   "quote": "The territory of Algeria, which, as General de Gaulle said, has never, since the beginning of time, known unity, still less Algerian sovereignty",
+   "speaker": "Maurice Couve de Murville, foreign minister",
+   "before": "Once again, the case of Algeria cannot be compared with that of the Territories which have now become the African and Malagasy Republics of the Community.",
+   "after": ", has for nearly a century and a half been bound by innumerable close ties to France, whether in the field of demographic structure, economic affairs, culture or administration."
+  },
+  "now": {
+   "year": 1965,
+   "session": 20,
+   "answer": "Yes, and France backed its UN seat",
+   "quote": "May I recall that the final chapter of that great undertaking was closed for France in this very hall, on 8 October 1962, when I had the honour to support before the Assembly [1146th meeting] the application of the young Algerian Republic for membership?",
+   "speaker": "Maurice Couve de Murville, foreign minister",
+   "before": "… Decolonization is the essential phenomenon of our times. It is approaching its end, even though there are still some problems and even though there are bound to be some more crises before those problems are finally settled. France is happy and proud to have made its contribution in the area for which it was responsible.",
+   "after": "That, indeed, was the positive conclusion of a long and painful ordeal which, the wounds once dressed, has left a final legacy of friendly feeling and a host of common interests."
+  },
+  "between": "Algeria became independent in July 1962 after nearly eight years of war."
+ },
+ {
+  "id": "france-nuclear-tests",
+  "actor": "france",
+  "actorName": "France",
+  "code": "FRA",
+  "topic": "nuclear",
+  "question": "Should France test nuclear bombs in the Pacific?",
+  "then": {
+   "year": 1986,
+   "session": 41,
+   "answer": "Yes, it is perfectly safe",
+   "quote": "The nuclear tests are being carried out in unquestionably safe conditions that have been recognized as such by independent and undisputed experts from the countries of the Pacific to whom France has allowed access to its test site",
+   "speaker": "Jacques Chirac, prime minister",
+   "before": "… For that reason, France has naturally declined to go along with any form of planned obsolescence of its forces while other Powers retain a huge excess nuclear capacity. It will accept neither a quantitative nor a qualitative freeze on its arsenal nor will it halt its nuclear tests. That arsenal does not exceed the level considered indispensable for our security and our independence.",
+   "after": ", other States regularly carry out many tests and none of them provides or has provided such guarantees on the international level. With regard to Europe, the problem of security cannot be reduced solely to its nuclear aspects. …"
+  },
+  "now": {
+   "year": 1998,
+   "session": 53,
+   "answer": "No, it has taken the site apart",
+   "quote": "France, together with the United Kingdom, was the first nuclear-weapon State to ratify the Treaty and is the only one to have completed the dismantlement of its testing centre.",
+   "speaker": "Hubert Védrine, foreign minister",
+   "before": "… Following the nuclear tests in South Asia, whose risks everyone recognizes, we must strengthen the anti-proliferation regime and pursue the disarmament process in all areas — nuclear, conventional, chemical and biological. Our primary objective here should be the entry into force as speedily as possible of the Comprehensive Nuclear-Test-Ban Treaty.",
+   "after": "I call on all States that have not yet done so to accede to this Treaty — including India and Pakistan, which have announced their intention not to carry out any more nuclear tests. Another objective here would be a treaty banning the production of fissile material for military purposes. …"
+  },
+  "between": "France’s last test was in January 1996."
+ },
+ {
+  "id": "sweden-nato",
+  "actor": "sweden",
+  "actorName": "Sweden",
+  "code": "SWE",
+  "topic": "europe-security",
+  "question": "Will Sweden give up its neutrality?",
+  "then": {
+   "year": 1982,
+   "session": 37,
+   "answer": "Never, whatever the pressure",
+   "quote": "Let no one entertain fears or expectations that Sweden would, even under strong external pressure, abandon its policy of neutrality.",
+   "speaker": "Lennart Bodström, foreign minister",
+   "before": "… We shall pursue this policy with firmness and consistency. Swedish territory will be protected from violations with all available means. Such violations will be treated with equal determination, no matter whence they emanate. International law gives us the right and the duty to safeguard our sovereignty and territorial integrity.",
+   "after": "Our policy of neutrality does not, however, condemn us to silence or passivity. On the contrary, it challenges us to pursue an active foreign policy in the cause of peace, freedom and international co-operation. Sweden will, in accordance with its traditions, seek to promote peaceful solutions and to play an intermediary role in international conflicts. …"
+  },
+  "now": {
+   "year": 2023,
+   "session": 78,
+   "answer": "Yes, it has applied to join NATO",
+   "quote": "Sweden has applied for NATO membership — a historic decision that ends Sweden’s military non-alignment, which dates back to 1812.",
+   "speaker": "Tobias Billström, foreign minister",
+   "before": "… If we allow that to happen. Russia will only continue its imperial ambitions. This will not stop with Ukraine. Ukraine’s soldiers are fighting not only for Ukraine’s survival, but also for our security and for the respect of territorial integrity. It is the sovereign right of every State to make its own security policy choices. Exercising that right.",
+   "after": "Our NATO membership will increase the security of our country and — together with Finland’s membership — improve the stability in the entire Euro-Atlantic area. Sweden will fulfil its commitments under the North Atlantic Treaty and to all other allies. The General Assembly has repeatedly condemned Russia’s blatant violations of international law. including the United Nations Charter. …"
+  },
+  "between": "Russia invaded Ukraine in February 2022. Sweden joined NATO in March 2024."
+ },
+ {
+  "id": "hungary-1956",
+  "actor": "hungary",
+  "actorName": "Hungary",
+  "code": "HUN",
+  "topic": "europe-security",
+  "question": "What happened in Hungary in 1956?",
+  "then": {
+   "year": 1960,
+   "session": 15,
+   "answer": "A putsch, put down in days",
+   "quote": "What we defeated, however, was not a \"national\" uprising but a counter-revolutionary \"putsch\", and we did so in a couple of days.",
+   "speaker": "János Kádár, party leader",
+   "before": "Some say that with the help of Soviet troops we defeated an uprising which they claim was \"national”.",
+   "after": "This counter-revolutionary \"putsch\" was organized abroad; it had been prepared for many years in international reactionary forces. International reaction mobilized for this attempted \"putsch\" the small groups of reactionaries existing in the country and misled a few people, but it could not get close to the main masses of the Hungarian people which are loyal to socialism."
+  },
+  "now": {
+   "year": 2016,
+   "session": 71,
+   "answer": "A fight for freedom",
+   "quote": "the sixtieth anniversary of the 1956 uprising, when the Hungarian people rose up and fought for their freedom against the Communist oppressors.",
+   "speaker": "Péter Szijjártó, foreign minister",
+   "before": "It is an honour for me to stand here in front of such a distinguished audience, especially in 2016, the year marking",
+   "after": "In 1956, Hungary did not receive external help and so our revolution and fight for freedom was defeated, but the heroic efforts of our freedom fighters gave us the strength to survive the dictatorship and to finally gain freedom in 1990. …"
+  },
+  "between": "Communist rule in Hungary ended in 1989."
+ },
+ {
+  "id": "romania-ceausescu",
+  "actor": "romania",
+  "actorName": "Romania",
+  "code": "ROU",
+  "topic": "institutions",
+  "question": "What is Ceausescu to Romania?",
+  "then": {
+   "year": 1989,
+   "session": 44,
+   "answer": "The president it speaks for",
+   "quote": "On the instructions of the President of the Socialist Republic of Romania, Nicolae Ceausescu, I have the honour to present to the Assembly the views and the proposals of Romania on the current world situation and on lines of action to achieve a radical change in international life and the solution of the problems prevailing in the world.",
+   "scanned": "On the instructions of the President of the Socialist Republic of Romania, Nicolae Ceausescu, I have the honour to present to the Assembly the views and the proposals of Romania on the currant world situation and on lines of action to achieve a radical change in international life and the solution of the problems prevailing in the world.",
+   "before": "It gives me particular pleasure to congratulate Mr. Garba on the occasion of his election to the presidency of the forty-fourth session of the General Assembly and to address to him our best wishes for success in the accomplishment of this high assignment.",
+   "after": "The evolution of world events reveals two diametrically opposed trends. On the one hand, as a result of the common endeavours of peoples everywhere and of the powerful action of public opinion for peace and disarmament - which also includes progressive political quarters in various countries - as well as the action of the United Nations, a number of changes have taken place. …"
+  },
+  "now": {
+   "year": 1990,
+   "session": 45,
+   "answer": "A dictator whose legacy still hurts",
+   "quote": "The heavy heritage of the former dictatorial regime still hinders our efforts.",
+   "speaker": "Ion Iliescu, president",
+   "before": "… Freedom gives sense to democracy that more than fulfils the aspirations of the majority. It gives rights to minorities and to those who dissent as well. This is how we now think and feel in my country and what we work for. At the same time, we know how far we are from truly implementing these values in our political and social life.",
+   "after": "Disunity and mistrust, lack of a civil society and education, the total destruction of this social framework, the erosion of the status of public servants, the loss of dignity of the working man by deprivation and alienation of profits, the humiliation of the whole nation by dictating its needs and wants - all that has left us empty and uncertain. …"
+  },
+  "between": "Nicolae Ceausescu was overthrown and shot in December 1989."
+ },
+ {
+  "id": "albania-nato",
+  "actor": "albania",
+  "actorName": "Albania",
+  "code": "ALB",
+  "topic": "europe-security",
+  "question": "Should a small country shelter under America’s umbrella?",
+  "then": {
+   "year": 1977,
+   "session": 32,
+   "answer": "No, that idea is a trick",
+   "quote": "For several years the two imperialist super-Powers have been indulging in demagogy and have been resorting to various machinations in order to force the peoples into accepting the dangerous idea that every country must seek protection under the umbrella of United States imperialism or Soviet social-imperialism, that they have no recourse but to accept the protection of its \"umbrella\".",
+   "speaker": "Nesti Nase, foreign minister",
+   "after": "Of course, the peoples cannot accept placing themselves under the tutelage of one or the other super-Power or joining one of them in order to oppose the other only because they are beset with feuds and contradictions in the framework of their rivalry for domination and hegemony in the world."
+  },
+  "now": {
+   "year": 1999,
+   "session": 54,
+   "answer": "Yes, it wants to join NATO",
+   "quote": "In this regard, we want to become integrated into powerful structures such as the European Union and the North Atlantic Treaty Organization (NATO).",
+   "speaker": "Rexhep Meidani, president",
+   "before": "… We must struggle towards and succeed in quarantining all policies that encourage hatred and ethnic divisions, because such anachronistic policies have been the source of human catastrophes and remain one of the main causes of the destabilization of our region and the delay in our economic development. Our countries share common interests in the strategic, economic and security spheres.",
+   "after": "But it would not be realistic to think we will easily attain this objective. We fully realize that we are at the initial stage of this process. Thus we believe that all the countries of the region should coordinate their efforts in order to become — all together, not separately — integrated into those structures. …"
+  },
+  "between": "Communist rule in Albania ended in the early 1990s. The country joined NATO in 2009."
+ },
+ {
+  "id": "netherlands-papua",
+  "actor": "netherlands",
+  "actorName": "Netherlands",
+  "code": "NLD",
+  "topic": "asia-security",
+  "question": "Should Papua go to Indonesia?",
+  "then": {
+   "year": 1960,
+   "session": 15,
+   "answer": "No, its people must choose",
+   "quote": "Acceptance of this claim would mean that the Papuan people, inhabiting the island of New Guinea, would in the eastern half, under Australian guidance, be enabled to determine its own future, and would, in the western half, be for ever deprived of this right.",
+   "speaker": "Joseph Luns, foreign minister",
+   "before": "Indonesia sustains a territorial claim to part of the island of New Guinea in the Pacific Ocean. It wishes to annex part of that island to its own territory without allowing the population of the island to exercise its right of self-determination."
+  },
+  "now": {
+   "year": 1963,
+   "session": 18,
+   "answer": "It has agreed to hand it over",
+   "quote": "For my country, acceptance of the agreement with Indonesia concerning West New Guinea was not an easy matter.",
+   "speaker": "Joseph Luns, foreign minister",
+   "after": "Nevertheless, I wish to state that the period of seven months of United Nations administration has proved its merits. For the first time in history, the Secretary-General was entrusted with the entire administration of a large territory. When he transferred it to Indonesia, the first phase of United Nations involvement in West New Guinea ended. …"
+  },
+  "between": "The Netherlands signed the territory over in August 1962, under pressure from Indonesia and the United States."
+ },
+ {
+  "id": "portugal-africa",
+  "actor": "portugal",
+  "actorName": "Portugal",
+  "code": "PRT",
+  "topic": "human-rights",
+  "question": "Will Portugal let its African colonies go?",
+  "then": {
+   "year": 1972,
+   "session": 27,
+   "answer": "Never",
+   "quote": "But Portugal has never brought into existence, nor will it ever bring into existence, white independence or black independence.",
+   "speaker": "Rui Patrício, foreign minister",
+   "after": "The unity of the Portuguese nation is the mainstay and the guarantee of the multiracial society which we have built up in Africa. Unless it is integrated in the Portuguese nation, that multiracial society would obviously disappear. And could it be that this very result is the objective of the opponents of Portuguese policies?"
+  },
+  "now": {
+   "year": 1974,
+   "session": 29,
+   "answer": "Yes, it is their right",
+   "quote": "Portugal has solemnly reaffirmed what its constitutional laws already guarantee: that it fully recognizes the right of peoples to self-determination and independence.",
+   "speaker": "Mário Soares, foreign minister",
+   "before": "With respect to the other Territories in accordance with the declaration made during the visit of the Secretary-General to Lisbon,",
+   "after": "Portugal is therefore ready to apply the United Nations decisions to that effect, reaffirming also the fulfillment of its obligations arising from chapter XI of the United Nations Charter and General Assembly resolution 1514 (XV), which contains the Declaration on the Granting of Independence to Colonial Countries and Peoples, as well as those resolutions that refer to Territories under Portuguese administration."
+  },
+  "between": "Army officers overthrew Portugal’s dictatorship on 25 April 1974."
+ },
+ {
+  "id": "south-africa-apartheid",
+  "actor": "south-africa",
+  "actorName": "South Africa",
+  "code": "ZAF",
+  "topic": "human-rights",
+  "question": "What was apartheid?",
+  "then": {
+   "year": 1961,
+   "session": 16,
+   "answer": "Just an old policy of “separate development”",
+   "quote": "South Africa's policy of separate development is not, as is generally supposed, the creation of the present Government.",
+   "speaker": "Eric Louw, foreign minister",
+   "after": "When speaking from this rostrum two years ago [811th meeting, para. 34], I quoted from a speech delivered by General Smuts, one of the founders of the United Nations, more than forty years ago, in which he referred to \"the practice that has grown up in South Africa of giving the natives\"—the Bantu—\"their own separate institutions on parallel lines\". …"
+  },
+  "now": {
+   "year": 1994,
+   "session": 49,
+   "answer": "A wrong the whole world fought",
+   "quote": "The universal struggle against apartheid was therefore not an act of charity arising out of pity for our people, but an affirmation of our common humanity.",
+   "speaker": "Nelson Mandela, president",
+   "before": "… The very response of the international community to the challenge of apartheid confirmed this very point that we all understood - that so long as apartheid existed in South Africa, so long would the whole of humanity feel demeaned and degraded. The United Nations understood very well that racism in our country could not but feed racism in other parts of the world as well.",
+   "after": "We believe that that act of affirmation requires that this Organization should once more turn its focused and sustained attention to the basics of everything that makes for a better world for all humanity. The elaboration of a new world order must, of necessity, centre on this world body. In it we should find the appropriate forum in which we can all participate to help determine the shape of the new world. …"
+  },
+  "between": "South Africa held its first election open to all races in April 1994. Nelson Mandela gave the second speech."
+ },
+ {
+  "id": "indonesia-timor",
+  "actor": "indonesia",
+  "actorName": "Indonesia",
+  "code": "IDN",
+  "topic": "asia-security",
+  "question": "Does East Timor want to be part of Indonesia?",
+  "then": {
+   "year": 1976,
+   "session": 31,
+   "answer": "Yes, it has decided",
+   "quote": "Consequently, the people of East Timor have exercised their right to self-determination in accordance with the provisions of the Charter and of resolutions 1514 (XV) and 1541 (XV).",
+   "scanned": "Consequently, the people of East Timor have exercised their right to self-determination in accordance with the provisions of the .Charter and of resolutions 1514 (XV) and 1541 (XV).",
+   "speaker": "Adam Malik, foreign minister",
+   "before": "These paramount interests were translated by th-j people of East Timor in their declaration to integrate with the Republic of Indonesia expressed in a manner of their own choosing and in conformity with their traditional institutions.",
+   "after": "In his statement before the House of Representatives on 16 August 1976 President Suharto stated: \"Time and again we have stated that the East Timor problem is a question of self-determination. It is a problem of abolishing colonialism. The fate of the people of East Timor can only be decided by themselves and right there on the soil of East Timor, neither in New York, nor in Lisbon, nor in Jakarta.\""
+  },
+  "now": {
+   "year": 1999,
+   "session": 54,
+   "answer": "No, it wants out",
+   "quote": "Today our responsibility and our commitment are to help make possible the fulfilment of the newly expressed will of the majority of East Timorese to seek a new destiny outside the Indonesian Republic.",
+   "speaker": "Ali Alatas, foreign minister",
+   "before": "… We accepted that responsibility and additional burden, although we had never laid claim to that half-island, as it was not a part of the Dutch East Indies out of which the Indonesian nation evolved.",
+   "after": "We will abide by that responsibility and commitment and at the same time ensure that the parting of ways will proceed honourably, peacefully and amicably. In this process of change, not only in East Timor but also throughout our national life and in our relations with our friends, we have not had an easy time. We have had more than our share of setbacks, frustrations and mistakes. …"
+  },
+  "between": "Indonesia invaded East Timor in December 1975. In a UN vote in August 1999, 78.5% chose independence."
+ },
+ {
+  "id": "iraq-kuwait",
+  "actor": "iraq",
+  "actorName": "Iraq",
+  "code": "IRQ",
+  "topic": "iran-gulf",
+  "question": "Is Kuwait a separate country?",
+  "then": {
+   "year": 1990,
+   "session": 45,
+   "answer": "No, Britain cut it off from Iraq",
+   "quote": "In 1913, Britain took it upon herself to sever Kuwait from Iraq; the fact that all the successive Iraqi Governments over the past 70 years, regardless of whether they were monarchical or republican, have refused to accept that colonialist act.",
+   "before": "… Those issues are the following, First, the United States and its allies are deliberately and arbitrarily trying to conceal the fact that the Kuwait issue has a history that has its roots in the colonialist past.",
+   "after": "As a matter of fact, this question has been the subject of dispute in the Arab League and the United Nations in the 1960s. …"
+  },
+  "now": {
+   "year": 2010,
+   "session": 65,
+   "answer": "Yes, and a brother",
+   "quote": "We will work seriously with our Kuwaiti brothers",
+   "speaker": "Jalal Talabani, president",
+   "before": "… Iraq would like to see those dossiers closed by the end of this year. The newly elected Iraqi Government will also deal with the situation between Iraq and sisterly Kuwait and related issues, such as the maintenance of border pillars, compensation and missing Kuwaiti persons and properties.",
+   "after": ", other stakeholders and United Nations organs to reach a settlement that satisfies all parties without prejudice to our obligations under Security Council resolutions, concerning which we emphasize our respect and commitment. The situation in Iraq has changed as a result of the important positive developments since the collapse of the former regime and the end of the dictatorship. …"
+  },
+  "between": "Iraq invaded Kuwait in August 1990 and was driven out in February 1991. Saddam Hussein fell in 2003."
+ },
+ {
+  "id": "iraq-saddam",
+  "actor": "iraq",
+  "actorName": "Iraq",
+  "code": "IRQ",
+  "topic": "iran-gulf",
+  "question": "Who was Saddam Hussein?",
+  "then": {
+   "year": 2000,
+   "session": 55,
+   "answer": "A leader who warned the world",
+   "quote": "In February 1990, President Saddam Hussein warned against the grave dangers resulting from the unilateral control assumed by the United States of America and its headlong rush to impose its hegemony on the world in general and on the Arab Gulf region and other Arab countries in particular.",
+   "speaker": "Mohammed Saeed al-Sahhaf, foreign minister",
+   "before": "… We have taken note of the increasing number of States complaining of the unipolar control over international affairs and the extent of the current and future dangers that this situation can give rise to. More than 10 years ago, Iraq drew attention to the first signs of many dangers and basic problems that have since grown worse and become the focus of a significant part of the discussions of the Millennium Summit.",
+   "after": "He also warned against the dangers posed by that State's recourse to illegitimate and immoral ways and means of achieving that goal, including the use of brute force; the exercise of pressure; political and economic blackmail; interference in the internal affairs of States; the fomenting of racial, religious and sectarian conflicts; and the use of international institutions to serve the interests of American …"
+  },
+  "now": {
+   "year": 2003,
+   "session": 58,
+   "answer": "A dictator who filled mass graves",
+   "quote": "To those who stood with the dictator and who continued to question to intentions of the American and British Governments in undertaking this liberation — we invite you to come and visit the mass graves where half a million of our citizens lie.",
+   "speaker": "Ahmad Chalabi",
+   "before": "liberation would not have been achieved without the determination of President George W. Bush and the commitment of the coalition, at the forefront of which stand the people of the United States of American and Great Britain. The Iraqis will never forget their courage and sacrifice on our behalf.",
+   "after": "Come and visit the dried-up marshes, come and visit Halabja, where chemicals were dropped on civilians. Come and examine the lists of the disappeared, whose right to life was taken from them by Saddam Hussain, and we, the Iraqi people, will ask you why you chose to remain silent. …"
+  },
+  "between": "An invasion led by the United States removed him in April 2003."
+ },
+ {
+  "id": "iran-shah",
+  "actor": "iran",
+  "actorName": "Iran",
+  "code": "IRN",
+  "topic": "iran-gulf",
+  "question": "Was the Shah on the people’s side?",
+  "then": {
+   "year": 1963,
+   "session": 18,
+   "answer": "Yes, they made a revolution together",
+   "quote": "have come rightly to be known as the \"revolution of the Shah and the people",
+   "speaker": "Abbas Aram, foreign minister",
+   "before": "… Indeed, these deep-rooted social, political and economic changes were carried out under the Shahanshah's Six- Point Programme, a programme approved wholeheartedly by the overwhelming majority of the nation, and",
+   "after": "\"."
+  },
+  "now": {
+   "year": 1979,
+   "session": 34,
+   "answer": "No, he was a puppet",
+   "quote": "It is an undeniable fact that during the past 25 years the Shah of Iran was a puppet of imperialism and Zionism.",
+   "speaker": "Ebrahim Yazdi, foreign minister",
+   "before": "Now that we have penetrated the walls and this Assembly can hear me loud and clear, I should like to state categorically that this is the first time since the coup engineered in Iran by the Central Intelligence Agency in 1953 that the Iranian delegation to the United Nations has represented the true preference of the Iranian people.",
+   "after": "While our people identified with the liberation movements of the third world, the Iranian delegation to the General Assembly sided with the racist or imperialist oppressors. …"
+  },
+  "between": "The Shah fled Iran in January 1979 and the Islamic Republic replaced him."
+ },
+ {
+  "id": "libya-gaddafi",
+  "actor": "libya",
+  "actorName": "Libya",
+  "code": "LBY",
+  "topic": "middle-east",
+  "question": "What has Gaddafi done for the world?",
+  "then": {
+   "year": 2008,
+   "session": 63,
+   "answer": "Planned a road across the desert",
+   "quote": "In that context, my country has contributed to the achievement of the Millennium Development Goals through its proposed “Qadhafi Road” across the desert, which will connect the northern parts of the African continent with the western and southern parts.",
+   "speaker": "Giadalla Ettalhi, UN ambassador",
+   "before": "… We also welcomed the high-level event on the Millennium Development Goals (MDGs), held on 25 September 2008. Furthermore, we look forward to the international follow-up conference on financing for development to review the implementation of the Monterrey Consensus, to be held in Doha and we hope that the Conference will achieve its desired goals.",
+   "after": "It will be an important artery that will enhance trade among the continent’s countries. Corruption, bribery, money-laundering and the smuggling of funds from illegal sources are among the major factors which hamper development and the achievement of the MDGs in developing countries, especially in Africa. …"
+  },
+  "now": {
+   "year": 2011,
+   "session": 66,
+   "answer": "Imagined he was a prophet",
+   "quote": "We do not claim to have a magic wand, as Muammar Al-Qadhafi did when he looked at himself in the mirror and suddenly discovered that he was an almighty prophet with a solution to every problem on Earth, except for Libya’s.",
+   "speaker": "Mahmoud Jibril, prime minister",
+   "before": "… All Libyans are the sons and daughters of this nation, a nation that is now determined to heal its wounds and move on after 42 years away from the international community. It seeks to be an active party, like other countries of the world, one that can contribute to a human civilization.",
+   "after": "After 42 years, one fifth of Libya’s people live in poverty, and the country’s educational and health systems and services are the worst in the region. Infrastructure is falling to pieces, and youth unemployment is over 30 per cent. Those are the solutions bequeathed to us by Muammar Al-Qadhafi. Libya is witness to that. The new Libya of which I speak did not arise from a vacuum. …"
+  },
+  "between": "Rebels backed by NATO air strikes took Tripoli in August 2011. Gaddafi was killed in October."
+ },
+ {
+  "id": "uganda-amin",
+  "actor": "uganda",
+  "actorName": "Uganda",
+  "code": "UGA",
+  "topic": "human-rights",
+  "question": "Who is Idi Amin?",
+  "then": {
+   "year": 1977,
+   "session": 32,
+   "answer": "The conqueror of the British Empire",
+   "quote": "The real reason behind this wild campaign against Uganda is not so much the concern for human rights; it is the resentment those hypocrites have against Uganda and in particular against the conqueror of the British Empire, President-for-Life Idi Amin Dada, who put an end to their criminal exploitation of Uganda's economy",
+   "scanned": "The real reason behind this wild campaign against Uganda is not so much the concern for human rights; it is the resentment those hypocrites have against' Uganda and in particular against the conqueror of the British Empire, President-for-Life Idi Amin Dada, who put an end to their criminal exploitation of Uganda's economy",
+   "after": "when he declared the economic war in 1972. They were so furious that they even cut off their so-called technical assistance, with immediate effect. That meant that technicians such as engineers, teachers and lecturers had to leave Uganda immediately. What is more, even doctors and nurses were ordered to leave Uganda immediately. …"
+  },
+  "now": {
+   "year": 1979,
+   "session": 34,
+   "answer": "A dictator who tortured and killed",
+   "quote": "Under the Amin dictatorship our people suffered untold indignities, torture and death.",
+   "speaker": "Godfrey Binaisa, president",
+   "after": "At least half a million people were murdered in cold blood. However, the purpose of my address today is not to catalogue the atrocities of the Amin regime."
+  },
+  "between": "Tanzanian troops and Ugandan exiles drove Amin out in April 1979."
+ },
+ {
+  "id": "central-africa-bokassa",
+  "actor": "central-african-republic",
+  "actorName": "Central African Republic",
+  "code": "CAF",
+  "topic": "human-rights",
+  "question": "What kind of ruler is Bokassa?",
+  "then": {
+   "year": 1978,
+   "session": 33,
+   "answer": "An emperor devoted to peace",
+   "quote": "I take this opportunity to assure him of the moral support of His Majesty Bokassa I, Emperor of Central Africa, who is so profoundly committed to peace.",
+   "as": "Central African Empire",
+   "before": "As for the Secretary-General, Mr. Kurt Waldheim, I beg him to accept here the renewed expression of the gratitude of the Central African people and Government for the discretion and efficiency with which he has discharged his important and delicate duties, as well as for the ever- increasing vigour that he has always imparted to our Organization."
+  },
+  "now": {
+   "year": 1979,
+   "session": 34,
+   "answer": "Ridiculous and power-mad",
+   "quote": "For 13 years the country has been exploited by a person who had himself proclaimed Emperor but who demeaned the country in the eyes of the world by his excesses, his ridiculous behaviour and his megalomania.",
+   "before": "His Excellency Mr. David Dacko, the President of the Republic, concerned himself with this situation immediately when, after taking power, he stated: \"",
+   "after": "The country is in a state of ruin. The economy has been destroyed. \"There are no more roads, no trade, no production. Public funds and foreign assistance have been misappropriated by Bokassa and deposited in accounts in Switzerland and in Europe.\""
+  },
+  "between": "Bokassa crowned himself emperor in December 1977. He was overthrown, with French help, in September 1979."
+ },
+ {
+  "id": "congo-mobutu",
+  "actor": "dr-congo",
+  "actorName": "DR Congo",
+  "code": "COD",
+  "topic": "human-rights",
+  "question": "What did Mobutu give the Congo?",
+  "then": {
+   "year": 1975,
+   "session": 30,
+   "answer": "A weapon against injustice",
+   "quote": "The Zairian people, which considers authenticity, of which Mobutuism is the Zairian expression, as the only absolute weapon against imperialism and injustice, is therefore following its own process of structural development.",
+   "speaker": "Mandungu Bula Nyati, foreign minister",
+   "as": "Zaire",
+   "after": "It wishes to espouse neither the ideas of the left, nor the ideas of the right, because imperialism and exploitation are met with at every turn. Our people has chosen to be itself, in other words, to be authentic, because it is convinced that the problem of Zaire cannot be validly solved apart from the Zairian people themselves."
+  },
+  "now": {
+   "year": 1997,
+   "session": 52,
+   "answer": "A bloody dictatorship",
+   "quote": "The disasters caused by these years of bloody and ignoble dictatorship are so well known that there is no need to recount them.",
+   "speaker": "Bizima Karaha, foreign minister",
+   "before": "… Thirty years later, thanks to the political changes that took place in the world in 1989, the international community saw regretfully the disastrous results of the support it had given to a regime that was a State in name only.",
+   "after": "The World Bank, the International Monetary Fund and all the bodies of the United Nations system have studies, evaluations and gripping and moving 15"
+  },
+  "between": "Rebels led by Laurent Kabila overthrew Mobutu in May 1997."
+ },
+ {
+  "id": "ghana-nkrumah",
+  "actor": "ghana",
+  "actorName": "Ghana",
+  "code": "GHA",
+  "topic": "human-rights",
+  "question": "Was Nkrumah good for Ghana?",
+  "then": {
+   "year": 1966,
+   "session": 21,
+   "answer": "No, he nearly ruined it",
+   "quote": "Ghana, which at its independence in 1957 had raised great hopes that it would develop into a stable, prosperous and democratic State, was not only brought to the verge of bankruptcy by the corruption and inefficiency of the Nkrumah regime, but was also deprived of essential civil liberties and fundamental human rights",
+   "scanned": "Ghana, which at its independence in 1957 had raised great hopes that it. would develop into a stable, prosperous and democratic State, was not only brought to the verge of bankruptcy by the corruption and inefficiency of the Nkrumah regime, but was also deprived of essential civil liberties and fundamental human rights",
+   "speaker": "Emmanuel Kotoka, member of the ruling council",
+   "after": "through oppressive laws and intolerable dictatorship. Thousands of people were thrown into prison without trial, and all citizens lived under a pall of fear and insecurity. The country was left no alternative but to regain its freedom through the action which was taken, by the military and the police. …"
+  },
+  "now": {
+   "year": 2016,
+   "session": 71,
+   "answer": "Yes, he was a champion of freedom",
+   "quote": "President Kwame Nkrumah was a champion of African liberation and a staunch Pan-Africanist.",
+   "scanned": "President Kwame Nkrumah was a champion of African liberation and a staunch Pan- Africanist.",
+   "speaker": "John Mahama, president",
+   "before": "… With the modest progress we are making, we are able to recapture the vision of the founder of our nation. It is a happy coincidence that on his birth anniversary today, I have the opportunity to address the world from the prestigious rostrum of the General Assembly. Today, 21 September, marks the birthday of Kwame Nkrumah. Many African leaders of our current generation draw inspiration from him.",
+   "after": "I wish all my country men and women a happy Founder’s Day. Two years ago, I stood on this stage (see A/69/PV.9) and in my capacity as Chair of the Economic Community of West African States called for urgent action to halt the spread of the Ebola virus disease, which was ravaging three of our West African neighbours and threatening to spread across the whole subregion. …"
+  },
+  "between": "The army overthrew Nkrumah in February 1966. His birthday is now a holiday in Ghana."
+ },
+ {
+  "id": "ethiopia-mengistu",
+  "actor": "ethiopia",
+  "actorName": "Ethiopia",
+  "code": "ETH",
+  "topic": "human-rights",
+  "question": "What did Mengistu’s revolution bring?",
+  "then": {
+   "year": 1981,
+   "session": 36,
+   "answer": "Prosperity and justice",
+   "quote": "Ours is a revolution that has ushered in an era of prosperity, equality and justice by dismantling the age old oppressive monarchical system",
+   "speaker": "Feleke Gedle-Giorgis, foreign minister",
+   "before": "My country has just celebrated the seventh anniversary of the eruption of its epoch-making popular revolution. As my head of State, Comrade Chairman Mengistu Haile Mariam, noted in his nationwide address on the occasion: \"",
+   "after": "by means of the finest heritage of valor, heroism and revolutionary struggle in the fight for freedom.\""
+  },
+  "now": {
+   "year": 1991,
+   "session": 46,
+   "answer": "Brutality",
+   "quote": "Indeed it was gratifying to have received Mr. de Marco in Ethiopia in June 1991, barely a few days after the downfall of the military dictatorship that ruthlessly brutalized and dishonoured our country during the past 17 years.",
+   "scanned": "Indeed it was gratifying to have received Mr. de Marco in Ethiopia in June 1991, barely a few days after the downfall of the military dictatorship that ruthlessly brutalized and dishonoured our country during the past 1? years.",
+   "before": "… It is my pleasure to assure you of my delegation's fullest cooperation as you discharge your responsibility. I also wish to express our sincere appreciation to your predecessor, Mr. Guido de Marco, for his able stewardship of the General Assembly at its forty-fifth session.",
+   "after": "Mr. de Marco's fruitful visit to Ethiopia has helped to make the plight of hundreds of thousands of refugees from neighbouring countries a focal point of international attention and concern. I should like to take this opportunity also to pay a tribute to the Secretary-General of the United Nations, Mr. …"
+  },
+  "between": "Rebels drove Mengistu from power in May 1991."
+ },
+ {
+  "id": "philippines-marcos",
+  "actor": "philippines",
+  "actorName": "Philippines",
+  "code": "PHL",
+  "topic": "human-rights",
+  "question": "What did Marcos build?",
+  "then": {
+   "year": 1975,
+   "session": 30,
+   "answer": "A new society",
+   "quote": "This is the very essence of the new society which President Marcos and the Philippine people are striving to build in our country.",
+   "speaker": "Imelda Marcos, first lady",
+   "before": "It is in accordance with this view that we in the Philippines have placed the moral imperative at the very heart of our development program. We believe that the goal of economic and social justice the human goal which we require of the international community should also be a cardinal aim within nations and societies."
+  },
+  "now": {
+   "year": 1986,
+   "session": 41,
+   "answer": "A dictatorship the world cheered to see fall",
+   "quote": "And in the final months of the dictatorship international solidarity was expressed by ordinary people everywhere, who sat in front of their television sets and watched and cheered our revolution.",
+   "speaker": "Corazon Aquino, president",
+   "before": "… Indeed, as our country bled at the hands of a Government that had lost all respect for the rights of our people, its leader's wife came to this rostrum to call piously for a new human order - this when thousands of Filipinos were political prisoners.",
+   "after": "In this year of all years, when in so many parts of the world we see people struggling to establish their human rights, I believe one must be frank to be relevant. I mean to use this occasion to share with oppressed people everywhere may own experience of how change is brought about. …"
+  },
+  "between": "Mass protests forced Ferdinand Marcos out in February 1986. His son became president in 2022."
+ },
+ {
+  "id": "chile-coup",
+  "actor": "chile",
+  "actorName": "Chile",
+  "code": "CHL",
+  "topic": "human-rights",
+  "question": "What was the 1973 coup for Chile?",
+  "then": {
+   "year": 1973,
+   "session": 28,
+   "answer": "A return to dignity",
+   "quote": "This is the first opportunity that the present Government of Chile has had to state from the highest world rostrum the background and the facts that led the armed forces and police to take control and establish a regime of national restoration and dignity.",
+   "speaker": "Ismael Huerta, foreign minister",
+   "after": "I shall deal at some length with this subject, although I am aware that one of the fundamental principles of the Charter is that the United Nations shall not intervene in matters which are essentially within the domestic jurisdiction of States. That principle, which also governs bilateral relations among members of the international community is one to which I will refer more especially later."
+  },
+  "now": {
+   "year": 2023,
+   "session": 78,
+   "answer": "Death, persecution and pain",
+   "quote": "Chile commemorated 50 years since the coup d’etat of 11 September 1973, an event that violently ripped apart our way of life, bringing death, persecution, pain and misery to my nation.",
+   "scanned": "Chile commemorated 50 years since the coup d’etat of 11 September 1973. an event that violently ripped apart our way of life, bringing death, persecution, pain and misery to my nation.",
+   "speaker": "Gabriel Boric, president",
+   "before": "In the firm conviction that democracy is the memory of the future, nine days ago.",
+   "after": "The images of the bombing of the presidential palace. La Moneda. and the immolation of the constitutional president of Chile. Salvador Allende, as well as the evidence that the United States Administration, under President Nixon at the time, had conspired from the outset to promote the failure of the Chilean Government, shocked the democratic conscience of the world. …"
+  },
+  "between": "General Pinochet ruled until 1990."
+ },
+ {
+  "id": "argentina-2030",
+  "actor": "argentina",
+  "actorName": "Argentina",
+  "code": "ARG",
+  "topic": "institutions",
+  "question": "Is the UN’s 2030 Agenda good for the world?",
+  "then": {
+   "year": 2017,
+   "session": 72,
+   "answer": "Yes, it will build a better world",
+   "quote": "Taking on in a determined manner the targets and goals set by the 2030 Agenda will allow us to build a better world for coming generations.",
+   "speaker": "Gabriela Michetti, vice-president",
+   "before": "… We hope that that will contribute to the creation of conditions in which both Governments can sit at the negotiating table with a view to resolving this protracted sovereignty dispute. Two years ago our Governments met in this Hall to add their voices to a collective commitment, which took the form of the 2030 Agenda for Sustainable Development.",
+   "after": "The progress that we have already made bears witness to the fact that focusing on people, as the Secretary- General requests that we do, is the only way to respond to our task. The phase of history that we are living through is full of challenges and opportunities. …"
+  },
+  "now": {
+   "year": 2024,
+   "session": 79,
+   "answer": "No, it is socialism from above",
+   "quote": "Let me be clear about Argentina’s position: the 2030 Agenda—however well-intentioned its goals may appear—is nothing more than a supranational governance programme of socialist inspiration.",
+   "speaker": "Javier Milei, president",
+   "after": "It seeks to solve modern problems by means that undermine national sovereignty and violate the fundamental rights to life, liberty, and property."
+  },
+  "between": "Javier Milei became president in December 2023."
+ },
+ {
+  "id": "brazil-nuclear-blasts",
+  "actor": "brazil",
+  "actorName": "Brazil",
+  "code": "BRA",
+  "topic": "nuclear",
+  "question": "Should Brazil set off nuclear explosions for peaceful use?",
+  "then": {
+   "year": 1967,
+   "session": 22,
+   "answer": "Yes, for big building projects",
+   "quote": "Such nuclearization for peaceful purposes should include the technology of nuclear explosives which might become indispensable for major engineering projects of significance for economic development.",
+   "speaker": "José de Magalhães Pinto, foreign minister",
+   "before": "The adherence to the purposes of non-proliferation must not entail a renunciation by any country of the right to develop its own technology. On the contrary, Brazil, while supporting, as it always has, the non-proliferation of nuclear weapons, is convinced that the measures to this end should facilitate nuclearization for peaceful purposes."
+  },
+  "now": {
+   "year": 1990,
+   "session": 45,
+   "answer": "No, not even peaceful ones",
+   "quote": "Brazil today discards the idea of any experiments that might involve nuclear explosions, even if only for peaceful purposes.",
+   "speaker": "Fernando Collor, president",
+   "before": "… That pioneering Latin American initiative in the field of non-proliferation of nuclear weapons proceeded all other efforts, whether regional or universal in scope, devoted to the same objective. I believe, however, that the time has come to go on e step further.",
+   "after": "We trust other nations will consider the possibility of following the same path. All changes that seek to consolidate freedom and democracy to strengthen true peace and international security, to cast away old myths and to reconcile efficiency with justice are of interest to Brazil. Not every new development on the international scene, however, is forward looking. …"
+  },
+  "between": "Brazil’s military government ended in 1985."
+ },
+ {
+  "id": "venezuela-america",
+  "actor": "venezuela",
+  "actorName": "Venezuela",
+  "code": "VEN",
+  "topic": "institutions",
+  "question": "What does Venezuela make of the US president?",
+  "then": {
+   "year": 1990,
+   "session": 45,
+   "answer": "Interested and satisfied",
+   "quote": "Latin America received with interest and satisfaction the Americas Initiative proposed by the President of the United States",
+   "speaker": "Carlos Andrés Pérez, president",
+   "before": "… International co-operation must directly address the structural issues of the crisis, eliminating protectionist tendencies in developed countries, the ever more intolerable effects of foreign debt and the absurd attitude that the necessities of macro-economic adjustments are merely a technical problem, with no social impact or political consequences.",
+   "after": ", Mr. George Bush. The proposal of a free-trade zone with the north of the American continent raises the hope that the veil of silence and the misunderstandings that have marked relations between the two Americas will now begin to vanish. We sincerely hope that the Americas Initiative will initiate a definitive break with isolation. …"
+  },
+  "now": {
+   "year": 2006,
+   "session": 61,
+   "answer": "He is the Devil",
+   "quote": "The Devil came here yesterday, right here.",
+   "speaker": "Hugo Chávez, president",
+   "before": "… The book is very good, an easy read. I am sure, Madam President, that you are familiar with it. It is published in English, German, Russian and Arabic. The first people who should read it are our brothers and sisters in the United States, because the threat is in their own house. The Devil is there; the Devil himself is in the house.",
+   "after": "It still smells of sulphur today. Yesterday on this rostrum the President of the United States, whom I refer to as the Devil, talked as if he owned the world. It would be appropriate to have a psychiatrist analyse yesterday’s address by the President of the United States. …"
+  },
+  "between": "Hugo Chávez became president in 1999. He was speaking about George W. Bush, who had spoken the day before. The first quote is about his father."
+ },
+ {
+  "id": "colombia-drugs",
+  "actor": "colombia",
+  "actorName": "Colombia",
+  "code": "COL",
+  "topic": "human-rights",
+  "question": "Is the war on drugs worth fighting?",
+  "then": {
+   "year": 2002,
+   "session": 57,
+   "answer": "Yes, every country must help",
+   "quote": "Sacrifices such as this demand the support of all nations to defeat drugs, especially since until now we have only managed to seize 20 per cent of the drugs that are shipped from our country.",
+   "speaker": "Álvaro Uribe, president",
+   "before": "… Last week, Carlos Enrique Arenas, a 29-year-old pilot serving with the Colombian navy father of a 2-year-old daughter and a second child on the way and his co-pilot, Roberto Enrique Guardo the father of three young children disappeared in the ocean. The helicopter they were piloting crashed after intercepting a speedboat carrying more than two tons of cocaine.",
+   "after": "A United Nations resolution Security Council resolution 1373 (2001) orders the seizure of bank accounts, investments and other assets of individuals who commit terrorist acts. That resolution has remained a dead letter in those countries where the resources that finance terrorist acts in Colombia circulate. My Administration's commitment to security is not opposed to dialogue. Quite the contrary, we want dialogue. …"
+  },
+  "now": {
+   "year": 2022,
+   "session": 77,
+   "answer": "No, it is irrational",
+   "quote": "On behalf of my wounded Latin America, I call for an end to the irrational war on drugs.",
+   "speaker": "Gustavo Petro, president",
+   "before": "… The fight against the climate crisis has failed. Deadly drug use has increased, progressing from soft drugs to harder drugs. Genocide has been perpetrated on my continent, and in my country millions of people have been sent to prison — and they have blamed the forest and its plants in order to hide their own social guilt. They have filled their speeches and their policies with nonsense.",
+   "after": "Reducing drug consumption does not require wars or weapons. It requires us all to build better societies — more caring, affectionate societies, in which the intensity of life protects us from addictions and new forms of slavery. Do the members of the General Assembly want fewer drugs? Let them think about less money, more love. Let them think about the rational exercise of power. …"
+  },
+  "between": "Gustavo Petro, once a guerrilla, became president in August 2022."
+ },
+ {
+  "id": "bolivia-coca",
+  "actor": "bolivia",
+  "actorName": "Bolivia",
+  "code": "BOL",
+  "topic": "human-rights",
+  "question": "What should Bolivia do with the coca leaf?",
+  "then": {
+   "year": 2000,
+   "session": 55,
+   "answer": "Wipe out the illegal crop",
+   "quote": "Bolivia would be removed from the drug-trafficking loop once and for all, through the implementation of an integrated policy that encompasses alternative development, the eradication of illegal coca crops",
+   "scanned": "Bolivia would be removed from the drugtrafficking loop once and for all, through the implementation of an integrated policy that encompasses alternative development, the eradication of illegal coca crops",
+   "before": "mandate",
+   "after": ", confiscation, prevention and rehabilitation. Despite doubts as to the feasibility of this plan, we can now affirm that we will be fulfilling our commitments ahead of time. In 1997, there were approximately 38,000 hectares of illegal coca cultivation in Bolivia. Today, more than 80 per cent of such illegal crops have been eradicated. Our concern now is essentially whether we can sustain these achievements. …"
+  },
+  "now": {
+   "year": 2006,
+   "session": 61,
+   "answer": "Stop treating it as a crime",
+   "quote": "I should like to take this opportunity to speak of another historical injustice: the criminalization of the coca leaf.",
+   "speaker": "Evo Morales, president",
+   "before": "… As a consequence of the free trade agreement that Colombia signed with the United States, soy farmers, Bolivians, and even Colombian agribusiness concerns have lost market share. I am convinced that it is important to import what we do not produce and export what we do produce. That would resolve economic problems and the problem of unemployment.",
+   "after": "This coca leaf is green, not white, like cocaine. The coca leaf is symbolic of Andean culture, of the Andean environment and of the hopes of peoples. It is not acceptable that the coca leaf be legal for Coca-Cola and illegal for medicinal consumption not only in our country but throughout the world. …"
+  },
+  "between": "Evo Morales, who led the coca growers’ union, became president in January 2006."
+ },
+ {
+  "id": "nicaragua-taiwan",
+  "actor": "nicaragua",
+  "actorName": "Nicaragua",
+  "code": "NIC",
+  "topic": "asia-security",
+  "question": "Who are Nicaragua’s friends, Taiwan or China?",
+  "then": {
+   "year": 2021,
+   "session": 76,
+   "answer": "Taiwan needs its place in the UN",
+   "quote": "In the light of the pandemic, for humanitarian reasons, it is absolutely vital to implement the principle of universality so that Taiwan can participate in the mechanisms and relevant meetings of the United Nations system.",
+   "speaker": "Denis Moncada, foreign minister",
+   "before": "… Our people and our Government support an end to all sanctions on our sister Republic of Iran and urge for the full implementation of the Joint Comprehensive Plan of Action, signed on 14 July 2015, which is a clear demonstration that dialogue and diplomacy are the best ways to achieve a peaceful settlement and are essential to the proper functioning of multilateralism.",
+   "after": "We condemn the North American aggressive hegemonic policies that undermine the peaceful settlement of conflicts and that represent threats to the Russian Federation, the People’s Republic of China and the Democratic People’s Republic of Korea, as well as political, economic, commercial and military actions against them. …"
+  },
+  "now": {
+   "year": 2024,
+   "session": 79,
+   "answer": "China teaches it so much",
+   "quote": "We are one with the People's Republic of China that teaches us so much, transferring to us its Magnificent, Great Experience of building the Well-being of its People, and of Solidarity with the whole World",
+   "speaker": "Valdrack Jaentschke, foreign minister",
+   "after": ", for a Community of the Future."
+  },
+  "between": "Nicaragua cut ties with Taiwan and recognised Beijing in December 2021."
+ },
+ {
+  "id": "solomon-taiwan",
+  "actor": "solomon-islands",
+  "actorName": "Solomon Islands",
+  "code": "SLB",
+  "topic": "asia-security",
+  "question": "Who are the Solomon Islands’ friends, Taiwan or China?",
+  "then": {
+   "year": 2018,
+   "session": 73,
+   "answer": "Taiwan belongs in the family of nations",
+   "quote": "The time has come for the Assembly to give due recognition to Taiwan as a legitimate member of the family of nations.",
+   "speaker": "Rick Houenipwela, prime minister",
+   "before": "… I believe that Taiwan has a lot to contribute through its experience and technological capability. If we are to focus on shared responsibility and promote peaceful, equitable and sustainable societies, we should give Taiwan and its 23 million people a chance. Despite the contributions made by Taiwan to the well-being of the citizens of the globe, we continue to ignore the right of Taiwan to self- determination.",
+   "after": "It is important that the administering Powers of non-self-governing territories and all the relevant organizations honour their commitments made under the Charter and the 1960 Declaration on the Granting of Independence to Colonial Countries and Peoples. To that end and in accordance with the 1998 Nouméa Accord, Solomon Islands welcomes the free and fair referendum to be held in New Caledonia on 4 November. …"
+  },
+  "now": {
+   "year": 2023,
+   "session": 78,
+   "answer": "Applause for China",
+   "quote": "We applaud the People’s Republic of China for its initiative in accelerating the implementation of the 2030 Agenda through its Belt and Road Initiative, the Global Development Initiative, the Global Security Initiative and the Global Civilization Initiative.",
+   "speaker": "Manasseh Sogavare, prime minister",
+   "before": "… Good-neighbourly relations means caring and striving for all. The 47 LDCs account for only 1 per cent of global trade. We acknowledge and value South- South cooperation because it is less restrictive and more responsive and is aligned to our national needs.",
+   "after": "During my discussions with President Xi Jinping in July. Solomon Islands and China reached an understanding to establish a comprehensive strategic framework that aims to achieve our National Development Strategy 2016-2035 and the 2030 Agenda through those transformative initiatives. …"
+  },
+  "between": "The Solomon Islands switched recognition from Taiwan to China in September 2019."
+ },
+ {
+  "id": "guatemala-belize",
+  "actor": "guatemala",
+  "actorName": "Guatemala",
+  "code": "GTM",
+  "topic": "institutions",
+  "question": "Is Belize a country?",
+  "then": {
+   "year": 1985,
+   "session": 40,
+   "answer": "No",
+   "quote": "Consequently, we do not recognize either the independence of Belize, or the State of Belize, or its alleged sea or land frontiers.",
+   "speaker": "Fernando Andrade Díaz-Durán, foreign minister",
+   "before": "… We expect that our positive and realistic attitude will be reciprocated, and we expect that the other party will unequivocally display the political will necessary for a solution. Nevertheless, the Government of Guatemala wishes once again to state that it reserves its rights over the territory of Belize as long as the dispute has not been resolved.",
+   "after": "We also wish to repeat that we intend to promote and strengthen economic, social and cultural relations with the people of Belize in order to promote better understanding- and mutually beneficial co-operation. In connection with the question of the Malvinas, we support the Latin American position on this problem. …"
+  },
+  "now": {
+   "year": 1991,
+   "session": 46,
+   "answer": "Yes",
+   "quote": "Recognition of the State of Belize and the establishment of diplomatic relations will enable us to settle the dispute in a civilized way.",
+   "speaker": "Jorge Serrano Elías, president",
+   "before": "… We hope that the Guatemalan decision in this matter will be appreciated in all its dimensions by the international community, because of its importance both for our country and for the peace of the region as a whole, and that the international community will support us in our endeavour to ensure that this persistent conflict is resolved within the framework of international law.",
+   "after": "I would, however, make it clear that this territorial dispute, which still exists, should not in any way constitute an obstacle to harmony and rapprochement between our peoples or to the cooperation and mutual support that should prevail between the two nations. …"
+  },
+  "between": "Guatemala still claims part of Belize. Both agreed to let the International Court of Justice decide."
+ },
+ {
+  "id": "cuba-communism",
+  "actor": "cuba",
+  "actorName": "Cuba",
+  "code": "CUB",
+  "topic": "human-rights",
+  "question": "Does Cuba believe in communism?",
+  "then": {
+   "year": 1959,
+   "session": 14,
+   "answer": "No, it takes away freedom",
+   "quote": "The world's great problem is that it has been put in a position where it has to choose between capitalism, which kills with hunger, and communism, which solves economic problems but suppresses the freedoms that are man's dearest possession.",
+   "speaker": "Raúl Roa, foreign minister",
+   "before": "… Fidel Castro, the leader of the Cuban revolution and Prime Minister of our Government has said: \"We maintain our own position between the world's two rival ideologies or political and economic systems. We have called our position a humanistic position, because of its humane methods, because we seek to free men from fear, domination and dogmas. We are revolutionizing society without oppression or intimidation.",
+   "after": "What Cubans and Latin Americans want beyond all else is a revolution that will satisfy their material needs without sacrificing their freedoms. If we achieve this by democratic means the Cuban revolution will occupy a proud place in world history. We do not mean the same thing by freedom as do the reactionaries, who speak of elections but not of social justice. …"
+  },
+  "now": {
+   "year": 1961,
+   "session": 16,
+   "answer": "Yes, it is building socialism",
+   "quote": "The minute Caribbean island is at present the scene of an epic feat: the building of a socialist society within ninety miles of an empire which is stubbornly resolved to stem the inexorable flow of history.",
+   "scanned": "The minute Caribbean island is at present the scene of an epic feats the building of a socialist society within ninety miles of an empire which Is stubbornly resolved to stem the inexorable flow of history.",
+   "speaker": "Raúl Roa, foreign minister",
+   "before": "… Although it has no power to decide on the solution of conflicts which are beyond its scope, it feels itself fully competent to give its views and to take a stand on the dramatic problems which affect the dignity, survival and progress of peoples. It is not in vain that Cuba has ceased to be a mere onlooker and has assumed an active role."
+  },
+  "between": "Fidel Castro declared the revolution socialist in April 1961, around the Bay of Pigs invasion."
+ },
+ {
+  "id": "dominican-trujillo",
+  "actor": "dominican-republic",
+  "actorName": "Dominican Republic",
+  "code": "DOM",
+  "topic": "human-rights",
+  "question": "What did Trujillo do for his country?",
+  "then": {
+   "year": 1958,
+   "session": 13,
+   "answer": "He rebuilt it",
+   "quote": "The Dominican Republic, with a territory of 48,442 square kilometres and a population of 2,698,126 inhabitants, now offers, owing to the programme of political, social and economic rehabilitation introduced by Generalissimo Trujillo in 1930, the spectacle of a nation which is achieving its rightful aspirations within the American community of nations.",
+   "speaker": "Porfirio Herrera Báez, foreign minister",
+   "before": "The Dominican Republic shares to the full the anxieties which beset the American continent and which have placed the solution of the serious economic and social problems of the Americas in the forefront of public concern."
+  },
+  "now": {
+   "year": 1962,
+   "session": 17,
+   "answer": "He tortured it",
+   "quote": "At home, the Dominican Republic has begun to make amends for the cruelties, tortures, persecutions, assassinations, deprivations and abuses inflicted on the Dominican nation by the tyrant Trujillo, who was fortunately brought to justice on 30 May 1961",
+   "scanned": "At home, the Dominican Republic has begun to make amends for the cruelties, tortures, persecutions, assassinations, deprivations and abuses inflicted on the Dominican; nation by the tyrant Trujillo, who was fortunately brought to justice on 30 May 1961",
+   "speaker": "José Bonilla Atiles, foreign minister",
+   "after": ", by a group of national heroes whose two sole surviving members, Mr. Antonio Imbert Barrera and Mr. Luis Amiama, are serving on the Council of State."
+  },
+  "between": "Rafael Trujillo was shot dead on 30 May 1961 after 31 years in power."
+ },
+ {
+  "id": "haiti-duvalier",
+  "actor": "haiti",
+  "actorName": "Haiti",
+  "code": "HTI",
+  "topic": "human-rights",
+  "question": "What was the Duvalier revolution?",
+  "then": {
+   "year": 1973,
+   "session": 28,
+   "answer": "Constructive",
+   "quote": "The Duvalier revolution has, we think, now reached a decidedly constructive stage.",
+   "speaker": "Adrien Raymond, foreign minister",
+   "after": "It calls for patriotism, devotion and intelligence on the part of all the sons of the fatherland to sow the seeds of the new life of Haitian soil, a new life for all, without any sort of distinction."
+  },
+  "now": {
+   "year": 1991,
+   "session": 46,
+   "answer": "Corrupt and repressive",
+   "quote": "After having thrown out the repressive, corrupt regime of the Duvaliers on 7 February 1986, the people of Charlemagne Peralte had only one choice: to establish, once and for all, a democratic regime in Haiti.",
+   "speaker": "Jean-Bertrand Aristide, president",
+   "before": "… Happily, in 1986, to the surprise of the entire world, the Haitian people overthrew a dictatorial regime of 30 years' standing. This was the beginning of the end of a dictatorship which has left indelible scars. But the more we recall these scars, the louder we cry; liberty or death, liberty or death. The second milestone, or democratic commandment, is democracy or death.",
+   "after": "Hence, liberty or death is equivalent to democracy or death. We therefore struggled relentlessly for the attainment of our rights against minority groups that held a monopoly on power after 1986. …"
+  },
+  "between": "Jean-Claude Duvalier fled Haiti in February 1986."
+ },
+ {
+  "id": "afghanistan-soviets",
+  "actor": "afghanistan",
+  "actorName": "Afghanistan",
+  "code": "AFG",
+  "topic": "asia-security",
+  "question": "Why were Soviet troops in Afghanistan?",
+  "then": {
+   "year": 1980,
+   "session": 35,
+   "answer": "It asked for their help",
+   "quote": "the Revolutionary Council of the Democratic Republic of Afghanistan had to ask the Soviet Union to send a limited contingent of troops to render assistance to the Afghan army in repelling outside aggression.",
+   "speaker": "Shah Mohammad Dost, foreign minister",
+   "before": "Armed aggression from the outside and other forms of foreign interference reached such proportions that",
+   "after": "This contingent was dispatched to Afghanistan upon the request of the Revolutionary Council and on the basis of the existing and valid Afghan Soviet Treaty of Friendship, Good Neighbourliness and Cooperation of 5 December 1978, and in accordance with Article 51 of the Charter of the United Nations to help Afghan armed forces to defend the independence, sovereignty and territorial integrity of the Democratic …"
+  },
+  "now": {
+   "year": 1992,
+   "session": 47,
+   "answer": "They were occupiers",
+   "quote": "There are about 10 million mines implanted by the Soviet occupying forces all over Afghanistan.",
+   "before": "… \"The total destruction of most of the villages and towns has been estimated at 200.000 hectares of forest. 8.000 water arteries. 6 million cattle.114 medical centers. 2.700 kilometers of main roads and more than 2,000 school buildings. Almost all our power stations and communications systems have been either totally destroyed or very badly damaged. The real estimate of losses is to be reckoned.",
+   "after": "Perhaps the coming Afghan generations may not be able to walk without fear on their own soil. And this is the saddest part of it. \"The completion of the repatriation program is directly related to de-mining. According to United Nations reports, in recent months there have been many returnees who were killed or injured by the mines. …"
+  },
+  "between": "Soviet troops left in February 1989. The government they backed fell in April 1992."
+ },
+ {
+  "id": "cambodia-khmer-rouge",
+  "actor": "cambodia",
+  "actorName": "Cambodia",
+  "code": "KHM",
+  "topic": "human-rights",
+  "question": "How was life under the Khmer Rouge?",
+  "then": {
+   "year": 1977,
+   "session": 32,
+   "answer": "Very happy",
+   "quote": "Our people are very happy and are proud of this excellent state of affairs where they are truly the masters of their own destiny and of their own country.",
+   "speaker": "Ieng Sary, deputy prime minister",
+   "as": "Democratic Kampuchea",
+   "before": "Although our people do not yet live in affluence, their living conditions are assured for each and in all spheres. By comparison with the situation in 1975, as we emerged from the cruel war of devastation, the present situation does show considerable improvement.",
+   "after": "Our population now consists of 95 per cent workers and peasants and 5 per cent persons engaged in other tasks. Closely united under the just and far-sighted leadership of the Communist Party of Kampuchea, our people live and work in perfect harmony, in a healthy society where equality, justice and genuine democracy prevail. …"
+  },
+  "now": {
+   "year": 2017,
+   "session": 72,
+   "answer": "Genocide",
+   "quote": "Today, as a survivor of the genocidal Pol Pot regime",
+   "speaker": "Prak Sokhonn, foreign minister",
+   "before": "… Otherwise, all we hear is total and often complicit silence. My country suffered from the deliberate political instrumentalization of human rights and democracy for more than 12 years, during which time the international community denied the existence of the most terrible mass crimes.",
+   "after": ", I am pained and shocked to hear the Special Rapporteur on the situation of human rights in Cambodia refer to the crimes perpetrated by that regime as mere disturbances. We are subject to incessant criticism on matters that are reported in a partial and biased manner. Those reports always blame the Government and portray the opposition as martyrs of democracy and human rights. …"
+  },
+  "between": "About 1.7 million Cambodians died between 1975 and 1979."
+ },
+ {
+  "id": "nepal-maoists",
+  "actor": "nepal",
+  "actorName": "Nepal",
+  "code": "NPL",
+  "topic": "human-rights",
+  "question": "What are Nepal’s Maoists?",
+  "then": {
+   "year": 2004,
+   "session": 59,
+   "answer": "Brutal rebels",
+   "quote": "The Maoists have brutalized people and destroyed private homes and public infrastructure worth billions of rupees.",
+   "speaker": "Prakash Sharan Mahat, foreign minister",
+   "before": "… Our situation has become even more difficult due to the armed violence launched in 1996 by the socalled Maoists. That violent movement began just when democracy was taking root and economic growth was accelerating owing to policy reforms.",
+   "after": "They have been abducting children and recruiting them as child soldiers. They have continued to defy our call to respects schools as zones of peace. They are engaged in extortion and in the intimidation and killing of innocent civilians. This notwithstanding, His Majesty’s Government has been sincerely seeking a results-oriented dialogue to find a political settlement. …"
+  },
+  "now": {
+   "year": 2008,
+   "session": 63,
+   "answer": "The party in charge",
+   "quote": "As I stand here in front of the global leadership, I think of the long struggle that I and my party waged",
+   "speaker": "Pushpa Kamal Dahal (Prachanda), prime minister",
+   "before": "… I also thank the Secretary-General for his comprehensive report on the work of the United Nations (A/63/1) and his positive reference to the situation prevailing in Nepal. It is, indeed, a historic opportunity for me to address this Assembly as the first Prime Minister of Nepal, the newest republic of the world.",
+   "after": "with singlemindedness for the liberation of the common man from the clutches of the age-old suppression, deprivation, marginalization and outright negligence of the previously existing polity. …"
+  },
+  "between": "The civil war ended in 2006. The Maoists won the 2008 election and their leader, known as Prachanda, gave the second speech."
+ },
+ {
+  "id": "sri-lanka-fertiliser",
+  "actor": "sri-lanka",
+  "actorName": "Sri Lanka",
+  "code": "LKA",
+  "topic": "climate",
+  "question": "Can Sri Lanka farm without chemical fertiliser?",
+  "then": {
+   "year": 2021,
+   "session": 76,
+   "answer": "Yes, it has banned it",
+   "quote": "my Government completely banned the use of chemical fertilizers, pesticides and weedicides earlier this year.",
+   "speaker": "Gotabaya Rajapaksa, president",
+   "before": "… Such outcomes will be crucial to human health as well as the health of our planet. Sustainability is a cornerstone of Sri Lanka’s national policy framework. Because of sustainability’s importance for soil fertility, biodiversity, waterways and health,",
+   "after": "We are incentivizing the production and adoption of organic fertilizers, as well as investments in organic agriculture. I appreciate the encouragement that we have received from many global institutions and nations for our efforts to create a more sustainable agriculture in Sri Lanka. The conservation of our environment is one of our key national priorities. …"
+  },
+  "now": {
+   "year": 2023,
+   "session": 78,
+   "answer": "A gift of fertiliser saved the harvest",
+   "quote": "The restoration of Sri Lanka’s economy, coupled with a gift of fertilizer from the United States Government that led to a bumper harvest, assisted us in ensuring stability during that period.",
+   "speaker": "Ranil Wickremesinghe, president",
+   "before": "… Sri Lanka was experiencing its most challenging period in recent times, socially, economically and politically, which had a devastating impact on people’s lives. Even our democratic traditions were threatened by attempts to occupy our Parliament and bring it to a halt. Nevertheless, we succeeded in bringing about a democratic political transition, due to our deeply entrenched and resilient democratic traditions.",
+   "after": "The reforms I have since initiated in the economic, financial, institutional and reconciliation fronts have been directed, on the one hand, towards rebuilding trust and confidence between the people and the Government and. on the other, towards laying the foundation for economic stabilization and recovery. …"
+  },
+  "between": "The ban was dropped for most crops in November 2021 after harvests fell. The president resigned in July 2022."
+ },
+ {
+  "id": "bangladesh-democracy",
+  "actor": "bangladesh",
+  "actorName": "Bangladesh",
+  "code": "BGD",
+  "topic": "human-rights",
+  "question": "Is Bangladesh a democracy?",
+  "then": {
+   "year": 2023,
+   "session": 78,
+   "answer": "Yes, and it will stay one",
+   "quote": "I would like here and now to unequivocally reiterate that Bangladesh will continue to promote democracy, the rule of law and freedom of expression, in line with our Constitution.",
+   "speaker": "Sheikh Hasina, prime minister",
+   "before": "… My Government maintains a zero-tolerance policy against terrorism and violent extremism. Acts that undermine communal harmony and the peaceful coexistence of people of different faiths and beliefs are serious crimes. Bangladesh believes in communal harmony. As an elected member of the Human Rights Council, we are working with fellow member States to safeguard all human rights of people around the world.",
+   "after": "This year marks the seventy-fifth anniversary of the Nakba. the catastrophe inflicted upon the people of Palestine. It is deeply troubling that the legitimate rights of the Palestinian people have remained unmet. We will pursue our efforts to realize the rights of the people of Palestine. Bangladesh will stand by Palestine. It has been six years since the forcible displacement of the Rohingyas from Myanmar. …"
+  },
+  "now": {
+   "year": 2024,
+   "session": 79,
+   "answer": "It has just escaped an autocracy",
+   "quote": "Our people, particularly youth, gained us independence from an autocratic and undemocratic regime with their exceptional resolve and capability.",
+   "speaker": "Muhammad Yunus, head of the interim government",
+   "after": "That collective resolve should define Bangladesh of the future and place our nation as a responsive and responsible State in the comity of nations."
+  },
+  "between": "Sheikh Hasina gave the first speech. Student-led protests forced her out in August 2024."
+ },
+ {
+  "id": "pakistan-bangladesh",
+  "actor": "pakistan",
+  "actorName": "Pakistan",
+  "code": "PAK",
+  "topic": "asia-security",
+  "question": "Is Bangladesh a country?",
+  "then": {
+   "year": 1972,
+   "session": 27,
+   "answer": "No, it was torn from Pakistan",
+   "quote": "We cannot ignore the fact that the territory which now proclaims itself as \"Bangladesh\" was an integral part of Pakistan, and that it was sundered from Pakistan by the use of armed force.",
+   "speaker": "Raja Tridiv Roy",
+   "before": "The recognition of \"Bangladesh\" is different for Pakistan than for other States, It bears upon an important principle.",
+   "after": "The events of last year have already eroded the principle of the territorial integrity of States, enshrined in the Charter. There is no doubt a new reality in the subcontinent. …"
+  },
+  "now": {
+   "year": 1974,
+   "session": 29,
+   "answer": "Yes, and welcome to the UN",
+   "quote": "The presence of Bangladesh as a Member of the United Nations marks a new relationship between the peoples of Bangladesh and Pakistan.",
+   "speaker": "Aziz Ahmed, minister of state for foreign affairs",
+   "after": "The fraternal sentiments that animate them were vividly reflected in the warm welcome accorded to Sheikh Mujibur Rahman when he visited Lahore to attend the Islamic Summit Conference and in the tumultuous welcome Prime Minister Bhutto received when he arrived in Bangladesh. Undoubtedly some problems remain to be settled. Given goodwill and understanding, these too, we hope, will be solved. …"
+  },
+  "between": "Pakistan recognised Bangladesh in February 1974."
+ },
+ {
+  "id": "saudi-iran",
+  "actor": "saudi-arabia",
+  "actorName": "Saudi Arabia",
+  "code": "SAU",
+  "topic": "iran-gulf",
+  "question": "How should the world treat Iran?",
+  "then": {
+   "year": 2019,
+   "session": 74,
+   "answer": "With maximum pressure",
+   "quote": "The Iranian regime must be confronted by an international community with a unified and resolute stance that can apply maximum pressure until Iran abandons terrorism altogether.",
+   "speaker": "Ibrahim al-Assaf, foreign minister",
+   "before": "… Over the past century, we have seen how policies of appeasement can lead to death and destruction all over the world. In the case of Iran, appeasement policies have led to partial agreements with the regime, and in the past four years have merely invited it to continue or expand its aggressive terrorist activities.",
+   "after": "We must all confront the Iranian regime realistically and with an awareness of its well-known nature, rather than on the basis of illusions or assumptions that have repeatedly been proved wrong. The truth is that the bloodthirsty Iranian regime poses a threat not just to the peoples of the region but to the security of the whole world. …"
+  },
+  "now": {
+   "year": 2024,
+   "session": 79,
+   "answer": "Diplomatic relations are back",
+   "quote": "An agreement was reached with the Islamic Republic of Iran to resume diplomatic relations based on mutual respect for sovereignty and non-interference in internal affairs",
+   "speaker": "Prince Faisal bin Farhan, foreign minister",
+   "before": "The Kingdom has taken concrete steps toward de-escalation and regional development.",
+   "after": ", aligned with the UN Charter and the OIC Charter, contributing to regional security, stability, and prosperity."
+  },
+  "between": "Saudi Arabia and Iran restored relations in March 2023, in a deal brokered by China."
+ },
+ {
+  "id": "turkey-israel",
+  "actor": "turkey",
+  "actorName": "Turkey",
+  "code": "TUR",
+  "topic": "middle-east",
+  "question": "What is Israel to Turkey?",
+  "then": {
+   "year": 2011,
+   "session": 66,
+   "answer": "A friend that did wrong",
+   "quote": "However, Israel has seriously wronged a country and its people who have through history shown great friendship to it and its people.",
+   "speaker": "Recep Tayyip Erdoğan, prime minister",
+   "before": "… Our reaction to Israel was a manifestation of our conviction. Turkey has never pursued hostile and confrontational policies against any State. Our foreign policy is based on the principles of friendship and cooperation. Our policy towards Israel is no exception to these principles.",
+   "after": "What we demand of Israel is clear. Israel must apologize, pay compensation to the families of our martyrs and lift the blockade on Gaza. Until Israel meets these demands and takes steps in this direction, our position will not change. Let me also emphasize from this rostrum that we do not have a problem with the people of Israel. Our problem arises from the aggressive policies of the current Israeli Government. …"
+  },
+  "now": {
+   "year": 2024,
+   "session": 79,
+   "answer": "Its leader must be stopped like Hitler",
+   "quote": "70 years ago, just as Hitler was stopped by an alliance of humanity, Netanyahu and his murder network must be stopped, must be stopped by an alliance of humanity.",
+   "speaker": "Recep Tayyip Erdoğan, president",
+   "before": "… Israel's stalling and deception should not be given any more credit. In the absence of the implementation, in the absence of the implementation of UN Security Council Resolution Number 2735, coercive measures against Israel should be put on the agenda. Israel's behavior has once again demonstrated that it is imperative for the international community to develop a protection mechanism for Palestinian civilians.",
+   "after": "We believe that the General Assembly's authority to recommend the use of force, as in the 1950 resolution on Unity for Peace, should be considered in this process during this time. An immediate and a permanent ceasefire must be established, hostages and prisoners must be exchanged, and humanitarian aid must be delivered to Gaza unhindered and uninterrupted. …"
+  },
+  "between": "The war in Gaza began in October 2023."
+ },
+ {
+  "id": "israel-palestinian-state",
+  "actor": "israel",
+  "actorName": "Israel",
+  "code": "ISR",
+  "topic": "middle-east",
+  "question": "Should there be a new Palestinian state?",
+  "then": {
+   "year": 1981,
+   "session": 36,
+   "answer": "No, they already have a homeland",
+   "quote": "There is thus no need to speak further of Palestinian self-determination; their homeland is already in existence.",
+   "speaker": "Yitzhak Shamir, foreign minister",
+   "before": "… The Palestinian Arabs do have a State on a major part of the territory of Palestine. In Jordan, there exists a Palestinian Arab State in everything but name. It is a Palestinian Arab State by virtue of its geography, demography, history, culture, religion and language. It has even been declared as such by an impressive number of Palestinian Arab and Jordanian leaders,",
+   "after": "Moreover, in 1964, when the PLO approved the so-called Palestinian National Covenant with a view to \"liberating\" Palestine, at a time when Judea, Samaria and the Gaza district were still under Jordanian and Egyptian occupation, the real goal of the Arab States was to \"liberate\" Israel from Israelis, to deprive Israel of its existence. …"
+  },
+  "now": {
+   "year": 2008,
+   "session": 63,
+   "answer": "Yes, both sides agreed to it",
+   "quote": "Both parties agreed to building a Palestinian State side by side with Israel, living in peace, security and respect.",
+   "speaker": "Shimon Peres, president",
+   "before": "ventures can meet this call. Nature does not carry a national passport. With the Palestinians, we negotiate full peace.",
+   "after": "We tried to conclude those negotiations this year. Apparently, this will take a longer time. I believe it can be accomplished, in spite of this, within the next year. I know that our Prime Minister is more than ready to conclude an agreement. And knowing President Abbas as well, I am sure he will not miss this opportunity. We agreed to progress in spite of possible changes that may take place in the leadership. …"
+  },
+  "between": "Israel and the Palestinians signed the Oslo accords in 1993."
+ },
+ {
+  "id": "israel-two-states",
+  "actor": "israel",
+  "actorName": "Israel",
+  "code": "ISR",
+  "topic": "middle-east",
+  "question": "Is a deal with the Palestinians the way to peace?",
+  "then": {
+   "year": 2022,
+   "session": 77,
+   "answer": "Yes, based on two states",
+   "quote": "An agreement with the Palestinians, based on two States for two peoples, is the right thing for Israel’s security and economy and for the future of our children.",
+   "speaker": "Yair Lapid, prime minister",
+   "before": "… We have capabilities and are not afraid to use them. We will do whatever it takes. Iran will not get a nuclear weapon. We will not stand by while there are those who try to kill us. Not again. Never again. Israel’s economic and military strength enables us to protect ourselves, but it also enables us to strive for peace with the entire Arab world and with our closest neighbours, the Palestinians.",
+   "after": "Peace is not a compromise. It is the most courageous decision we can make. Peace is not weakness. It embodies within it the entire might of human spirit. War is surrender to all that is bad within us. Peace is the victory of all that is good. Despite all the obstacles, a large majority of Israelis still support the vision of the two-State solution. I am one of them. …"
+  },
+  "now": {
+   "year": 2023,
+   "session": 78,
+   "answer": "They must not hold up peace with others",
+   "quote": "I have long sought to make peace with the Palestinians, but I also believe that we must not give the Palestinians a veto over new peace treaties with Arab States.",
+   "speaker": "Benjamin Netanyahu, prime minister",
+   "before": "… Their pessimism was based on a quarter-century of good intentions and failed peacemaking. Why were those good intentions? Why did they always meet failure? Because they were based on one false idea — that unless we first concluded a peace agreement with the Palestinians, no other Arab State would normalize its relations with Israel.",
+   "after": "The Palestinians could greatly benefit from a broader peace. They should be part of the process, but they should not have a veto over the process. And I also believe that making peace with more Arab States would actually increase the prospects of making peace between Israel and the Palestinians. The Palestinians are only 2 per cent of the Arab world. …"
+  },
+  "between": "Benjamin Netanyahu followed Yair Lapid as prime minister in December 2022."
+ },
+ {
+  "id": "egypt-israel",
+  "actor": "egypt",
+  "actorName": "Egypt",
+  "code": "EGY",
+  "topic": "middle-east",
+  "question": "Is peace with Israel possible?",
+  "then": {
+   "year": 1977,
+   "session": 32,
+   "answer": "Its leaders are not sincere",
+   "quote": "Israel's leaders never cease to speak of peace, but they are not sincere in their intentions.",
+   "speaker": "Ismail Fahmy, foreign minister",
+   "after": "They claim they seek coexistence and that the transition from a state of war to normal relations can be completed overnight. Even in this empty propagandists exercise they offer no peace; in effect they propose the establishment of abnormal relations under conditions of occupation and expansion and the violation of rights. …"
+  },
+  "now": {
+   "year": 1979,
+   "session": 34,
+   "answer": "Yes, a treaty is signed",
+   "quote": "In this context, the Egyptian-Israeli peace Treaty is simply an important first step towards the achievement of a comprehensive peace in the area, in order to solve all aspects of the Arab-Israeli conflict in accordance with Security Council resolutions 242 (1967) and 338 (1973).",
+   "speaker": "Boutros Boutros-Ghali, minister of state for foreign affairs"
+  },
+  "between": "President Sadat flew to Jerusalem in November 1977. The treaty was signed in March 1979."
+ },
+ {
+  "id": "jordan-israel",
+  "actor": "jordan",
+  "actorName": "Jordan",
+  "code": "JOR",
+  "topic": "middle-east",
+  "question": "What is Israel to Jordan?",
+  "then": {
+   "year": 1965,
+   "session": 20,
+   "answer": "A country born in sin",
+   "quote": "Such being the circumstances, am I going off course if I say that Israel was born in sin, nurtured in enmity and hate and sustained by all the sinister forces which seem to place their own selfish interests and ends over and above the norms and dictates of peace, morality and justice?"
+  },
+  "now": {
+   "year": 1995,
+   "session": 50,
+   "answer": "A neighbour with a peace treaty",
+   "quote": "As is known, the peace process which started in Madrid four years ago has resulted, inter alia, in the conclusion of the Jordanian-Israeli Peace Treaty, which restored to Jordan all its territorial and water rights and laid the foundation for a balanced relationship based on mutual and equal interests between Israel and Jordan.",
+   "speaker": "Abdul Karim Kabariti, foreign minister",
+   "before": "… Proceeding from His Majesty King Hussein’s belief in the close relationship between peace, democracy and development, Jordan’s earnest participation in the peace process went hand in hand with the strengthening of democracy and the consolidation of political plurality in Jordan.",
+   "after": "This, of course, reflects positively on the peace, stability and welfare of the peoples of the region. Efforts are now under way to bring about a huge qualitative jump in regional economic development in the Middle East. …"
+  },
+  "between": "Jordan and Israel signed a peace treaty in October 1994."
+ },
+ {
+  "id": "morocco-sahara",
+  "actor": "morocco",
+  "actorName": "Morocco",
+  "code": "MAR",
+  "topic": "human-rights",
+  "question": "Should Western Sahara vote on its future?",
+  "then": {
+   "year": 1996,
+   "session": 51,
+   "answer": "Yes, by referendum",
+   "quote": "With regard to what is known as the question of Western Sahara, I would like to affirm, as I have done many times before, Morocco’s commitment and unswerving willingness to implement the United Nations Settlement Plan which guarantees the right of all people from the Sahara to express their will through a referendum.",
+   "speaker": "Abdellatif Filali, prime minister",
+   "before": "… In this framework, we welcome the United Nations System-wide Special Initiative on Africa. In our opinion, we should do our utmost to help this Initiative succeed by ensuring that both the United Nations and the international community provide the necessary financial and technical support.",
+   "after": "It has now become clear to everyone that since the end of last year, the United Nations Plan has reached a deadlock. We hope that this stalemate will end as soon as possible so that the Settlement Plan can be carried out on the basis of a referendum. …"
+  },
+  "now": {
+   "year": 2022,
+   "session": 77,
+   "answer": "Self-rule under Morocco is the only answer",
+   "quote": "The Kingdom of Morocco reiterates its commitment to finding a definitive political solution to the contrived regional conflict over the Moroccan Sahara, which should be based on the Moroccan autonomy initiative as the only solution to this conflict, while respecting the territorial integrity and the national sovereignty of the Kingdom.",
+   "speaker": "Aziz Akhannouch, prime minister",
+   "before": "… The Kingdom has also launched the first national plan of action for women, peace and security, as an integrated political framework for the implementation of Security Council resolution 1325 (2000), based on our belief in the importance of the full participation of women in preventing and settling conflicts.",
+   "after": "Since we introduced that serious and realistic initiative in 2007, it has been supported by the Security Council and more than 90 States. In the southern regions, the Kingdom is implementing a new development model launched by His Majesty in 2015. …"
+  },
+  "between": "The referendum never took place. Morocco proposed its autonomy plan in 2007."
+ },
+ {
+  "id": "tunisia-ben-ali",
+  "actor": "tunisia",
+  "actorName": "Tunisia",
+  "code": "TUN",
+  "topic": "human-rights",
+  "question": "What kind of leader was Ben Ali?",
+  "then": {
+   "year": 2009,
+   "session": 64,
+   "answer": "One with an open mind",
+   "quote": "Tunisia has spared neither effort nor energy over the past two decades to join the ranks of developed countries, based on an open-minded and forward-looking vision, the foundations of which were laid by President Zine El Abidine Ben Ali.",
+   "scanned": "Tunisia has spared neither effort nor energy over the past two decades to join the ranks of developed countries, based on an open-minded and forwardlooking vision, the foundations of which were laid by President Zine El Abidine Ben Ali.",
+   "speaker": "Abdelwahab Abdallah, foreign minister",
+   "before": "… Our country also hosted the African regional meeting of the Preparatory Committee for the Conference of the Parties to the United Nations Convention to Combat Desertification in order to develop a unified African position and garner support for African States that are negatively affected by desertification and land deterioration, as well as to promote scientific research in this field.",
+   "after": "This vision has encompassed all fields — political, economic, social and development — and been implemented via thorough reforms to strengthen democracy and the culture of human rights in word and deed, and through the expansion of public freedoms and the participation of all sectors of Tunisian society in charting the country’s political course within the frameworks of the rule of law and institutions. …"
+  },
+  "now": {
+   "year": 2011,
+   "session": 66,
+   "answer": "One of the region’s worst dictators",
+   "quote": "This spontaneous revolution — which had no real political or ideological leadership and did not involve any foreign intervention — has indeed succeeded in putting an end to one of the most dictatorial regimes in our region.",
+   "speaker": "Mohamed Mouldi Kefi, foreign minister",
+   "before": "… Allow me to pay tribute from this rostrum to the memory of the martyrs and youths of Tunisia’s valid and peaceful revolution, a revolution for freedom and dignity that brought the Arab Spring to the world. This historic event infused new hope into the conscience of humankind, which yearns for justice and democracy and places the highest value on freedom and human rights.",
+   "after": "The revolution exposed its practices and those of similar regimes, which in their hysterical lust for power blocked all political views, stifled freedom of expression and deprived young people of their hope for a better future, self-fulfilment and effective participation in political, economic and social life. What happened in Tunisia is but the natural outgrowth of decades of tension and frustration. …"
+  },
+  "between": "Protests drove Ben Ali from power in January 2011 and set off the Arab Spring."
+ },
+ {
+  "id": "australia-papua",
+  "actor": "australia",
+  "actorName": "Australia",
+  "code": "AUS",
+  "topic": "human-rights",
+  "question": "Can Papua New Guinea stand on its own?",
+  "then": {
+   "year": 1963,
+   "session": 18,
+   "answer": "Not yet, in any field",
+   "quote": "However, in none of the fields of its development — political, social or economic— are the people of Papua and New Guinea yet able to proceed independently of Australian help.",
+   "speaker": "Garfield Barwick, external affairs minister",
+   "after": "The biggest single item in the territories' revenue remains the annual grant of aid from Australia which this year has been fixed at 25,000,000 Australian pounds which is the equivalent of 55,750,000 United States dollars and which represents an increase of about 25 per cent over last year's figure."
+  },
+  "now": {
+   "year": 1974,
+   "session": 29,
+   "answer": "It already does",
+   "quote": "Meanwhile, the Australian Government deals with the Government of Papua New Guinea in all significant respects as that of a nation already independent.",
+   "speaker": "Gough Whitlam, prime minister",
+   "before": "… Papua New Guinea became self-governing on 1 December 1973. It will become fully independent as soon as the House of Assembly of Papua New Guinea decides. We expect that decision soon: Let me emphasize that the decision we await is that of the House of Assembly. The Australian Government made its own decision long ago: we utterly reject a colonial role for Australia."
+  },
+  "between": "Papua New Guinea became independent in September 1975."
+ },
+ {
+  "id": "vietnam-america",
+  "actor": "vietnam",
+  "actorName": "Vietnam",
+  "code": "VNM",
+  "topic": "asia-security",
+  "question": "What is America to Vietnam?",
+  "then": {
+   "year": 1984,
+   "session": 39,
+   "answer": "An aggressor the world must stop",
+   "quote": "The peoples of the world united with the Vietnamese people to defeat the United States in its war of aggression against Viet Nam; they must now unite with the peoples of Central America, the Middle East and other parts of the world to stop the United States policy of intervention and aggression.",
+   "scanned": "The peoples of the world united with the Vietnamese people to defeat the United States in its war of aggression against VietNam; they must now unite with the peoples of Central America, the Middle East and other parts of the world to stop the United States policy of intervention and aggression.",
+   "speaker": "Nguyen Co Thach, foreign minister",
+   "before": "… Just as the Latin American peoples frustrated the Monroe Doctrine by their united struggle, today the peoples of the world will certainly defeat neo-Monroeism."
+  },
+  "now": {
+   "year": 1995,
+   "session": 50,
+   "answer": "A country it has full relations with",
+   "quote": "Viet Nam’s accession to full membership of ASEAN, the signing of an agreement of cooperation with the European Union, and the normalization and establishment of full diplomatic relations with the United States all took place in July this year.",
+   "speaker": "Nguyen Manh Cam, foreign minister",
+   "before": "… To implement this policy, Viet Nam has established diplomatic relations with nearly 160 countries, including all the world’s major Powers and leading economic and political centres.",
+   "after": "That was no coincidence, but was the outcome of a whole process of implementing a foreign policy inspired by a new spirit, by which Viet Nam is willing to be the friend of all nations in the international community, and to strive for peace, national independence and development. This provides eloquent testimony to the correctness of our foreign policy and to its consonance with the trends of our times. …"
+  },
+  "between": "The United States lifted its trade embargo on Vietnam in 1994."
+ },
+ {
+  "id": "somalia-ethiopia",
+  "actor": "somalia",
+  "actorName": "Somalia",
+  "code": "SOM",
+  "topic": "human-rights",
+  "question": "What is Ethiopia to Somalia?",
+  "then": {
+   "year": 1978,
+   "session": 33,
+   "answer": "An empire ruling Somali land",
+   "quote": "There is no denying the fact that Ethiopia is an empire and that the people of Western Somalia are people under a colonial and alien regime, struggling for self-determination and decolonization.",
+   "before": "The United Nations has time and again condemned colonialism as aggression and as a breach of international peace and security.",
+   "after": "The people of Western Somalia are in fact victims of Ethiopian aggression and they are entitled to international support for the attainment of their legitimate aspirations."
+  },
+  "now": {
+   "year": 2007,
+   "session": 62,
+   "answer": "A helping hand",
+   "quote": "In that regard, we pay special tribute to the helping hand of the Ethiopian forces and the Uganda-led African Union Mission in Somalia, which effectively dealt with the terrorists, who are gradually fading away.",
+   "speaker": "Hussein Elabe Fahiye, foreign minister",
+   "before": "… Despite disruptive intimidations by terrorist elements that tried to hijack the proceedings, the conference came to a successful conclusion. Representatives of all walks of life in the Somali community attended the conference and dealt with issues of concern in every aspect.",
+   "after": "Here, I wish to underscore that peace, security and the well-being and prosperity of individuals and nations alike are at stake in the fight against terrorism. …"
+  },
+  "between": "Ethiopian troops entered Somalia in December 2006 to back its government against Islamist forces."
+ },
+ {
+  "id": "macedonia-name",
+  "actor": "north-macedonia",
+  "actorName": "North Macedonia",
+  "code": "MKD",
+  "topic": "europe-security",
+  "question": "Should Macedonia change its name?",
+  "then": {
+   "year": 2018,
+   "session": 73,
+   "answer": "No, the deal is bitter fruit",
+   "quote": "The Prespa agreement is the bitter fruit of a tree that was poisoned long ago.",
+   "speaker": "Gjorge Ivanov, president",
+   "as": "Macedonia",
+   "before": "… Now, through the Prespa agreement, the Greek State is trying to do the exact same things to Macedonians in the Republic of Macedonia. Its aim is to limit the use of the name “Macedonians” to the smallest possible space, that is, the space between our ears, while requiring us to keep our mouths shut. It is a flagrant violation of the right to self-determination.",
+   "after": "It is a reflection of a hurtful compromise flowing from the 1995 Interim Accord. At a time when we were internationally isolated, the Interim Accord, achieved under the auspices of the United Nations, was supposed to guarantee that Greece would not block our integration into international organizations. However, it was seriously flawed. No one can transfer more rights to another than they actually possess. …"
+  },
+  "now": {
+   "year": 2019,
+   "session": 74,
+   "answer": "Yes, meet North Macedonia",
+   "quote": "Yet today I address the General Assembly for the first time as the representative of the Republic of North Macedonia.",
+   "speaker": "Zoran Zaev, prime minister",
+   "before": "My country has been a Member of the United Nations since 1993.",
+   "after": "The Prespa agreement entered into force this year, thereby settling a 27-year difference with Greece. That bilateral difference had serious negative implications, in both regional and multilateral settings, becoming regretfully infamous as a difficult and irresolvable problem. However, today we can see nothing but benefits from settling the difference. …"
+  },
+  "between": "The new name took effect in February 2019 and ended a long dispute with Greece. The two speeches were by the president, who opposed the deal, and the government, which signed it."
+ },
+ {
+  "id": "ukraine-nuclear",
+  "actor": "ukraine",
+  "actorName": "Ukraine",
+  "code": "UKR",
+  "topic": "russia-ukraine",
+  "question": "Was giving up nuclear weapons safe for Ukraine?",
+  "then": {
+   "year": 1994,
+   "session": 49,
+   "answer": "Yes, and it was the first to do so",
+   "quote": "It should be emphasized that Ukraine is the first State in the world that has voluntarily and unilaterally assumed the obligation of eliminating nuclear weapons located in its territory - the third nuclear potential in the world - and that intends to achieve the status of a non-nuclear Power.",
+   "speaker": "Hennadiy Udovenko, foreign minister",
+   "before": "… Ukraine stands for the equality of all States parties to international treaties and supports the universality and non-discriminatory nature of these treaties. It is precisely from such a position that Ukraine approaches nuclear disarmament, which, at the present stage, is its most complicated problem.",
+   "after": "The decision on non-nuclear status was approved by the Parliament of Ukraine for the benefit both of the highest interests of our State and of mankind as a whole. This decision was based on the profound belief of our people in the morality of the non-nuclear option and was not the result of any external pressure. …"
+  },
+  "now": {
+   "year": 2021,
+   "session": 76,
+   "answer": "The promises were worth little",
+   "quote": "Not to mention that any guarantees that there will be no new viruses in the world are about as good as the security guarantees in the Budapest Memorandum.",
+   "speaker": "Volodymyr Zelensky, president",
+   "before": "… Who could have imagined that medicine itself would one day become an instrument of discrimination? In the context of the continuing discussions of the global food crisis, is that how we will one day distribute bread and water? Are we waking up? I want to believe that. COVID-19 has not been completely defeated. And the global vaccination plan is not making progress.",
+   "after": "It is time to wake up. In all honesty, Ukraine has never slept. It is hard to sleep to the sounds of explosions and gunfire that we are hearing in our occupied Donbas region for the eighth year in a row. In 2019, speaking from this rostrum, I said that more than 13,000 people had been killed and 30,000 wounded in the war in Ukraine (see A/74/PV.5). …"
+  },
+  "between": "Ukraine gave up the weapons for security promises signed in Budapest in December 1994. Russia, which signed them, annexed Crimea in 2014."
+ },
+ {
+  "id": "india-china",
+  "actor": "india",
+  "actorName": "India",
+  "code": "IND",
+  "topic": "asia-security",
+  "question": "What is communist China to India?",
+  "then": {
+   "year": 1953,
+   "session": 8,
+   "answer": "A government that belongs in the UN",
+   "quote": "The Government of China, which has applied for representation in the United Nations for the past four years, which is the only government that can carry out the obligations in respect of the Charter, and which is the only government entitled to be here, ought to be here.",
+   "speaker": "V. K. Krishna Menon",
+   "before": "Therefore, I wish to restate our attitude, which is the same as it was last year.",
+   "after": "When I was dealing with questions concerning Asia, I should have stated that denying this representation to the proper Chinese Government really means disenfranchising 500 million people."
+  },
+  "now": {
+   "year": 1963,
+   "session": 18,
+   "answer": "A country that makes war its policy",
+   "quote": "It is unfortunate that at a time when the international community has embarked on a determined policy of reducing the risks of war and of building up confidence among nations, the People's Republic of China still maintains war as an instrument of national policy and has launched a bitter campaign against the efforts being made for relaxation of tensions."
+  },
+  "between": "China and India fought a border war in October and November 1962."
+ }
+]
