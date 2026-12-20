@@ -2,16 +2,20 @@ import { ClaimBlock } from "@/components/claim";
 import { Explorer } from "@/components/explorer";
 import { count, formatTime } from "@/lib/format";
 import { getOverview, WINDOW_DAYS } from "@/lib/store";
+import { groupStories } from "@/lib/stories";
+import { voteLine } from "@/lib/votes";
 
 export const revalidate = 3600;
 
 export default async function Home() {
   const { claims, conflicts, lastRun, sample } = await getOverview();
+  const stories = groupStories(conflicts);
+  const votes = Object.fromEntries(stories.map((s) => [s.id, voteLine(s.lead) ?? ""]));
   const actors = new Set(claims.map((c) => c.actor)).size;
 
   return (
     <>
-      <Explorer claims={claims} conflicts={conflicts}>
+      <Explorer claims={claims} stories={stories} votes={votes}>
         <div className="intro">
           <h1>Where governments contradict each other, and themselves</h1>
           <p>
@@ -21,6 +25,14 @@ export default async function Home() {
           </p>
         </div>
       </Explorer>
+      <section className="ask" aria-labelledby="ask-title">
+        <h2 id="ask-title">Heard an official say something that sounds off?</h2>
+        <form action="/check">
+          <label htmlFor="ask" className="sr-only">Statement</label>
+          <input id="ask" name="statement" required minLength={15} maxLength={400} placeholder="Iran will keep the Strait of Hormuz closed." autoComplete="off" />
+          <button type="submit" className="button">Check it</button>
+        </form>
+      </section>
       {claims.length > 0 && (
         <section className="latest" aria-labelledby="latest-title">
           <h2 id="latest-title">Latest claims</h2>

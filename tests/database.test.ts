@@ -67,6 +67,32 @@ it("take_check_slot stops at the visitor limit and at the site limit", async () 
   expect((await db.query<{ n: number }>("select count(*)::int as n from check_usage")).rows[0]!.n).toBe(3);
 });
 
+it("take_slot keeps each feature's allowance apart and writes nothing once it is gone", async () => {
+  const take = async (kind: string, who: string) => (await db.query<{ ok: boolean }>("select take_slot($1, $2, 2, 3) as ok", [kind, who])).rows[0]!.ok;
+  expect([await take("compare", "v"), await take("compare", "v"), await take("compare", "v")]).toEqual([true, true, false]);
+  expect([await take("compare", "w"), await take("compare", "w")]).toEqual([true, false]); // the day's total is used up
+  expect(await take("check", "v")).toBe(true);
+  for (let i = 0; i < 30; i++) expect(await take("compare", `flood-${i}`)).toBe(false);
+  expect((await db.query<{ n: number }>("select count(*)::int as n from check_usage where bucket like 'compare:%'")).rows[0]!.n).toBe(3);
+});
+
+it("compares with claims up to a year old, and no older", async () => {
+  const today = await add("a1", "t7", 1, 0);
+  const spring = await add("a2", "t7", 1, 0, "spring", "now() - interval '300 days'");
+  await add("a3", "t7", 1, 0, "older", "now() - interval '500 days'");
+  expect(await pairs([today])).toEqual([[today, spring]]);
+  expect(await pairs([spring])).toContainEqual([today, spring]); // an archive claim read today finds today's news
+});
+
+it("reports belong to a conflict and take only a known reason", async () => {
+  const [a, b] = [await add("r1", "t8", 1, 0), await add("r2", "t8", 1, 0)];
+  const c = (await db.query<{ id: number }>("insert into comparisons (claim_a, claim_b, similarity, verdict, confidence, explanation) values ($1, $2, 0.9, 'dispute', 0.9, '') returning id", [a, b])).rows[0]!.id;
+  await db.query("insert into reports (comparison, reason) values ($1, 'misread')", [c]);
+  await expect(db.query("insert into reports (comparison, reason) values ($1, 'anything else')", [c])).rejects.toThrow(/check constraint/);
+  await db.query("delete from comparisons where id = $1", [c]);
+  expect((await db.query("select 1 from reports")).rows).toEqual([]);
+});
+
 it("prune_old_rows keeps old claims that are part of a conflict", async () => {
   const old = "now() - interval '2 years'";
   const [a, b, c] = [await add("x", "t4", 1, 0, "o1", old), await add("y", "t4", 1, 0, "o2", old), await add("z", "t4", 1, 0, "o3", old)];
@@ -89,6 +115,7 @@ describe("public key", () => {
     "select embedding from claims", "select error from runs", "select * from check_usage", "select * from seen_articles",
     "delete from claims", "insert into runs default values", "select take_check_slot('a', 1, 1)", "select prune_old_rows()",
     "select * from candidate_pairs('{1}', 0, 1, 1)",
+    "select * from reports", "insert into reports (comparison, reason) values (1, 'misread')", "select * from archive_progress", "select take_slot('check', 'a', 1, 1)",
   ])("cannot run: %s", async (sql) => { await expect(as("anon", sql)).rejects.toThrow(/permission denied/); });
   it("lets the server role write", async () => {
     await expect(as("service_role", "insert into runs default values")).resolves.toBeDefined();

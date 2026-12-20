@@ -12,6 +12,8 @@ export const TYPE_LABEL: Record<ConflictType, string> = { reversal: "Reversals",
 const THE = /^(United|European|International|World|African|Arab) /;
 const name = (s: string, start = false) => (THE.test(s) ? `${start ? "The" : "the"} ${s}` : s);
 
+export const withThe = (s: string) => name(s);
+
 export function conflictTitle(c: Conflict) {
   const a = name(c.a.actorName, true);
   if (c.type === "reversal") return `${a} contradicts itself`;

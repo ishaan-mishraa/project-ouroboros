@@ -1,16 +1,15 @@
 import "server-only";
 import { chunk, inParallel } from "./batch";
+import { chooseArticles } from "./choose";
 import { confirmConflicts, isConflict } from "./confirm";
-import { fetchFeeds, interleave } from "./feeds";
 import { embed, extractClaims, judgePairs, type ExtractedClaim } from "./gemini";
 import { CLAIM_COLUMNS, toClaim, writer, type ClaimRow } from "./store";
 import { conflictType } from "./types";
 
-// One run a day on free plans. With these caps a usual run makes about 4 extraction calls,
-// 1 embedding call, 4 judging calls and up to 4 second readings.
-const MAX_ARTICLES = 80;
+// One run a day on free plans: about 5 calls to pick headlines, 6 to extract claims,
+// 2 to embed them and 15 to 20 to judge them.
 const EXTRACT_BATCH = 20;
-const MAX_PAIRS = 100; // a usual day needs 30 to 50
+const MAX_PAIRS = 140;
 const JUDGE_BATCH = 10;
 const PER_CLAIM = 4;
 const MIN_SIMILARITY = 0.76; // below this, claims share a topic but not a subject
@@ -29,19 +28,8 @@ export async function collect() {
   const notes: string[] = [];
 
   try {
-    const { groups, failed } = await fetchFeeds();
-    if (failed.length) notes.push(`Feeds unavailable: ${failed.join(", ")}`);
-
-    // Recent articles we have not read before.
     const cutoff = new Date(Date.now() - 3 * 86_400_000).toISOString();
-    const now = new Date(Date.now() + 3_600_000).toISOString();
-    const recent = groups.map((g) => g.filter((a) => a.publishedAt > cutoff && a.publishedAt < now));
-    const known = new Set<string>();
-    for (const urls of chunk(recent.flat().map((a) => a.url), 60)) {
-      const rows = must(await db.from("seen_articles").select("url").in("url", urls)) as { url: string }[];
-      rows.forEach((r) => known.add(r.url));
-    }
-    const articles = interleave(recent.map((g) => g.filter((a) => !known.has(a.url))), MAX_ARTICLES);
+    const { articles, skipped, finish } = await chooseArticles(db, notes);
     stats.articles = articles.length;
 
     // A failed batch costs its own articles, not the whole run.
@@ -61,7 +49,10 @@ export async function collect() {
 
     // Marked only once their claims are safely stored, so a failed run can be repeated.
     const markRead = async () => {
-      if (read.length) must(await db.from("seen_articles").upsert(read.map((url) => ({ url })), { onConflict: "url", ignoreDuplicates: true }).select("url"));
+      for (const urls of chunk([...new Set([...read, ...skipped])], 200)) {
+        must(await db.from("seen_articles").upsert(urls.map((url) => ({ url })), { onConflict: "url", ignoreDuplicates: true }).select("url"));
+      }
+      if (read.length === articles.length) await finish();
     };
     if (!extracted.length) await markRead();
 

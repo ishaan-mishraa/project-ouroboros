@@ -19,6 +19,9 @@ export const FEEDS: { source: string; url: string }[] = [
   { source: "The Jerusalem Post", url: "https://www.jpost.com/rss/rssfeedsfrontpage.aspx" },
   { source: "Yonhap", url: "https://en.yna.co.kr/RSS/news.xml" },
   { source: "Dawn", url: "https://www.dawn.com/feeds/world" },
+  { source: "White House", url: "https://www.whitehouse.gov/news/feed/" },
+  { source: "Kremlin", url: "http://en.kremlin.ru/events/president/news/feed" },
+  { source: "EU Council", url: "https://www.consilium.europa.eu/en/rss/pressreleases.ashx" },
   { source: "UK Foreign Office", url: "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom" },
 ];
 
@@ -28,6 +31,8 @@ const asArray = <T,>(v: T | T[] | undefined): T[] => (v === undefined ? [] : Arr
 
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
+export const plainText = (v: unknown) => text(v);
+
 function text(v: unknown): string {
   const raw = typeof v === "object" && v !== null ? (v as Record<string, unknown>)["#text"] : v;
   return String(raw ?? "")
@@ -36,6 +41,7 @@ function text(v: unknown): string {
     .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
     .replace(/[\u200b-\u200d\u2060\ufeff]/g, "")
     .replace(/\s+/g, " ")
+    .replace(/ ([.,;:!?])/g, "$1")
     .trim();
 }
 
@@ -61,15 +67,21 @@ export function cleanUrl(raw: string): string | null {
   }
 }
 
+/** Some official feeds leave the summary empty and put the statement in the content. */
+function summaryOf(it: Record<string, unknown>) {
+  const short = text(it.description ?? it.summary);
+  return short.length >= 40 ? short.slice(0, 600) : `${short} ${text(it.content)}`.trim().slice(0, 1200);
+}
+
 export function parseFeed(xml: string, source: string): Article[] {
   const doc = parser.parse(xml);
   const items = asArray<Record<string, unknown>>(doc?.rss?.channel?.item ?? doc?.["rdf:RDF"]?.item ?? doc?.feed?.entry);
   return items.flatMap((it) => {
     const url = cleanUrl(link(it.link));
     const title = text(it.title);
-    const date = new Date(text(it.pubDate ?? it["dc:date"] ?? it.published ?? it.updated));
+    const date = new Date(text(it.pubDate ?? it["dc:date"] ?? it.published ?? it.updated ?? it["a10:updated"]));
     if (!url || !title || Number.isNaN(date.getTime())) return [];
-    return [{ title, summary: text(it.description ?? it.summary).slice(0, 600), url, source, publishedAt: date.toISOString() }];
+    return [{ title, summary: summaryOf(it), url, source, publishedAt: date.toISOString() }];
   });
 }
 
@@ -89,18 +101,22 @@ export function interleave(groups: Article[][], limit: number): Article[] {
   return out;
 }
 
+export async function get(url: string): Promise<Response> {
+  const res = await fetch(url, {
+    headers: { "User-Agent": "Ouroboros/2.0 (+https://github.com/ishaan-mishraa/project-ouroboros)" },
+    signal: AbortSignal.timeout(20_000),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`${new URL(url).hostname} answered ${res.status}`);
+  return res;
+}
+
 export async function fetchFeeds(): Promise<{ groups: Article[][]; failed: string[] }> {
   const failed: string[] = [];
   const groups = await Promise.all(
     FEEDS.map(async ({ source, url }) => {
       try {
-        const res = await fetch(url, {
-          headers: { "User-Agent": "Ouroboros/2.0 (+https://github.com/ishaan-mishraa/project-ouroboros)" },
-          signal: AbortSignal.timeout(15_000),
-          cache: "no-store",
-        });
-        if (!res.ok) throw new Error(String(res.status));
-        return parseFeed(await res.text(), source);
+        return parseFeed(await (await get(url)).text(), source);
       } catch {
         failed.push(source);
         return [];
