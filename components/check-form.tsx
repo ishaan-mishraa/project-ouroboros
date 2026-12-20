@@ -1,11 +1,13 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import type { CheckResult } from "@/lib/check";
 import { count } from "@/lib/format";
 import { ClaimBlock } from "./claim";
 
 export function CheckForm({ actors, enabled }: { actors: string[]; enabled: boolean }) {
+  const asked = useSearchParams().get("statement")?.slice(0, 400) ?? "";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CheckResult | null>(null);
@@ -32,11 +34,12 @@ export function CheckForm({ actors, enabled }: { actors: string[]; enabled: bool
     <>
       <form className="check" onSubmit={submit}>
         <label htmlFor="statement">Statement</label>
-        <textarea id="statement" name="statement" rows={4} required minLength={15} maxLength={400} placeholder="Iran will keep the Strait of Hormuz closed." />
+        <textarea id="statement" name="statement" rows={4} required minLength={15} maxLength={400} defaultValue={asked} placeholder="Iran will keep the Strait of Hormuz closed." />
         <label htmlFor="actor">Who said it <span>(optional)</span></label>
         <input id="actor" name="actor" list="actors" maxLength={80} autoComplete="off" />
         <datalist id="actors">{actors.map((a) => <option key={a} value={a} />)}</datalist>
         <button type="submit" disabled={busy || !enabled}>{busy ? "Checking…" : "Check statement"}</button>
+        <p className="note">Your text is read by Google’s Gemini and is not saved here.</p>
         {!enabled && <p className="note">Checking is off on this copy because no database is connected.</p>}
       </form>
       <div aria-live="polite">

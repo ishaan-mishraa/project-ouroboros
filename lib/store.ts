@@ -88,5 +88,23 @@ export async function getActor(slug: string): Promise<{ name: string; claims: Cl
   return { name: claims[0].actorName, claims, conflicts: (found.data as unknown as ConflictRow[]).map(toConflict) };
 }
 
+/** One published conflict with every other conflict between the same actors, or null when it is not published. */
+export async function getConflict(id: number): Promise<{ conflict: Conflict; related: Conflict[] } | null> {
+  const db = reader();
+  let all: Conflict[];
+  if (!db) all = sampleOverview().conflicts;
+  else {
+    const one = await db.from("comparisons").select(CONFLICT_COLUMNS).eq("id", id).neq("verdict", "none").maybeSingle();
+    if (one.error) throw new Error(`Could not read the record: ${one.error.message}`);
+    if (!one.data) return null;
+    const found = toConflict(one.data as unknown as ConflictRow);
+    all = [found, ...((await getActor(found.a.actor))?.conflicts ?? []).filter((c) => c.id !== id)];
+  }
+  const conflict = all.find((c) => c.id === id);
+  if (!conflict) return null;
+  const pair = (c: Conflict) => [c.a.actor, c.b.actor].sort().join("|");
+  return { conflict, related: all.filter((c) => c.id !== id && pair(c) === pair(conflict)) };
+}
+
 /** True when the database and both server keys are present, so statements can be checked. */
 export const canCheck = () => Boolean(URL && process.env.SUPABASE_SECRET_KEY && process.env.GEMINI_API_KEY);

@@ -29,7 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Ouroboros
           </Link>
           <nav aria-label="Main">
-            <Link href="/check">Check a statement</Link>
+            <Link href="/check">Check<span> a statement</span></Link>
+            <Link href="/compare">Compare<span> documents</span></Link>
             <Link href="/how-it-works">How it works</Link>
           </nav>
         </header>

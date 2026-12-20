@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { CheckForm } from "@/components/check-form";
 import { canCheck, getOverview } from "@/lib/store";
 
@@ -11,8 +12,10 @@ export default async function CheckPage() {
   return (
     <div className="page">
       <h1>Check a statement</h1>
-      <p className="lede">Paste something an official said. You will see whether it clashes with anything on record. Your text is not saved.</p>
-      <CheckForm actors={actors} enabled={canCheck()} />
+      <p className="lede">Paste something an official said. You will see whether it clashes with anything on record.</p>
+      <Suspense>
+        <CheckForm actors={actors} enabled={canCheck()} />
+      </Suspense>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { expect, it, vi } from "vitest";
-import { confirmConflicts } from "@/lib/confirm";
-import type { Judgement, Side } from "@/lib/gemini";
+import { confirmConflicts, type Judgement } from "@/lib/confirm";
+import { score } from "@/lib/score";
+import type { Side } from "@/lib/gemini";
 
 const pair = (claim: string) => ({ a: { claim } as Side, b: { claim } as Side });
 const say = (conflict: boolean, confidence = 0.9): Judgement => ({ conflict, confidence, explanation: "" });
@@ -19,4 +20,10 @@ it("skips the second reading when nothing conflicts", async () => {
   const judge = vi.fn().mockResolvedValueOnce([say(false)]);
   await confirmConflicts([pair("p")], judge);
   expect(judge).toHaveBeenCalledTimes(1);
+});
+
+it("scores the model against a person's labels", () => {
+  const pair = (id: string, model: boolean) => ({ id, model }) as unknown as Parameters<typeof score>[0][number];
+  const pairs = [pair("1", true), pair("2", true), pair("3", false), pair("4", false), pair("5", true)];
+  expect(score(pairs, { 1: true, 2: false, 3: true, 4: false })).toEqual({ labelled: 4, hit: 1, falseAlarm: 1, missed: 1, quiet: 1 });
 });

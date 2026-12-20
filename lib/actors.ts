@@ -25,7 +25,12 @@ const ALIASES: Record<string, string[]> = {
   "United Nations": ["un", "u n", "un security council", "un general assembly"],
   NATO: ["north atlantic treaty organization", "north atlantic treaty organisation"],
   "International Criminal Court": ["icc"],
-  "DR Congo": ["drc", "democratic republic of the congo", "democratic republic of congo"],
+  "Republic of the Congo": ["congo brazzaville"],
+  "Ivory Coast": ["cote d ivoire"],
+  Myanmar: ["burma", "myanmar burma"],
+  Czechia: ["czech republic"],
+  Eswatini: ["swaziland"],
+  "DR Congo": ["congo kinshasa", "drc", "democratic republic of the congo", "democratic republic of congo"],
 };
 
 const key = (s: string) =>

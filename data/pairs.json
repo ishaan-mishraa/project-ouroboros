@@ -1,0 +1,1882 @@
+[
+ {
+  "id": "172-173",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": "Narendra Modi",
+   "kind": "statement",
+   "claim": "India signed a free trade agreement with the European Union.",
+   "source": "The Hindu",
+   "date": "2026-12-17"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": null,
+   "kind": "action",
+   "claim": "The European Union signed a free trade agreement with India in Brussels.",
+   "source": "CGTN",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "181-260",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "India condemned an accidental Israeli strike on a UN post in Syria that killed three Nepalese personnel.",
+   "source": "The Hindu",
+   "date": "2026-12-17"
+  },
+  "b": {
+   "actor": "Nepal",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Nepal demanded an independent UN-led investigation into the Israeli strike that killed four Nepalese peacekeepers in Syria.",
+   "source": "France 24",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "67-107",
+  "model": false,
+  "a": {
+   "actor": "North Korea",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "North Korea has designated Japan as an important target for its nuclear buildup plans.",
+   "source": "The Japan Times",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "North Korea",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "North Korea plans to overhaul its nuclear defense strategy and accelerate its weapons program.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "41-42",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Russia exchanged 500 prisoners of war with Ukraine in a major prisoner swap.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Around 1,702 prisoners would be swapped by each side this week.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "47-128",
+  "model": true,
+  "a": {
+   "actor": "United Kingdom",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "There is only one aggressor in the situation in Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "statement",
+   "claim": "Russian President Vladimir Putin denied he had ever invaded Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "75-223",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Russian forces launched a strike on railway infrastructure in Dnipro and 131 drones across Ukraine.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Romania",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The Romanian Foreign Ministry stated that Russian drone strikes on ships off Romania's Black Sea coast are an irresponsible escalation.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "115-183",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine are already preparing for the next prisoner exchange.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "European leaders agreed to open Ukraine's and Moldova's final accession clusters by the end of the year.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "82-245",
+  "model": false,
+  "a": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Ukraine's General Staff claims Russia has lost 1,688,177 troops in Ukraine since February 24, 2022.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Russian airstrikes killed 3 and injured 20 in Zaporizhzhia.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-20"
+  }
+ },
+ {
+  "id": "181-261",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "India condemned an accidental Israeli strike on a UN post in Syria that killed three Nepalese personnel.",
+   "source": "The Hindu",
+   "date": "2026-12-17"
+  },
+  "b": {
+   "actor": "Syria",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Syria demanded an independent UN-led investigation into the Israeli strike that killed four Nepalese peacekeepers in Syria.",
+   "source": "France 24",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "33-47",
+  "model": true,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Ukraine shares blame for the continuation of the war with Russia.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United Kingdom",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "There is only one aggressor in the situation in Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "113-183",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "action",
+   "claim": "Russia agreed to release 1,702 prisoners in a swap with Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "European leaders agreed to open Ukraine's and Moldova's final accession clusters by the end of the year.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "160-253",
+  "model": false,
+  "a": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Ukraine returned 500 Ukrainian POWs from Russian captivity in a multiple-stage swap.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": "Dmytro Lubinets",
+   "kind": "statement",
+   "claim": "Ukraine wants to return 2,000 civilians imprisoned by Russia.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "40-68",
+  "model": false,
+  "a": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Ukraine exchanged 500 prisoners of war with Russia in a major prisoner swap.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia aims to return 1,000 troops from Ukrainian captivity.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "123-217",
+  "model": false,
+  "a": {
+   "actor": "Israel",
+   "speaker": "Yair Lapid",
+   "kind": "statement",
+   "claim": "Israeli Foreign Minister Yair Lapid promised to crack down on militant Israeli extremists.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Iran",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Iran's ambassador to Germany stated that any lasting end to the US-Israeli war on Iran must begin with condemning aggression.",
+   "source": "Mehr News",
+   "date": "2026-12-18"
+  }
+ },
+ {
+  "id": "56-184",
+  "model": false,
+  "a": {
+   "actor": "Iran",
+   "speaker": "Abbas Araghchi",
+   "kind": "statement",
+   "claim": "Iranian Foreign Minister Abbas Araghchi stated that U.S. military bases in the region have become a source of insecurity.",
+   "source": "Mehr News",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Canada",
+   "speaker": "Dan Rogers",
+   "kind": "statement",
+   "claim": "Canada accused Iran of involvement in attacks targeting the US consulate in Toronto, Jewish businesses, and synagogues.",
+   "source": "France 24",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "113-115",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "action",
+   "claim": "Russia agreed to release 1,702 prisoners in a swap with Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine are already preparing for the next prisoner exchange.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "24-51",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Russia and Ukraine conducted a prisoner exchange in Belarus.",
+   "source": "BBC",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine have begun a prisoner exchange that will take place over two days.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "86-122",
+  "model": false,
+  "a": {
+   "actor": "Israel",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The Israeli foreign minister stated that the outgoing government did not do enough to eradicate settler violence and that it should be stopped.",
+   "source": "Al Jazeera",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Israel",
+   "speaker": "Yair Lapid",
+   "kind": "statement",
+   "claim": "Israeli Foreign Minister Yair Lapid stated that settler violence in the West Bank brings shame on Israel.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "42-114",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Around 1,702 prisoners would be swapped by each side this week.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": "Volodymyr Zelenskyy",
+   "kind": "action",
+   "claim": "Ukraine agreed to release 1,702 prisoners in a swap with Russia.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "33-203",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Ukraine shares blame for the continuation of the war with Russia.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": "Volodymyr Zelensky",
+   "kind": "statement",
+   "claim": "Ukraine stated that Russia is not ready for genuine de-escalation or a lasting ceasefire.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "98-115",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Anatoly Viktorov",
+   "kind": "statement",
+   "claim": "Russia expects the new Israeli government to maintain a balanced and pragmatic position regarding Ukraine.",
+   "source": "The Jerusalem Post",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine are already preparing for the next prisoner exchange.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "41-100",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Russia exchanged 500 prisoners of war with Ukraine in a major prisoner swap.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Ukraine must agree to a deal regarding the war with Russia.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "119-136",
+  "model": false,
+  "a": {
+   "actor": "Venezuela",
+   "speaker": "Delcy Rodriguez",
+   "kind": "action",
+   "claim": "Acting President Delcy Rodriguez announced pardons for more than 1,000 people, leading to the release of some prisoners in Venezuela.",
+   "source": "The Hindu",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Venezuela",
+   "speaker": "Delcy Rodríguez",
+   "kind": "statement",
+   "claim": "Venezuela announced a presidential pardon for over 1,000 political prisoners.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "40-51",
+  "model": false,
+  "a": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Ukraine exchanged 500 prisoners of war with Russia in a major prisoner swap.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine have begun a prisoner exchange that will take place over two days.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "62-217",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Chris Van Hollen",
+   "kind": "statement",
+   "claim": "US Senator Chris Van Hollen vowed to end the US war on Iran once Democrats take control of Congress in January.",
+   "source": "Mehr News",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Iran",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Iran's ambassador to Germany stated that any lasting end to the US-Israeli war on Iran must begin with condemning aggression.",
+   "source": "Mehr News",
+   "date": "2026-12-18"
+  }
+ },
+ {
+  "id": "33-180",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Ukraine shares blame for the continuation of the war with Russia.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Ukraine is tightening military deferment criteria to boost mobilization despite war fatigue.",
+   "source": "Deutsche Welle",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "47-109",
+  "model": true,
+  "a": {
+   "actor": "United Kingdom",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "There is only one aggressor in the situation in Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "statement",
+   "claim": "Russia's 2022 invasion of Ukraine was a defense of self-determination.",
+   "source": "The Japan Times",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "68-115",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia aims to return 1,000 troops from Ukrainian captivity.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine are already preparing for the next prisoner exchange.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "69-96",
+  "model": false,
+  "a": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Ukrainian forces captured Russian GRU special forces near Zaporizhzhia.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Ukraine reported that Russia launched glide bombs on residential buildings in Zaporizhzhia.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "83-126",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "United States President Donald Trump told Turkish President Recep Tayyip Erdogan that Turkey met the conditions for receiving F-35 and F-16 jets.",
+   "source": "The Jerusalem Post",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "US President Trump stated that Turkiye's purchase of F-35s is all set to go.",
+   "source": "Al Jazeera",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "174-175",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": null,
+   "kind": "action",
+   "claim": "India signed a free trade agreement with the European Union in Brussels.",
+   "source": "CGTN",
+   "date": "2026-12-17"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": "Ursula von der Leyen",
+   "kind": "statement",
+   "claim": "The European Union and India formally signed a trade deal.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "24-42",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Russia and Ukraine conducted a prisoner exchange in Belarus.",
+   "source": "BBC",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Around 1,702 prisoners would be swapped by each side this week.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "42-51",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Around 1,702 prisoners would be swapped by each side this week.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine have begun a prisoner exchange that will take place over two days.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "181-185",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "India condemned an accidental Israeli strike on a UN post in Syria that killed three Nepalese personnel.",
+   "source": "The Hindu",
+   "date": "2026-12-17"
+  },
+  "b": {
+   "actor": "Israel",
+   "speaker": null,
+   "kind": "action",
+   "claim": "An artillery shell fired by the Israeli military inadvertently struck a UN facility in southern Syria.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "86-246",
+  "model": false,
+  "a": {
+   "actor": "Israel",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The Israeli foreign minister stated that the outgoing government did not do enough to eradicate settler violence and that it should be stopped.",
+   "source": "Al Jazeera",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Israel",
+   "speaker": "Benjamin Netanyahu",
+   "kind": "statement",
+   "claim": "Benjamin Netanyahu accused Prime Minister Eisenkot of aligning with terror supporters.",
+   "source": "The Hindu",
+   "date": "2026-12-20"
+  }
+ },
+ {
+  "id": "260-261",
+  "model": false,
+  "a": {
+   "actor": "Nepal",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Nepal demanded an independent UN-led investigation into the Israeli strike that killed four Nepalese peacekeepers in Syria.",
+   "source": "France 24",
+   "date": "2026-12-19"
+  },
+  "b": {
+   "actor": "Syria",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Syria demanded an independent UN-led investigation into the Israeli strike that killed four Nepalese peacekeepers in Syria.",
+   "source": "France 24",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "116-204",
+  "model": false,
+  "a": {
+   "actor": "Iran",
+   "speaker": "Mohammad Bagher Ghalibaf",
+   "kind": "statement",
+   "claim": "The Israeli regime is on the verge of collapse and on a path to certain defeat.",
+   "source": "Mehr News",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Iran",
+   "speaker": "Mohammad Akrami-Nia",
+   "kind": "statement",
+   "claim": "Iran stated that any renewed US aggression will face an immediate, crushing and effective response beyond the region's geography.",
+   "source": "Mehr News",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "51-114",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine have begun a prisoner exchange that will take place over two days.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": "Volodymyr Zelenskyy",
+   "kind": "action",
+   "claim": "Ukraine agreed to release 1,702 prisoners in a swap with Russia.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "62-236",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Chris Van Hollen",
+   "kind": "statement",
+   "claim": "US Senator Chris Van Hollen vowed to end the US war on Iran once Democrats take control of Congress in January.",
+   "source": "Mehr News",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Pakistan, Turkiye, Egypt and Saudi Arabia",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The R4 and E4 blocs called for an end to attacks on commercial shipping.",
+   "source": "Dawn",
+   "date": "2026-12-18"
+  }
+ },
+ {
+  "id": "76-237",
+  "model": false,
+  "a": {
+   "actor": "Pakistan",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Pakistan and seven other countries expressed grave concern over the military escalation in Sudan's Blue Nile region.",
+   "source": "Dawn",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "France, Italy, Germany and the United Kingdom",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The E4 and R4 blocs called for an end to attacks on commercial shipping.",
+   "source": "Dawn",
+   "date": "2026-12-18"
+  }
+ },
+ {
+  "id": "68-253",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia aims to return 1,000 troops from Ukrainian captivity.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": "Dmytro Lubinets",
+   "kind": "statement",
+   "claim": "Ukraine wants to return 2,000 civilians imprisoned by Russia.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "97-102",
+  "model": false,
+  "a": {
+   "actor": "Iran",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Iran and Mali emphasized the need to expand mutual relations in all areas of interest.",
+   "source": "Mehr News",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Iran",
+   "speaker": "Seyyed Abbas Araghchi",
+   "kind": "statement",
+   "claim": "Iran and Niger need to expand bilateral cooperation in areas of mutual interest.",
+   "source": "Mehr News",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "72-186",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The U.S. and India plan to undertake domestic processes to prepare a trade agreement for signature and entry into force.",
+   "source": "The Hindu",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "India",
+   "speaker": null,
+   "kind": "action",
+   "claim": "India and the United States struck an interim trade deal after months of tariff tensions.",
+   "source": "Deutsche Welle",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "109-161",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "statement",
+   "claim": "Russia's 2022 invasion of Ukraine was a defense of self-determination.",
+   "source": "The Japan Times",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Ukraine's General Staff reported that Ukrainian forces struck an oil facility in Russia's Tambov Oblast and other military targets.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "85-100",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "United States President Donald Trump stated it takes two parties to reach an end to the war in Ukraine.",
+   "source": "BBC",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Ukraine must agree to a deal regarding the war with Russia.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "104-204",
+  "model": false,
+  "a": {
+   "actor": "Iran",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Iran's Islamic Revolutionary Guard Corps carried out drone and missile strikes targeting a US communications centre in Kuwait.",
+   "source": "Dawn",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Iran",
+   "speaker": "Mohammad Akrami-Nia",
+   "kind": "statement",
+   "claim": "Iran stated that any renewed US aggression will face an immediate, crushing and effective response beyond the region's geography.",
+   "source": "Mehr News",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "33-100",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Ukraine shares blame for the continuation of the war with Russia.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Ukraine must agree to a deal regarding the war with Russia.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "72-175",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The U.S. and India plan to undertake domestic processes to prepare a trade agreement for signature and entry into force.",
+   "source": "The Hindu",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": "Ursula von der Leyen",
+   "kind": "statement",
+   "claim": "The European Union and India formally signed a trade deal.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "100-166",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Ukraine must agree to a deal regarding the war with Russia.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": "Volodymyr Zelensky",
+   "kind": "statement",
+   "claim": "Ukrainian President Volodymyr Zelensky stated he would step aside and forgo future elections if Russia agrees to stop its war.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "220-228",
+  "model": false,
+  "a": {
+   "actor": "China",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "China warned Japan to stop crossing the line on Taiwan.",
+   "source": "Deutsche Welle",
+   "date": "2026-12-18"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "U.S. policy acknowledges Beijing's position that Taiwan is a part of China, but does not endorse this stance.",
+   "source": "The Japan Times",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "80-120",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": "Narendra Modi",
+   "kind": "statement",
+   "claim": "Prime Minister Narendra Modi described the interim trade deal with the United States as important and said it creates new history for the India-U.S. relationship.",
+   "source": "The Hindu",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "China",
+   "speaker": "Guo Jiakun",
+   "kind": "statement",
+   "claim": "China will maintain policy predictability and robust growth momentum, and work with all countries for mutual success and shared prosperity.",
+   "source": "CGTN",
+   "date": "2026-12-14"
+  }
+ },
+ {
+  "id": "50-121",
+  "model": false,
+  "a": {
+   "actor": "China",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "China will assess the impact of new US export controls on semiconductor items and take measures to safeguard its interests.",
+   "source": "CGTN",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": null,
+   "kind": "action",
+   "claim": "The EU has slapped new sanctions on Iran over cyberattacks on fridges and freezers.",
+   "source": "France 24",
+   "date": "2026-12-14"
+  }
+ },
+ {
+  "id": "111-185",
+  "model": false,
+  "a": {
+   "actor": "Yemen",
+   "speaker": "Yahya Saree",
+   "kind": "statement",
+   "claim": "Saudi Arabia carried out 174 air and missile strikes against civilian areas in Yemen within 24 hours.",
+   "source": "Mehr News",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Israel",
+   "speaker": null,
+   "kind": "action",
+   "claim": "An artillery shell fired by the Israeli military inadvertently struck a UN facility in southern Syria.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "35-91",
+  "model": false,
+  "a": {
+   "actor": "Iraq",
+   "speaker": "Nechirvan Barzani",
+   "kind": "statement",
+   "claim": "Iraqi Kurdistan Region President Nechirvan Barzani stated that the territory will not be used for anti-Iran attacks.",
+   "source": "Mehr News",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Iran",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Iran claimed that it targeted a radio command-and-control center for American drones at the Ali Al Salem Air Base in Kuwait.",
+   "source": "The Hindu",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "83-219",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "United States President Donald Trump told Turkish President Recep Tayyip Erdogan that Turkey met the conditions for receiving F-35 and F-16 jets.",
+   "source": "The Jerusalem Post",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "US President Donald Trump threatened to pull US troops during a meeting with the South Korean leader.",
+   "source": "Al Jazeera",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "25-51",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": null,
+   "kind": "action",
+   "claim": "The United States mediated a prisoner swap between Russia and Ukraine.",
+   "source": "Al Jazeera",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine have begun a prisoner exchange that will take place over two days.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "101-231",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": null,
+   "kind": "action",
+   "claim": "The U.S. and Vietnam signed a trade deal including Boeing planes and the removal of nearly all tariffs on U.S. goods.",
+   "source": "The Hindu",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "US President Donald Trump told South Korean President Lee Jae Myung that US troops will be pulled unless South Korea reduces the US trade deficit.",
+   "source": "The Guardian",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "64-67",
+  "model": false,
+  "a": {
+   "actor": "North Korea",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "North Korea plans to bolster its nuclear posture in response to military threats from the United States, South Korea, and Japan.",
+   "source": "Dawn",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "North Korea",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "North Korea has designated Japan as an important target for its nuclear buildup plans.",
+   "source": "The Japan Times",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "51-146",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine have begun a prisoner exchange that will take place over two days.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Ukraine and Russia swapped 500 prisoners of war each in the first day of a major exchange.",
+   "source": "The Japan Times",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "81-133",
+  "model": false,
+  "a": {
+   "actor": "United Kingdom",
+   "speaker": "Andy Burnham",
+   "kind": "statement",
+   "claim": "United Kingdom Prime Minister Andy Burnham stated his intention to voice criticism of Russia's war in Ukraine at the G20 summit.",
+   "source": "The Japan Times",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United Kingdom",
+   "speaker": "Sarah MacIntosh",
+   "kind": "statement",
+   "claim": "The United Kingdom urged Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations.",
+   "source": "UK Foreign Office",
+   "date": "2026-12-14"
+  }
+ },
+ {
+  "id": "108-182",
+  "model": false,
+  "a": {
+   "actor": "United Nations",
+   "speaker": "Volker Türk",
+   "kind": "statement",
+   "claim": "The UN raised questions about the conduct of the security operation in Carrefour, Haiti, which resulted in nearly 300 deaths.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The European Parliament seeks further Myanmar sanctions after a genocide verdict.",
+   "source": "The Japan Times",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "64-107",
+  "model": false,
+  "a": {
+   "actor": "North Korea",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "North Korea plans to bolster its nuclear posture in response to military threats from the United States, South Korea, and Japan.",
+   "source": "Dawn",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "North Korea",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "North Korea plans to overhaul its nuclear defense strategy and accelerate its weapons program.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "236-237",
+  "model": false,
+  "a": {
+   "actor": "Pakistan, Turkiye, Egypt and Saudi Arabia",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The R4 and E4 blocs called for an end to attacks on commercial shipping.",
+   "source": "Dawn",
+   "date": "2026-12-18"
+  },
+  "b": {
+   "actor": "France, Italy, Germany and the United Kingdom",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The E4 and R4 blocs called for an end to attacks on commercial shipping.",
+   "source": "Dawn",
+   "date": "2026-12-18"
+  }
+ },
+ {
+  "id": "85-155",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "United States President Donald Trump stated it takes two parties to reach an end to the war in Ukraine.",
+   "source": "BBC",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Sergei Lavrov",
+   "kind": "statement",
+   "claim": "Russia found common ground with the US, but European views are uncertain.",
+   "source": "The Jerusalem Post",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "41-51",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Russia exchanged 500 prisoners of war with Ukraine in a major prisoner swap.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine have begun a prisoner exchange that will take place over two days.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "186-222",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": null,
+   "kind": "action",
+   "claim": "India and the United States struck an interim trade deal after months of tariff tensions.",
+   "source": "Deutsche Welle",
+   "date": "2026-12-16"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "US leader Donald Trump stated that he expects serious and favorable changes in Cuba within two years.",
+   "source": "TASS",
+   "date": "2026-12-19"
+  }
+ },
+ {
+  "id": "90-190",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": "Jamieson Greer",
+   "kind": "statement",
+   "claim": "India committed to eliminate or reduce tariffs on US industrial goods and various US food and agricultural products.",
+   "source": "Dawn",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": null,
+   "kind": "action",
+   "claim": "The European Union and India signed a trade deal to open new opportunities for electrical equipment, autos, textiles, and the agrifood industry.",
+   "source": "France 24",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "72-176",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The U.S. and India plan to undertake domestic processes to prepare a trade agreement for signature and entry into force.",
+   "source": "The Hindu",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "India",
+   "speaker": "Narendra Modi",
+   "kind": "action",
+   "claim": "India formally signed a trade deal with the European Union in Brussels.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "25-115",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": null,
+   "kind": "action",
+   "claim": "The United States mediated a prisoner swap between Russia and Ukraine.",
+   "source": "Al Jazeera",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine are already preparing for the next prisoner exchange.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "128-167",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "statement",
+   "claim": "Russian President Vladimir Putin denied he had ever invaded Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": "Volodymyr Zelensky",
+   "kind": "statement",
+   "claim": "Ukrainian President Volodymyr Zelensky rejected Russian President Vladimir Putin's claims that the Ukrainian government is illegitimate.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "68-146",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia aims to return 1,000 troops from Ukrainian captivity.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Ukraine and Russia swapped 500 prisoners of war each in the first day of a major exchange.",
+   "source": "The Japan Times",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "42-113",
+  "model": false,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Around 1,702 prisoners would be swapped by each side this week.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "action",
+   "claim": "Russia agreed to release 1,702 prisoners in a swap with Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "175-176",
+  "model": false,
+  "a": {
+   "actor": "European Union",
+   "speaker": "Ursula von der Leyen",
+   "kind": "statement",
+   "claim": "The European Union and India formally signed a trade deal.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  },
+  "b": {
+   "actor": "India",
+   "speaker": "Narendra Modi",
+   "kind": "action",
+   "claim": "India formally signed a trade deal with the European Union in Brussels.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "99-169",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "statement",
+   "claim": "Russia defended its invasion of Ukraine during a video address to the G20 summit.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Jared Kushner",
+   "kind": "statement",
+   "claim": "US envoy Jared Kushner refused to call Russia's war in Ukraine an invasion.",
+   "source": "The Jerusalem Post",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "54-200",
+  "model": false,
+  "a": {
+   "actor": "Iran",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Iran's armed forces reported that three violating oil tankers caught fire in the Strait of Hormuz after hitting naval mines.",
+   "source": "CGTN",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Iran",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Iran downed a U.S. MQM-170 drone near Qeshm Island using electronic warfare systems.",
+   "source": "Mehr News",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "128-169",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "statement",
+   "claim": "Russian President Vladimir Putin denied he had ever invaded Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Jared Kushner",
+   "kind": "statement",
+   "claim": "US envoy Jared Kushner refused to call Russia's war in Ukraine an invasion.",
+   "source": "The Jerusalem Post",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "172-190",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": "Narendra Modi",
+   "kind": "statement",
+   "claim": "India signed a free trade agreement with the European Union.",
+   "source": "The Hindu",
+   "date": "2026-12-17"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": null,
+   "kind": "action",
+   "claim": "The European Union and India signed a trade deal to open new opportunities for electrical equipment, autos, textiles, and the agrifood industry.",
+   "source": "France 24",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "172-175",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": "Narendra Modi",
+   "kind": "statement",
+   "claim": "India signed a free trade agreement with the European Union.",
+   "source": "The Hindu",
+   "date": "2026-12-17"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": "Ursula von der Leyen",
+   "kind": "statement",
+   "claim": "The European Union and India formally signed a trade deal.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "24-115",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Russia and Ukraine conducted a prisoner exchange in Belarus.",
+   "source": "BBC",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine are already preparing for the next prisoner exchange.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "95-136",
+  "model": false,
+  "a": {
+   "actor": "Venezuela",
+   "speaker": "Delcy Rodriguez",
+   "kind": "action",
+   "claim": "Venezuela's Interim President Delcy Rodriguez pardoned 1,200 people in an amnesty push.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Venezuela",
+   "speaker": "Delcy Rodríguez",
+   "kind": "statement",
+   "claim": "Venezuela announced a presidential pardon for over 1,000 political prisoners.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "81-110",
+  "model": false,
+  "a": {
+   "actor": "United Kingdom",
+   "speaker": "Andy Burnham",
+   "kind": "statement",
+   "claim": "United Kingdom Prime Minister Andy Burnham stated his intention to voice criticism of Russia's war in Ukraine at the G20 summit.",
+   "source": "The Japan Times",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United Kingdom",
+   "speaker": "Richard Knighton",
+   "kind": "statement",
+   "claim": "The United Kingdom is determined to prevent Russia from winning the conflict in Ukraine.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "51-115",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine have begun a prisoner exchange that will take place over two days.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine are already preparing for the next prisoner exchange.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "52-53",
+  "model": true,
+  "a": {
+   "actor": "International Criminal Court",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The International Criminal Court urged the EU to protect it from impending US sanctions.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "The United States vowed to dismantle the International Criminal Court \"brick by brick\".",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "140-175",
+  "model": false,
+  "a": {
+   "actor": "India",
+   "speaker": null,
+   "kind": "action",
+   "claim": "India agreed to spend $500 billion to buy American products.",
+   "source": "The Hindu",
+   "date": "2026-12-16"
+  },
+  "b": {
+   "actor": "European Union",
+   "speaker": "Ursula von der Leyen",
+   "kind": "statement",
+   "claim": "The European Union and India formally signed a trade deal.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "165-193",
+  "model": true,
+  "a": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "US President Donald Trump accused Ukraine of holding up peace efforts with Russia at the G20 summit.",
+   "source": "Al Jazeera",
+   "date": "2026-12-16"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": "Volodymyr Zelensky",
+   "kind": "statement",
+   "claim": "Ukrainian President Volodymyr Zelensky accused Washington of taking Russia's side in the war.",
+   "source": "France 24",
+   "date": "2026-12-18"
+  }
+ },
+ {
+  "id": "41-68",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Russia exchanged 500 prisoners of war with Ukraine in a major prisoner swap.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia aims to return 1,000 troops from Ukrainian captivity.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "175-186",
+  "model": false,
+  "a": {
+   "actor": "European Union",
+   "speaker": "Ursula von der Leyen",
+   "kind": "statement",
+   "claim": "The European Union and India formally signed a trade deal.",
+   "source": "Dawn",
+   "date": "2026-12-16"
+  },
+  "b": {
+   "actor": "India",
+   "speaker": null,
+   "kind": "action",
+   "claim": "India and the United States struck an interim trade deal after months of tariff tensions.",
+   "source": "Deutsche Welle",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "109-110",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "statement",
+   "claim": "Russia's 2022 invasion of Ukraine was a defense of self-determination.",
+   "source": "The Japan Times",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "United Kingdom",
+   "speaker": "Richard Knighton",
+   "kind": "statement",
+   "claim": "The United Kingdom is determined to prevent Russia from winning the conflict in Ukraine.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "51-113",
+  "model": false,
+  "a": {
+   "actor": "Russia",
+   "speaker": "Yana Lantratova",
+   "kind": "statement",
+   "claim": "Russia and Ukraine have begun a prisoner exchange that will take place over two days.",
+   "source": "TASS",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "action",
+   "claim": "Russia agreed to release 1,702 prisoners in a swap with Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "133-149",
+  "model": false,
+  "a": {
+   "actor": "United Kingdom",
+   "speaker": "Sarah MacIntosh",
+   "kind": "statement",
+   "claim": "The United Kingdom urged Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations.",
+   "source": "UK Foreign Office",
+   "date": "2026-12-14"
+  },
+  "b": {
+   "actor": "United States",
+   "speaker": "Donald Trump",
+   "kind": "statement",
+   "claim": "Putin wants to make a peace deal to end Russia's war, but Zelensky does not.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-16"
+  }
+ },
+ {
+  "id": "28-96",
+  "model": false,
+  "a": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Ukraine ordered a mandatory evacuation of 11 settlements in the Zaporizhzhia Oblast.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Ukraine",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "Ukraine reported that Russia launched glide bombs on residential buildings in Zaporizhzhia.",
+   "source": "Kyiv Independent",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "63-181",
+  "model": false,
+  "a": {
+   "actor": "Israel",
+   "speaker": null,
+   "kind": "action",
+   "claim": "Israeli security forces are investigating reports of gunshots near the West Bank Seam Line and searching for suspects.",
+   "source": "The Jerusalem Post",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "India",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "India condemned an accidental Israeli strike on a UN post in Syria that killed three Nepalese personnel.",
+   "source": "The Hindu",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "57-136",
+  "model": false,
+  "a": {
+   "actor": "Venezuela",
+   "speaker": null,
+   "kind": "action",
+   "claim": "The Venezuelan government pardoned more than 1,000 people who were detained for participating in political protests.",
+   "source": "BBC",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Venezuela",
+   "speaker": "Delcy Rodríguez",
+   "kind": "statement",
+   "claim": "Venezuela announced a presidential pardon for over 1,000 political prisoners.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  }
+ },
+ {
+  "id": "47-99",
+  "model": true,
+  "a": {
+   "actor": "United Kingdom",
+   "speaker": null,
+   "kind": "statement",
+   "claim": "There is only one aggressor in the situation in Ukraine.",
+   "source": "The Guardian",
+   "date": "2026-12-15"
+  },
+  "b": {
+   "actor": "Russia",
+   "speaker": "Vladimir Putin",
+   "kind": "statement",
+   "claim": "Russia defended its invasion of Ukraine during a video address to the G20 summit.",
+   "source": "France 24",
+   "date": "2026-12-15"
+  }
+ }
+]
