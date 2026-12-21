@@ -33,7 +33,14 @@ export default async function ResultPage({ params }: Props) {
       <h1>You vote like {withThe(star.name)}</h1>
       <p className="lede">{star.score}% the same. {star === best ? "No country is closer to you." : `Of all 193 members, the closest is ${withThe(best.name)}, at ${best.score}%.`} The furthest is {withThe(low.name)}, at {low.score}%.</p>
       <div className="actions">
-        <Share text={`I vote like ${withThe(star.name)} at the UN. Who do you vote like?`} label="Share your result" />
+        <Share
+          text={`I vote like ${withThe(star.name)} at the UN. Who do you vote like?`}
+          label="Share your result"
+          photo={`/vote/${ballot}/card`}
+          alt={`At the UN, I vote like ${withThe(star.name)}, ${star.score}% the same.`}
+          filename={`i-vote-like-${star.slug}`}
+          extra={{ label: "Show my 12 votes on the photo", note: "Anyone who opens your link can see them. To keep them private, send only the photo.", photo: `/vote/${ballot}/card?votes=1` }}
+        />
         <Link className="button quiet" href="/vote">How would you vote?</Link>
       </div>
       <VoteMap label={`Countries shaded by how much they vote like you, from ${low.name} at ${low.score}% to ${best.name} at ${best.score}%.`} dots={all.map((m) => ({ slug: m.slug, name: m.name, tone: shade(m.score), note: `${m.score}%` }))} named={[star.slug, low.slug]} />

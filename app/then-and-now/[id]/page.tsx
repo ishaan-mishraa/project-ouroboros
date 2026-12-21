@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CopyLink } from "@/components/copy-link";
+import { Share } from "@/components/share";
 import { ThenNow } from "@/components/then-now";
 import { getPair, PAIRS } from "@/lib/then-and-now";
 
@@ -30,7 +30,7 @@ export default async function PairPage({ params }: Props) {
       <p className="reading-topic">{pair.actorName}</p>
       <h1>{pair.question}</h1>
       <div className="sheet"><ThenNow pair={pair} context /></div>
-      <div className="actions"><CopyLink /><Link href="/then-and-now">See all {PAIRS.length}</Link></div>
+      <div className="actions"><Share text={`${pair.actorName}: ${pair.question} ${pair.then.year}: ${pair.then.answer}. ${pair.now.year}: ${pair.now.answer}.`} photo={`/then-and-now/${pair.id}/opengraph-image`} alt={`${pair.question} Answers from ${pair.then.year} and ${pair.now.year}.`} filename={pair.id} /><Link href="/then-and-now">See all {PAIRS.length}</Link></div>
       <p className="note source">
         From speeches at the UN General Debate, in the <a href="https://doi.org/10.7910/DVN/0TJX8Y">UN General Debate Corpus</a>. Both quotes were checked word for word against it. Many speeches reach us in the UN’s English translation.
       </p>

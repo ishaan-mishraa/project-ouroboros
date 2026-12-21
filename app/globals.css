@@ -193,6 +193,29 @@ main { flex: 1; }
 .vote .pager .button { margin: 0; padding: 0.6rem 1.3rem; background: var(--snake); border-color: var(--snake); color: #fff; }
 .vote .pager .button:hover { background: var(--ink); }
 .result .actions .button { text-decoration: none; }
+.share { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 1.25rem; background: var(--paper); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.share::backdrop { background: rgb(10 32 25 / 0.6); }
+.share-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.share-photo { display: grid; place-items: center; min-height: 16rem; padding: 1.5rem; background: var(--ground); }
+.share-photo img { display: block; width: 100%; max-height: min(34rem, 76dvh); object-fit: contain; border-radius: 0.5rem; box-shadow: 0 0 0 1px var(--rule); }
+.share-photo p { color: var(--muted); text-align: center; }
+.share-side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; overflow-wrap: anywhere; gap: 1.1rem; padding: 1.5rem; }
+.share-head { display: flex; align-items: center; justify-content: space-between; }
+.share-head h2 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em; }
+.share-side button, .share-side a { font: inherit; cursor: pointer; }
+.share-head button, .share-tools button, .share-tools a { padding: 0; background: none; border: 0; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.share-text { color: var(--muted); }
+.share-extra { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; }
+.share-extra small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
+.share-extra input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; accent-color: var(--snake); }
+.share .share-direct { width: 100%; margin: 0; padding: 0.9rem; border-radius: 99px; font-size: 1.0625rem; }
+.share-side ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.6rem; }
+.share-side li button { width: 100%; padding: 0.75rem 0.5rem; background: none; border: 1.5px solid var(--rule); border-radius: 99px; color: var(--ink); font-weight: 600; }
+.share-side li button:hover { background: var(--snake); border-color: var(--snake); color: #fff; }
+.share-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
+.share-tools button:disabled { color: #6f877c; cursor: not-allowed; }
+.share-message { min-height: 3em; color: var(--snake); font-weight: 600; }
+.share-message[data-on] { position: sticky; bottom: 0; margin: 0 -1.5rem -1.5rem; padding: 0.9rem 1.5rem 1.25rem; background: var(--paper); border-top: 1px solid var(--rule); }
 .scale { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
 .scale i { flex: 0 1 12rem; height: 0.7rem; border-radius: 99px; background: linear-gradient(in oklab to right, #f0cf6d, var(--deep)); }
 .ranks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 2rem 4rem; margin-top: 2.75rem; }
@@ -372,6 +395,9 @@ main { flex: 1; }
   .vote[data-started] .intro { display: none; }
   .vote[data-started] .votes-map { margin-top: 0; }
   .vote .reading { padding-top: 1.75rem; }
+  .share-body { grid-template-columns: minmax(0, 1fr); }
+  .share-photo { min-height: 9rem; padding: 1rem; }
+  .share-photo img { width: auto; max-width: 100%; max-height: 32dvh; }
   .vote-dot { stroke-width: 0.8; r: 6.4px; }
   .ranks li { grid-template-columns: minmax(0, 8.5rem) 1fr 3rem; }
   .drift text { font-size: 21px; }
