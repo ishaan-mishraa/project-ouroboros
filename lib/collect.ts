@@ -32,12 +32,12 @@ function verdictOf(j: Judgement, { a, b }: Sides) {
 
 const reason = (e: unknown) => (e as Error).message.slice(0, 300);
 
-/** Conflicts found before kinds and questions existed are read again, a few each run, until all have them. */
+/** Conflicts with no kind, or with one no longer used, are read again, a few each run. */
 async function rereadOld(db: ReturnType<typeof writer>, notes: string[]) {
   try {
     const rows = must(
       await db.from("comparisons").select(`id, a:claims!comparisons_claim_a_fkey(${CLAIM_COLUMNS}), b:claims!comparisons_claim_b_fkey(${CLAIM_COLUMNS})`)
-        .neq("verdict", "none").is("kind", null).order("id", { ascending: false }).limit(REREAD),
+        .neq("verdict", "none").or("kind.is.null,kind.eq.shift").order("id", { ascending: false }).limit(REREAD),
     ) as unknown as { id: number; a: ClaimRow; b: ClaimRow }[];
     for (const batch of chunk(rows, JUDGE_BATCH)) {
       const sides = batch.map((r) => ({ a: toClaim(r.a), b: toClaim(r.b) }));

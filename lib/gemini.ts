@@ -170,7 +170,6 @@ Between two actors:
 
 Within one actor (sameActor is true):
 - change: it now takes the opposite position;
-- shift: on a later day its own policy on the very same thing has moved, such as a new number of troops it will send, a new date, a new condition or a new level of support, so that the old position no longer stands. Reports of what happened are never a shift;
 - gap: it does what it said it would not do, or acts against what it says;
 - promise: it promised something by a time or on a condition, and did not deliver.
 
@@ -179,7 +178,8 @@ Examples:
 - Country A: "Both sides share the blame for the war." Country C: "There is one aggressor, B." -> blame, "Who is to blame for the war?", "Both sides" / "B alone"
 - Country A: "The man our guards shot was an armed smuggler." Country B protests at the killing of a farmer. -> facts, "Who was the man shot at the border?", "An armed smuggler" / "A farmer"
 - Country A: "B must hand over the island." Country B: "The island is not up for discussion." -> demand
-- Country A on 1 May: "We will send 200 tanks." Country A on 9 May: "We will send 50 tanks." -> shift
+- Country A on 1 May: "We will never talk to B." Country A on 9 May: "We are ready for talks with B." -> change
+- Country A on 1 May: "We will send 200 tanks." Country A on 9 May: "We will send 50 tanks." -> none, a plan that was adjusted
 - Country A on 1 May: "B must accept a ceasefire." Country A on 4 May: "B must accept a ceasefire without conditions." -> none, a detail left out once
 - Country A on 1 May: "Three ships hit our mines." Country A on 6 May: "Two ships hit our mines." -> none, two incidents on two days. Reports made days apart are about different events unless they clearly name the same one
 - Country A: "1,000 prisoners come home this week." Country A: "We agreed to a swap of 1,700." -> none, a part and a total

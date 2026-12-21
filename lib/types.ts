@@ -43,7 +43,6 @@ export const KINDS = {
   demand: { type: "dispute", label: "Standoff", about: "One demands what the other refuses." },
   stance: { type: "dispute", label: "Opposite sides", about: "They want opposite things on the same question." },
   change: { type: "reversal", label: "Change of mind", about: "It now says the opposite of what it said before." },
-  shift: { type: "reversal", label: "Shift", about: "Its position has moved a clear step, without turning round." },
   gap: { type: "gap", label: "Says one, does another", about: "Its actions contradict its words." },
   promise: { type: "gap", label: "Missed promise", about: "It did not do what it promised, or not in time." },
 } as const satisfies Record<string, { type: ConflictType; label: string; about: string }>;
