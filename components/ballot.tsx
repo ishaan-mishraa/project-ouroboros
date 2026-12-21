@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { byFame, CHOICE_NAME, CHOICES, QUESTIONS, VOTERS, type Choice } from "@/lib/ballot";
+import { byFame, CHOICE_NAME, CHOICES, decodeSet, draw, encode, QUESTIONS, VOTERS, type Choice } from "@/lib/ballot";
 import { count } from "@/lib/format";
 import { VoteMap } from "./vote-map";
 
@@ -13,19 +13,24 @@ const list = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join
 
 export function Ballot({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const first = asChoice(useSearchParams().get("first")); // the first vote can be cast on the home page
+  const params = useSearchParams();
+  // The first vote can be cast on the home page, and a friend's ballot can be answered again.
+  const start = Number(params.get("q") ?? NaN);
+  const first = QUESTIONS[start] ? asChoice(params.get("first")) : undefined;
+  const [set] = useState(() => decodeSet(params.get("same")) ?? draw(Math.random, first ? start : undefined));
   const [votes, setVotes] = useState<Choice[]>(first ? [first] : []);
   const [at, setAt] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  const q = QUESTIONS[at]!;
+  const number = set[at]!;
+  const q = QUESTIONS[number]!;
   const mine = votes[at];
-  const last = at === QUESTIONS.length - 1;
+  const last = at === set.length - 1;
   const total = q.yes + q.no + q.abstain;
   const tally = { y: q.yes, n: q.no, a: q.abstain };
 
-  const dots = useMemo(() => VOTERS.map((v) => ({ slug: v.slug, name: v.name, tone: mine ? TONE[v.votes[at]!]! : BLANK, note: mine ? CHOICE_NAME[v.votes[at]!]! : "" })), [at, mine]);
-  const voted = (c: Choice) => VOTERS.filter((v) => v.votes[at] === c).sort(byFame).slice(0, 5).map((v) => v.name);
+  const dots = useMemo(() => VOTERS.map((v) => ({ slug: v.slug, name: v.name, tone: mine ? TONE[v.votes[number]!]! : BLANK, note: mine ? CHOICE_NAME[v.votes[number]!]! : "" })), [number, mine]);
+  const voted = (c: Choice) => VOTERS.filter((v) => v.votes[number] === c).sort(byFame).slice(0, 5).map((v) => v.name);
 
   const cast = (c: Choice) => setVotes((v) => { const next = [...v]; next[at] = c; return next; });
   const go = (to: number) => {
@@ -45,7 +50,7 @@ export function Ballot({ children }: { children: React.ReactNode }) {
       </div>
       <section className="reading" aria-live="polite" aria-label="Your vote">
         <div className="reading-body" key={`${at}${mine ?? ""}`}>
-          <p className="reading-topic">Vote {at + 1} of {QUESTIONS.length}. {q.title}</p>
+          <p className="reading-topic">Vote {at + 1} of {set.length}. {q.title}</p>
           <h2 ref={heading} tabIndex={-1}>{q.question}</h2>
           <p className="reading-why">{q.about}</p>
           {!mine ? (
@@ -69,7 +74,7 @@ export function Ballot({ children }: { children: React.ReactNode }) {
         <div className="pager">
           {at > 0 ? <button type="button" onClick={() => go(at - 1)}>Back</button> : <span />}
           {mine && (last
-            ? <button type="button" className="button" onClick={() => router.push(`/vote/${votes.join("")}`)}>See who you vote like</button>
+            ? <button type="button" className="button" onClick={() => router.push(`/vote/${encode(set.map((n, i) => ({ q: n, choice: votes[i]! })))}`)}>See who you vote like</button>
             : <button type="button" className="button" onClick={() => go(at + 1)}>Next vote</button>)}
         </div>
       </section>

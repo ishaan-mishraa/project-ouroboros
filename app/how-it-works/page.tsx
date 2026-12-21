@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { LineMark } from "@/components/line-mark";
 import { FEEDS } from "@/lib/feeds";
-import { QUESTIONS } from "@/lib/ballot";
+import { PER_BALLOT, QUESTIONS } from "@/lib/ballot";
 import { FIRST_YEAR, LAST_YEAR, PAIRS } from "@/lib/then-and-now";
 import { KIND_IDS, KINDS } from "@/lib/types";
 
@@ -37,7 +37,7 @@ export default function HowItWorks() {
       <section>
         <h2>Your vote</h2>
         <div>
-          <p><Link href="/vote">Vote on {QUESTIONS.length} real UN resolutions</Link> and find the country that votes like you. The questions put each resolution in plain words, and the full text is one tap away. Your answers are never saved.</p>
+          <p><Link href="/vote">Vote on {PER_BALLOT} real UN resolutions</Link> and find the country that votes like you. Your {PER_BALLOT} are drawn at random from {QUESTIONS.length}, so your friends will get different ones. The questions put each resolution in plain words, and the full text is one tap away. Your answers are never saved.</p>
         </div>
       </section>
 

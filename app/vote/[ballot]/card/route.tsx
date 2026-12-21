@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { CHOICE_NAME, headline, isBallot, matches, QUESTIONS, type Match } from "@/lib/ballot";
+import { CHOICE_NAME, decode, headline, matches, QUESTIONS, type Match } from "@/lib/ballot";
 import { withThe } from "@/lib/format";
 import { DOTS, HEIGHT, place, WIDTH } from "@/lib/world";
 
@@ -16,12 +16,13 @@ function Row({ m }: { m: Match }) {
   );
 }
 
-/** A tall photo of a result, for posts and stories. The twelve votes are on it only when asked for. */
+/** A tall photo of a result, for posts and stories. The votes are on it only when asked for. */
 export async function GET(request: Request, { params }: { params: Promise<{ ballot: string }> }) {
   const { ballot } = await params;
-  if (!isBallot(ballot)) return new Response("Not a ballot", { status: 404 });
+  const answers = decode(ballot);
+  if (!answers) return new Response("Not a ballot", { status: 404 });
   const withVotes = new URL(request.url).searchParams.get("votes") === "1";
-  const all = matches(ballot);
+  const all = matches(answers);
   const [star, low, best] = [headline(all), all.at(-1)!, all[0]!];
   const spots = place(all.map((m) => m.slug), 12.5);
   const shade = (score: number) => {
@@ -39,7 +40,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ ball
           <div style={{ fontSize: name.length > 16 ? 84 : 124, lineHeight: 1.05, color: "#f2d479" }}>{name}</div>
           <div style={{ fontSize: 34, color: "#c9dcd1", marginTop: 8 }}>{`${star.score}% the same, and ${low.score}% like ${withThe(low.name)}`}</div>
         </div>
-        <svg width="940" height="444" viewBox={`12 -14 ${WIDTH - 20} ${HEIGHT + 20}`}>
+        <svg width="940" height="444" viewBox={`8 -14 ${WIDTH} ${HEIGHT + 20}`}>
           <path d={DOTS} fill="none" stroke="#2f6757" strokeWidth="3.6" strokeLinecap="round" />
           {all.map((m) => {
             const p = spots.get(m.slug);
@@ -49,10 +50,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ ball
         </svg>
         {withVotes ? (
           <div style={{ display: "flex", flexWrap: "wrap", width: 940 }}>
-            {QUESTIONS.map((q, i) => (
-              <div key={q.id} style={{ display: "flex", justifyContent: "space-between", width: 450, marginRight: i % 2 ? 0 : 40, height: 50, fontSize: 27, borderTop: "1px solid #2a5a4b", alignItems: "center" }}>
-                <div>{q.title}</div>
-                <div style={{ color: TONE[ballot[i]!]! }}>{CHOICE_NAME[ballot[i]!]!}</div>
+            {answers.map(({ q, choice }, i) => (
+              <div key={q} style={{ display: "flex", justifyContent: "space-between", width: 450, marginRight: i % 2 ? 0 : 40, height: 50, fontSize: 25, borderTop: "1px solid #2a5a4b", alignItems: "center" }}>
+                <div>{QUESTIONS[q]!.title}</div>
+                <div style={{ color: TONE[choice]! }}>{CHOICE_NAME[choice]!}</div>
               </div>
             ))}
           </div>

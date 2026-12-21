@@ -207,6 +207,9 @@ Another reader believes each of these pairs conflicts. Check that before it is p
 
 const tidy = (s: string, max: number) => s.trim().replace(/[.]+$/, "").slice(0, max);
 
+/** "Who is delaying peace or taking sides?" is two questions, with one side answering each. "Was he armed or unarmed?" is one. */
+export const asksOneThing = (question: string) => !/^(who|whose|what|which|why|how)\b.*\bor\b/i.test(question) && (question.match(/\?/g)?.length ?? 0) <= 1;
+
 const opening = (s: string) => /^(yes|no)\b/i.exec(s)?.[1]?.toLowerCase();
 
 /** Two answers that are the same, or that both start with yes or both with no, are one answer. */
@@ -224,7 +227,7 @@ export async function judgePairs(pairs: { a: Side; b: Side }[], doubtful = false
     if (!r) return null;
     const [question, a, b] = [tidy(r.question, 120), tidy(r.answerA, 80), tidy(r.answerB, 80)];
     // Without one question and two different answers there is nothing to show, whatever the model calls it.
-    const conflict = r.kind !== "none" && Boolean(question && a && b) && differ(a, b);
+    const conflict = r.kind !== "none" && Boolean(question && a && b) && asksOneThing(question) && differ(a, b);
     return { conflict, confidence: r.confidence, explanation: r.explanation.trim(), kind: r.kind, question, answers: [a, b] };
   });
 }

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { headline, isBallot, matches, WELL_KNOWN } from "@/lib/ballot";
+import { decode, headline, matches, PER_BALLOT, WELL_KNOWN } from "@/lib/ballot";
 import { withThe } from "@/lib/format";
 
 export const alt = "Which country votes like you at the UN?";
@@ -8,14 +8,15 @@ export const contentType = "image/png";
 
 export default async function Image({ params }: { params: Promise<{ ballot: string }> }) {
   const { ballot } = await params;
-  const all = isBallot(ballot) ? matches(ballot) : [];
+  const answers = decode(ballot);
+  const all = answers ? matches(answers) : [];
   const best = all.length ? headline(all) : undefined;
   const top = all.filter((m) => WELL_KNOWN.includes(m.name)).slice(0, 4);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#123a2f", color: "#ffffff", padding: 60 }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 40, color: "#c9dcd1" }}>{best ? "At the UN, I vote like" : "12 real UN votes"}</div>
+          <div style={{ fontSize: 40, color: "#c9dcd1" }}>{best ? "At the UN, I vote like" : `${PER_BALLOT} real UN votes`}</div>
           <div style={{ fontSize: best && best.name.length > 18 ? 84 : 112, lineHeight: 1.02, marginTop: 6, color: "#f2d479" }}>{best ? withThe(best.name) : "How would you vote?"}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
