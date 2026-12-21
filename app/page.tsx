@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ClaimBlock } from "@/components/claim";
 import { Explorer } from "@/components/explorer";
-import { CHOICES, QUESTIONS } from "@/lib/ballot";
+import { CHOICES, questionOfTheHour, QUESTIONS } from "@/lib/ballot";
 import { count, formatTime } from "@/lib/format";
 import { getOverview, WINDOW_DAYS } from "@/lib/store";
 import { groupStories } from "@/lib/stories";
@@ -11,7 +11,8 @@ import { voteLine } from "@/lib/votes";
 export const revalidate = 3600;
 
 function Invite() {
-  const q = QUESTIONS[0]!;
+  const at = questionOfTheHour();
+  const q = QUESTIONS[at]!;
   return (
     <section className="invite" aria-labelledby="invite-title">
       <div>
@@ -20,7 +21,7 @@ function Invite() {
       </div>
       <div>
         <p>{q.question}</p>
-        <div className="cast">{CHOICES.map(([c, name]) => <Link key={c} href={`/vote?first=${c}`} className={`cast-${c}`}>{name}</Link>)}</div>
+        <div className="cast">{CHOICES.map(([c, name]) => <Link key={c} href={`/vote?q=${at}&first=${c}`} className={`cast-${c}`}>{name}</Link>)}</div>
       </div>
     </section>
   );

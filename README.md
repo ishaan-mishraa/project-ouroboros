@@ -19,7 +19,7 @@ Each conflict is put as one question with two answers. See them on the ring or o
 
 **[Then and now](https://ouroboros.ishaanm.dev/then-and-now)** does the same across 78 years of speeches at the UN: what a country said then, and what it said years later. India in 1974: "We have no intention of making nuclear weapons." Every quote is checked word for word against the UN General Debate Corpus.
 
-**[How would you vote at the UN?](https://ouroboros.ishaanm.dev/vote)** puts 12 real resolutions to you, shows how all 193 members voted, and finds the country that votes like you. Nothing is saved.
+**[How would you vote at the UN?](https://ouroboros.ishaanm.dev/vote)** puts 10 real resolutions to you, drawn at random from 50, shows how all 193 members voted, and finds the country that votes like you. Nothing is saved.
 
 ## How it works
 

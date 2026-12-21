@@ -3,7 +3,7 @@ import sample from "@/data/sample.json";
 import { canonicalActor } from "@/lib/actors";
 import { cleanUrl, interleave, parseFeed, type Article } from "@/lib/feeds";
 import { conflictTitle, shortName } from "@/lib/format";
-import { groundedQuote, worthRetrying, differ } from "@/lib/gemini";
+import { groundedQuote, worthRetrying, asksOneThing, differ } from "@/lib/gemini";
 import { fitKind } from "@/lib/types";
 
 describe("canonicalActor", () => {
@@ -97,4 +97,9 @@ it("does not take two answers of the same kind for a clash", () => {
   expect(differ("Yes, three were hit", "No, none were")).toBe(true);
   expect(differ("Both sides", "Russia alone")).toBe(true);
   expect(differ("Yes", "Not until the talks end")).toBe(true);
+});
+
+it("lets through questions that ask one thing", () => {
+  expect(["Who is hindering peace or taking sides in the war?", "Who fired? And why?"].map(asksOneThing)).toEqual([false, false]);
+  expect(["Did Russia invade Ukraine?", "Was the man armed or unarmed?", "Who ordered the strike?"].map(asksOneThing)).toEqual([true, true, true]);
 });
