@@ -7,7 +7,7 @@ const APART = 17; // least distance between two places, so each can be told apar
 export type Spot = { slug: string; x: number; y: number };
 
 /** Puts each country on the map, nudging close neighbours apart. Those the map does not know are left out. */
-export function place(slugs: string[]): Map<string, Spot> {
+export function place(slugs: string[], apart = APART): Map<string, Spot> {
   const spots = [...new Set(slugs)].sort().flatMap((slug): Spot[] => (PLACES[slug] ? [{ slug, x: PLACES[slug][0], y: PLACES[slug][1] }] : []));
   for (let round = 0; round < 60; round++) {
     let moved = false;
@@ -16,8 +16,8 @@ export function place(slugs: string[]): Map<string, Spot> {
         let [dx, dy] = [b.x - a.x, b.y - a.y];
         if (!dx && !dy) [dx, dy] = [Math.cos(i), Math.sin(i)];
         const d = Math.hypot(dx, dy);
-        if (d >= APART - 0.1) continue;
-        const push = (APART - d) / 2 / d;
+        if (d >= apart - 0.1) continue;
+        const push = (apart - d) / 2 / d;
         a.x -= dx * push; a.y -= dy * push; b.x += dx * push; b.y += dy * push;
         moved = true;
       }

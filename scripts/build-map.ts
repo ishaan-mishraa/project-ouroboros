@@ -68,7 +68,7 @@ const PLACES: Record<string, [number, number]> = {
   "united-states": [-98, 39.5], canada: [-106, 56], brazil: [-52, -11], australia: [134, -25], israel: [34.8, 31.2], palestine: [35.3, 32.1], india: [78.5, 23],
   china: [104, 36], "south-africa": [24, -29.5], "european-union": [4.4, 50.8], nato: [4.4, 50.9], "international-criminal-court": [4.3, 52.1], "international-court-of-justice": [4.3, 52.1],
   "united-nations": [-74, 40.7], "world-health-organization": [6.1, 46.2], "international-atomic-energy-agency": [16.4, 48.2], "world-trade-organization": [6.1, 46.2], "international-monetary-fund": [-77, 38.9],
-  "african-union": [38.7, 9], "arab-league": [31.2, 30],
+  "african-union": [38.7, 9], nauru: [166.9, -0.5], "arab-league": [31.2, 30],
 };
 const NAMES: Record<string, string> = { "Congo (Kinshasa)": "DR Congo", "Congo (Brazzaville)": "Republic of the Congo", "The Gambia": "Gambia", "The Bahamas": "Bahamas" };
 const places: Record<string, [number, number]> = {};
