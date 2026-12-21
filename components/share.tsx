@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { nextStep, PLACES, type Place } from "@/lib/share";
+import { AppLogo } from "./app-logo";
 
 type Props = {
   text: string;
@@ -87,7 +88,7 @@ export function Share({ text, photo, alt, filename, label = "Share", extra, quie
             <p className="share-text">{text}</p>
             {extra && <label className="share-extra"><input type="checkbox" checked={more} onChange={(e) => setMore(e.target.checked)} /><span>{extra.label}<small>{extra.note}</small></span></label>}
             {direct && <button type="button" className="button share-direct" disabled={!ready} onClick={sendDirect}>Send photo and link</button>}
-            <ul>{PLACES.map((p) => <li key={p.id}><button type="button" onClick={() => sendTo(p)}>{p.name}</button></li>)}</ul>
+            <ul>{PLACES.map((p) => <li key={p.id}><button type="button" onClick={() => sendTo(p)}><AppLogo id={p.id} />{p.name}</button></li>)}</ul>
             <div className="share-tools">
               <button type="button" onClick={async () => setMessage((await copyText(`${text} ${link()}`)) ? "Text and link copied." : `Copy this link: ${link()}`)}>Copy text and link</button>
               <button type="button" disabled={!ready} onClick={async () => setMessage((await copyPhoto()) ? "Photo copied. Paste it anywhere." : "This browser cannot copy photos. Save it instead.")}>Copy photo</button>

@@ -209,9 +209,11 @@ main { flex: 1; }
 .share-extra small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
 .share-extra input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; accent-color: var(--snake); }
 .share .share-direct { width: 100%; margin: 0; padding: 0.9rem; border-radius: 99px; font-size: 1.0625rem; }
-.share-side ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.6rem; }
-.share-side li button { width: 100%; padding: 0.75rem 0.5rem; background: none; border: 1.5px solid var(--rule); border-radius: 99px; color: var(--ink); font-weight: 600; }
-.share-side li button:hover { background: var(--snake); border-color: var(--snake); color: #fff; }
+.share-side ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem 0.25rem; }
+.share-side li button { display: grid; justify-items: center; gap: 0.45rem; width: 100%; padding: 0.25rem 0; background: none; border: 0; color: var(--ink); font-size: 0.8125rem; }
+.app-logo { width: 3.25rem; height: 3.25rem; padding: 0.9rem; overflow: visible; border-radius: 50%; transition: scale 0.15s; }
+.app-logo path { fill: #fff; }
+.share-side li button:hover .app-logo { scale: 1.08; }
 .share-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
 .share-tools button:disabled { color: #6f877c; cursor: not-allowed; }
 .share-message { min-height: 3em; color: var(--snake); font-weight: 600; }
@@ -397,6 +399,7 @@ main { flex: 1; }
   .vote .reading { padding-top: 1.75rem; }
   .share-body { grid-template-columns: minmax(0, 1fr); }
   .share-photo { min-height: 9rem; padding: 1rem; }
+  .share-side ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .share-photo img { width: auto; max-width: 100%; max-height: 32dvh; }
   .vote-dot { stroke-width: 0.8; r: 6.4px; }
   .ranks li { grid-template-columns: minmax(0, 8.5rem) 1fr 3rem; }
