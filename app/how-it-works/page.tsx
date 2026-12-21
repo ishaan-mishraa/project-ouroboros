@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { LineMark } from "@/components/line-mark";
 import { FEEDS } from "@/lib/feeds";
+import { QUESTIONS } from "@/lib/ballot";
 import { FIRST_YEAR, LAST_YEAR, PAIRS } from "@/lib/then-and-now";
 import { KIND_IDS, KINDS } from "@/lib/types";
 
@@ -34,6 +35,13 @@ export default function HowItWorks() {
       </section>
 
       <section>
+        <h2>Your vote</h2>
+        <div>
+          <p><Link href="/vote">Vote on {QUESTIONS.length} real UN resolutions</Link> and find the country that votes like you. The questions put each resolution in plain words, and the full text is one tap away. Your answers are never saved.</p>
+        </div>
+      </section>
+
+      <section>
         <h2>Check a statement</h2>
         <div>
           <p>Heard an official say something that sounds off? <Link href="/check">Paste it in</Link> and you will see what it clashes with, if anything.</p>
@@ -43,7 +51,7 @@ export default function HowItWorks() {
       <section>
         <h2>Look around</h2>
         <div>
-          <p><Link href="/record">Search the record</Link> for any word, country or topic. <Link href="/versus">Put two countries side by side</Link> to see where they clash and how alike they vote at the UN.</p>
+          <p><Link href="/record">Search the record</Link> for any word, country or topic. <Link href="/versus">Put two countries side by side</Link> to see where they clash and how alike they have voted at the UN since 1946.</p>
         </div>
       </section>
 

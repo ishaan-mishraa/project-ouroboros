@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ClaimBlock } from "@/components/claim";
+import { DriftChart } from "@/components/drift-chart";
 import { LineMark } from "@/components/line-mark";
+import { drift } from "@/lib/drift";
 import { conflictTitle, withThe } from "@/lib/format";
 import { getActor, listActors } from "@/lib/store";
 import { groupStories } from "@/lib/stories";
@@ -30,6 +32,7 @@ export default async function VersusPage({ searchParams }: Props) {
   const [left, right] = a && b ? await Promise.all([getActor(a.slug), getActor(b.slug)]) : [null, null];
   const stories = a && b && left ? groupStories(left.conflicts.filter((c) => [c.a.actor, c.b.actor].includes(b.slug))) : [];
   const likeness = a && b ? voteLikeness(a.slug, b.slug) : null;
+  const history = a && b ? drift(a.slug, b.slug) : null;
   const shared = left && right ? ([...new Set(left.claims.map((c) => c.topic))].filter((t) => t !== "other" && right.claims.some((c) => c.topic === t)) as Topic[]) : [];
 
   return (
@@ -55,6 +58,13 @@ export default async function VersusPage({ searchParams }: Props) {
               <p>At the UN General Assembly in {VOTE_YEAR}, the votes of {withThe(a.name)} and {withThe(b.name)} matched <strong>{likeness}%</strong>.</p>
               <div role="img" aria-label={`${likeness} out of 100`}><span style={{ width: `${likeness}%` }} /></div>
             </div>
+          )}
+          {history && (
+            <section className="history">
+              <h2>{history.points.at(-1)!.value >= history.points[0]!.value ? "Closer than they began" : "Further apart than they began"}</h2>
+              <p>How alike they have voted at the UN since {history.points[0]!.year}.</p>
+              <DriftChart drift={history} label={`From ${history.points[0]!.value}% alike in ${history.points[0]!.year} to ${history.points.at(-1)!.value}% in ${history.points.at(-1)!.year}. Most alike in ${history.high.year}, at ${history.high.value}%, and least in ${history.low.year}, at ${history.low.value}%.`} />
+            </section>
           )}
           <section className="related">
             <h2>{stories.length ? "Where they clash" : "No clash between them on record"}</h2>

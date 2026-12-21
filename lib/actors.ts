@@ -30,6 +30,15 @@ export const ACTOR_ALIASES: Record<string, string[]> = {
   Myanmar: ["burma", "myanmar burma"],
   Czechia: ["czech republic"],
   Eswatini: ["swaziland"],
+  "Antigua and Barbuda": ["antigua barbuda"],
+  "Bosnia and Herzegovina": ["bosnia herzegovina", "bosnia"],
+  "East Timor": ["timor leste"],
+  Micronesia: ["micronesia federated states of", "federated states of micronesia"],
+  "Saint Kitts and Nevis": ["st kitts nevis", "st kitts and nevis"],
+  "Saint Lucia": ["st lucia"],
+  "Saint Vincent and the Grenadines": ["st vincent grenadines", "st vincent and the grenadines"],
+  "Sao Tome and Principe": ["sao tome principe"],
+  "Trinidad and Tobago": ["trinidad tobago"],
   "DR Congo": ["congo kinshasa", "drc", "democratic republic of the congo", "democratic republic of congo"],
 };
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ClaimBlock } from "@/components/claim";
 import { Explorer } from "@/components/explorer";
+import { CHOICES, QUESTIONS } from "@/lib/ballot";
 import { count, formatTime } from "@/lib/format";
 import { getOverview, WINDOW_DAYS } from "@/lib/store";
 import { groupStories } from "@/lib/stories";
@@ -8,6 +9,22 @@ import { pairOfTheDay, PAIRS, type Pair } from "@/lib/then-and-now";
 import { voteLine } from "@/lib/votes";
 
 export const revalidate = 3600;
+
+function Invite() {
+  const q = QUESTIONS[0]!;
+  return (
+    <section className="invite" aria-labelledby="invite-title">
+      <div>
+        <h2 id="invite-title">How would you vote at the UN?</h2>
+        <p>Find the country that votes like you.</p>
+      </div>
+      <div>
+        <p>{q.question}</p>
+        <div className="cast">{CHOICES.map(([c, name]) => <Link key={c} href={`/vote?first=${c}`} className={`cast-${c}`}>{name}</Link>)}</div>
+      </div>
+    </section>
+  );
+}
 
 function Today({ pair }: { pair: Pair }) {
   return (
@@ -35,7 +52,7 @@ export default async function Home() {
 
   return (
     <>
-      <Explorer claims={claims} stories={stories} votes={votes} feature={<Today pair={pairOfTheDay()} />}>
+      <Explorer claims={claims} stories={stories} votes={votes} feature={<><Invite /><Today pair={pairOfTheDay()} /></>}>
         <div className="intro">
           <h1>Where governments contradict each other, and themselves</h1>
           <p>
@@ -63,8 +80,7 @@ export default async function Home() {
         </section>
       )}
       <nav className="more" aria-label="More to explore">
-        <Link href="/versus"><strong>Put two countries side by side</strong><span>Where they clash, and how alike they vote at the UN.</span></Link>
-        <Link href="/then-and-now"><strong>Then and now</strong><span>What countries told the UN, and what they said years later.</span></Link>
+        <Link href="/versus"><strong>Put two countries side by side</strong><span>Where they clash, and how alike they have voted at the UN since 1946.</span></Link>
         <a href="/feed.xml"><strong>Follow new conflicts</strong><span>Add the RSS feed to your reader.</span></a>
       </nav>
     </>

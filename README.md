@@ -11,13 +11,15 @@ Every morning Ouroboros goes through the headlines of 18 news and government sou
 | Between two actors | Within one actor |
 | --- | --- |
 | **Two versions**: different accounts of the same thing | **Change of mind**: the opposite of what it said before |
-| **Blame**: each holds the other side responsible | **Shift**: its position has moved a clear step |
-| **Standoff**: one demands what the other refuses | **Says one, does another**: actions contradict words |
-| **Opposite sides**: they want opposite things | **Missed promise**: it did not deliver, or not in time |
+| **Blame**: each holds the other side responsible | **Says one, does another**: actions contradict words |
+| **Standoff**: one demands what the other refuses | **Missed promise**: it did not deliver, or not in time |
+| **Opposite sides**: they want opposite things | |
 
-Each conflict is put as one question with two answers. See them on the ring or on a world map, read both sides with their sources, open a country to see its full record, or paste in a statement to see what it clashes with. You can also search the record, put two countries side by side and follow new conflicts by RSS.
+Each conflict is put as one question with two answers. See them on the ring or on a world map, read both sides with their sources, open a country to see its full record, or paste in a statement to see what it clashes with. You can also search the record, put two countries side by side, with how alike they have voted at the UN since 1946, and follow new conflicts by RSS.
 
 **[Then and now](https://ouroboros.ishaanm.dev/then-and-now)** does the same across 78 years of speeches at the UN: what a country said then, and what it said years later. India in 1974: "We have no intention of making nuclear weapons." Every quote is checked word for word against the UN General Debate Corpus.
+
+**[How would you vote at the UN?](https://ouroboros.ishaanm.dev/vote)** puts 12 real resolutions to you, shows how all 193 members voted, and finds the country that votes like you. Nothing is saved.
 
 ## How it works
 

@@ -30,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Ouroboros
           </Link>
           <nav aria-label="Main">
+            <Link href="/vote">Vote</Link>
             <Link href="/then-and-now">Then and now</Link>
             <Link href="/record">Record</Link>
             <Link href="/check">Check<span> a statement</span></Link>

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { ClaimBlock } from "@/components/claim";
-import { CopyLink } from "@/components/copy-link";
 import { Report } from "@/components/report";
-import { conflictTitle } from "@/lib/format";
+import { Share } from "@/components/share";
+import { conflictTitle, whoClashes } from "@/lib/format";
 import { getConflict } from "@/lib/store";
 import { KINDS, TOPICS } from "@/lib/types";
 import { voteLine } from "@/lib/votes";
@@ -43,7 +43,7 @@ export default async function ConflictPage({ params }: Props) {
         {votes && <p className="votes">{votes} An abstention counts as half a match.</p>}
       </div>
       <div className="actions">
-        <CopyLink />
+        <Share text={conflict.question ? `${conflict.question} ${whoClashes(conflict)}.` : `${conflictTitle(conflict)}.`} photo={`/conflict/${conflict.id}/opengraph-image`} alt={`${conflictTitle(conflict)}: both claims side by side.`} filename={`ouroboros-${conflict.id}`} />
         <Report conflict={conflict.id} />
       </div>
       {related.length > 0 && (
