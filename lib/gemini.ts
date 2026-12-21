@@ -170,7 +170,7 @@ Between two actors:
 
 Within one actor (sameActor is true):
 - change: it now takes the opposite position;
-- shift: on a later day it gives a different number, date, condition or level of support for the very same thing, so that the old position no longer stands;
+- shift: on a later day its own policy on the very same thing has moved, such as a new number of troops it will send, a new date, a new condition or a new level of support, so that the old position no longer stands. Reports of what happened are never a shift;
 - gap: it does what it said it would not do, or acts against what it says;
 - promise: it promised something by a time or on a condition, and did not deliver.
 
@@ -181,11 +181,12 @@ Examples:
 - Country A: "B must hand over the island." Country B: "The island is not up for discussion." -> demand
 - Country A on 1 May: "We will send 200 tanks." Country A on 9 May: "We will send 50 tanks." -> shift
 - Country A on 1 May: "B must accept a ceasefire." Country A on 4 May: "B must accept a ceasefire without conditions." -> none, a detail left out once
+- Country A on 1 May: "Three ships hit our mines." Country A on 6 May: "Two ships hit our mines." -> none, two incidents on two days. Reports made days apart are about different events unless they clearly name the same one
 - Country A: "1,000 prisoners come home this week." Country A: "We agreed to a swap of 1,700." -> none, a part and a total
 - Country A thanks country B for its help. Country C accuses B of bad faith. -> none, two attitudes and no shared question
 
 Use none when there is no such question, and when:
-- they only differ in tone, emphasis or detail;
+- they only differ in tone, emphasis or detail, or one is vaguer than the other ("a fresh strike" and "a strike with 200 drones" are one account);
 - they concern different events, places or questions;
 - one number is part of the other, such as the first day of an exchange and its total, or they count different things or dates;
 - two outlets describe one event in different words or at different stages, such as a deal "agreed", "concluded" or "signed". That is a difference in reporting, not a contradiction by the actor;
@@ -206,6 +207,13 @@ Another reader believes each of these pairs conflicts. Check that before it is p
 
 const tidy = (s: string, max: number) => s.trim().replace(/[.]+$/, "").slice(0, max);
 
+const opening = (s: string) => /^(yes|no)\b/i.exec(s)?.[1]?.toLowerCase();
+
+/** Two answers that are the same, or that both start with yes or both with no, are one answer. */
+export function differ(a: string, b: string) {
+  return squash(a) !== squash(b) && (opening(a) === undefined || opening(a) !== opening(b));
+}
+
 /** With `doubtful`, pairs already thought to conflict are read again by a judge looking for a way both can be true. */
 export async function judgePairs(pairs: { a: Side; b: Side }[], doubtful = false): Promise<(Judgement | null)[]> {
   const side = (s: Side) => ({ actor: s.actorName, speaker: s.speaker, kind: s.kind, reportedBy: s.source, date: s.publishedAt.slice(0, 10), claim: s.claim });
@@ -216,7 +224,7 @@ export async function judgePairs(pairs: { a: Side; b: Side }[], doubtful = false
     if (!r) return null;
     const [question, a, b] = [tidy(r.question, 120), tidy(r.answerA, 80), tidy(r.answerB, 80)];
     // Without one question and two different answers there is nothing to show, whatever the model calls it.
-    const conflict = r.kind !== "none" && Boolean(question && a && b) && squash(a) !== squash(b);
+    const conflict = r.kind !== "none" && Boolean(question && a && b) && differ(a, b);
     return { conflict, confidence: r.confidence, explanation: r.explanation.trim(), kind: r.kind, question, answers: [a, b] };
   });
 }

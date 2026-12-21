@@ -3,7 +3,7 @@ import sample from "@/data/sample.json";
 import { canonicalActor } from "@/lib/actors";
 import { cleanUrl, interleave, parseFeed, type Article } from "@/lib/feeds";
 import { conflictTitle, shortName } from "@/lib/format";
-import { groundedQuote, worthRetrying } from "@/lib/gemini";
+import { groundedQuote, worthRetrying, differ } from "@/lib/gemini";
 import { fitKind } from "@/lib/types";
 
 describe("canonicalActor", () => {
@@ -89,4 +89,12 @@ it("writes titles and short names people would write", () => {
   expect(conflictTitle({ ...c("dispute", "Kuwait", "Iran"), question: "Who fired first?" })).toBe("Who fired first?");
   expect(shortName("International Criminal Court")).toBe("ICC");
   expect(shortName("European Parliament")).toBe("European Parliament");
+});
+
+it("does not take two answers of the same kind for a clash", () => {
+  expect(differ("Yes, condemned the attack", "Yes, carried out the strikes")).toBe(false);
+  expect(differ("No", "no")).toBe(false);
+  expect(differ("Yes, three were hit", "No, none were")).toBe(true);
+  expect(differ("Both sides", "Russia alone")).toBe(true);
+  expect(differ("Yes", "Not until the talks end")).toBe(true);
 });
